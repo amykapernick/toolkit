@@ -164,7 +164,7 @@ const { html, headings, frontmatter } = await renderMarkdown(source, options);
 | `values` | Fills in `{{name}}` |
 | `images` | `markdownImages()` from `@amykapernick/images`, for responsive images |
 
-`@amykapernick/markdown/code.css` styles code blocks. From Notion:
+`@amykapernick/markdown/code.css` styles code blocks, and `class="tk-content"` around it all spaces it out. From Notion:
 
 ```js
 import { notionBlocks, notionToMarkdown } from '@amykapernick/markdown/notion';

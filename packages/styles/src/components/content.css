@@ -1,0 +1,15 @@
+@layer toolkit.components {
+
+	/* Space between things in a page of writing, like markdown */
+	.tk-content > * {
+		margin-block: 0;
+
+		& + * {
+			margin-top: 1em;
+		}
+
+		& + :is(h2, h3, h4) {
+			margin-top: 1.5em;
+		}
+	}
+}

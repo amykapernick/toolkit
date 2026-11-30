@@ -23,6 +23,9 @@ const { default: Example } = await load();
 		</script>
 	</head>
 	<body>
-		<main id="example"><Example /></main>
+		<main>
+			<h1 class="sr-only">{title}</h1>
+			<div id="example"><Example /></div>
+		</main>
 	</body>
 </html>
