@@ -1,0 +1,2261 @@
+{
+	"runs": [
+		{
+			"date": "2026-11-30T12:32:35.120Z",
+			"commit": "e03860951da91658a7f6a4d7166f1097421113b2",
+			"tested": 122,
+			"failed": 0,
+			"errors": 0,
+			"review": 115
+		}
+	],
+	"issues": [
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Button",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Button",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"success\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Button",
+			"name": "Success",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"success\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Button",
+			"name": "Success",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"warning\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Button",
+			"name": "Warning",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"warning\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Button",
+			"name": "Warning",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"danger\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Button",
+			"name": "Danger",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"danger\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Button",
+			"name": "Danger",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > a",
+			"context": "<a href=\"#\" data-variant=\"primary\" class=\"tk-button\">Read more</a>",
+			"runner": "axe",
+			"component": "React: Button",
+			"name": "Link",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > a",
+			"context": "<a href=\"#\" data-variant=\"primary\" class=\"tk-button\">Read more</a>",
+			"runner": "htmlcs",
+			"component": "React: Button",
+			"name": "Link",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > h2",
+			"context": "<h2>Gift list</h2>",
+			"runner": "axe",
+			"component": "React: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > p",
+			"context": "<p>Three things left.</p>",
+			"runner": "axe",
+			"component": "React: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G18.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
+			"selector": "#storybook-root > div > h2",
+			"context": "<h2>Gift list</h2>",
+			"runner": "htmlcs",
+			"component": "React: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > p",
+			"context": "<p>Three things left.</p>",
+			"runner": "htmlcs",
+			"component": "React: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > fieldset > legend",
+			"context": "<legend class=\"sr-only\">View</legend>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Segmented Toggle",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > nav > ol > li:nth-child(2) > button",
+			"context": "<button type=\"button\" aria-current=\"page\" data-variant=\"primary\" class=\"tk-button\"><span class=\"sr-only\">Page </sp...</button>",
+			"runner": "axe",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(2) > button",
+			"context": "<button type=\"button\" aria-current=\"page\" data-variant=\"primary\" class=\"tk-button\"><span class=\"sr-only\">Page </sp...</button>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(2) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(3) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(4) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(5) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(6) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(8) > button > span",
+			"context": "<span class=\"sr-only\">Page </span>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Pagination",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Open modal</button>",
+			"runner": "axe",
+			"component": "React: Interactive",
+			"name": "Modal",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Open modal</button>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Modal",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" command=\"show-modal\" commandfor=\"by-command\" data-variant=\"primary\" class=\"tk-button\">Open modal</button>",
+			"runner": "axe",
+			"component": "React: Interactive",
+			"name": "Modal With Command",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" command=\"show-modal\" commandfor=\"by-command\" data-variant=\"primary\" class=\"tk-button\">Open modal</button>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Modal With Command",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > span > button",
+			"context": "<button type=\"button\" aria-describedby=\"_r_0_\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Interactive",
+			"name": "Tooltip",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > span > button",
+			"context": "<button type=\"button\" aria-describedby=\"_r_0_\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Interactive",
+			"name": "Tooltip",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3",
+			"message": "Check that this link's link text contains information indicating that the link will open in a new window.",
+			"selector": "#storybook-root > a",
+			"context": "<a class=\"tk-external\" href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer external\">Shop page<svg viewBox=\"0 0 24 2...</a>",
+			"runner": "htmlcs",
+			"component": "React: ExternalLink",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > a > span",
+			"context": "<span class=\"sr-only\"> (opens in a new tab)</span>",
+			"runner": "htmlcs",
+			"component": "React: ExternalLink",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.Select.Value",
+			"message": "This select element does not have a value available to an accessibility API.",
+			"selector": "#_r_0_",
+			"context": "<select id=\"_r_0_\" aria-describedby=\"_r_0_-help\"><option>Small</option><option>L...</select>",
+			"runner": "htmlcs",
+			"component": "React: Field",
+			"name": "Select",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_3.1_3_1.H85.2",
+			"message": "If this selection list contains groups of related options, they should be grouped with optgroup.",
+			"selector": "#_r_0_",
+			"context": "<select id=\"_r_0_\" aria-describedby=\"_r_0_-help\"><option>Small</option><option>L...</select>",
+			"runner": "htmlcs",
+			"component": "React: Field",
+			"name": "Select",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "axe",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(1)",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)",
+			"context": "<button type=\"button\" data-variant=\"secondary\" class=\"tk-button\">Cancel</button>",
+			"runner": "htmlcs",
+			"component": "React: Overview",
+			"name": "Every Flavour",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Button",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" class=\"tk-button\">Save<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Button",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"success\" class=\"tk-button\">Save<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Button",
+			"name": "Success",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"success\" class=\"tk-button\">Save<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Button",
+			"name": "Success",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"warning\" class=\"tk-button\">Save<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Button",
+			"name": "Warning",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"warning\" class=\"tk-button\">Save<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Button",
+			"name": "Warning",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"danger\" class=\"tk-button\">Save<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Button",
+			"name": "Danger",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" data-variant=\"primary\" data-tone=\"danger\" class=\"tk-button\">Save<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Button",
+			"name": "Danger",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > h2",
+			"context": "<h2>Gift list</h2>",
+			"runner": "axe",
+			"component": "Svelte: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > p",
+			"context": "<p>Three things left.</p>",
+			"runner": "axe",
+			"component": "Svelte: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G18.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
+			"selector": "#storybook-root > div > h2",
+			"context": "<h2>Gift list</h2>",
+			"runner": "htmlcs",
+			"component": "Svelte: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > p",
+			"context": "<p>Three things left.</p>",
+			"runner": "htmlcs",
+			"component": "Svelte: Card",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3",
+			"message": "Check that this link's link text contains information indicating that the link will open in a new window.",
+			"selector": "#storybook-root > a",
+			"context": "<a class=\"tk-external\" target=\"_blank\" rel=\"noopener noreferrer external\" href=\"https://example.com\">Shop page<!----><svg viewBox=\"0...</a>",
+			"runner": "htmlcs",
+			"component": "Svelte: ExternalLink",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > a > span",
+			"context": "<span class=\"sr-only\">(opens in a new tab)</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: ExternalLink",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" command=\"show-modal\" commandfor=\"story-modal\" data-variant=\"primary\" class=\"tk-button\">Open modal<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Modal",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > button",
+			"context": "<button type=\"button\" command=\"show-modal\" commandfor=\"story-modal\" data-variant=\"primary\" class=\"tk-button\">Open modal<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Modal",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > nav > ol > li:nth-child(5) > button",
+			"context": "<button type=\"button\" aria-current=\"page\" data-variant=\"primary\" class=\"tk-button\"><span class=\"sr-only\">Page</spa...</button>",
+			"runner": "axe",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(2) > button > span",
+			"context": "<span class=\"sr-only\">Page</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(4) > button > span",
+			"context": "<span class=\"sr-only\">Page</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(5) > button",
+			"context": "<button type=\"button\" aria-current=\"page\" data-variant=\"primary\" class=\"tk-button\"><span class=\"sr-only\">Page</spa...</button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(5) > button > span",
+			"context": "<span class=\"sr-only\">Page</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(6) > button > span",
+			"context": "<span class=\"sr-only\">Page</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > nav > ol > li:nth-child(8) > button > span",
+			"context": "<span class=\"sr-only\">Page</span>",
+			"runner": "htmlcs",
+			"component": "Svelte: Pagination",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs",
+			"message": "This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.",
+			"selector": "#storybook-root > fieldset > legend",
+			"context": "<legend class=\"sr-only\">View</legend>",
+			"runner": "htmlcs",
+			"component": "Svelte: SegmentedToggle",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "color-contrast",
+			"message": "Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)",
+			"selector": "#storybook-root > div > span > button",
+			"context": "<button type=\"button\" aria-describedby=\"c1\" data-variant=\"primary\" class=\"tk-button\">Save<!----></button>",
+			"runner": "axe",
+			"component": "Svelte: Tooltip",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		},
+		{
+			"type": "review",
+			"code": "WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage",
+			"message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.",
+			"selector": "#storybook-root > div > span > button",
+			"context": "<button type=\"button\" aria-describedby=\"c1\" data-variant=\"primary\" class=\"tk-button\">Save<!----></button>",
+			"runner": "htmlcs",
+			"component": "Svelte: Tooltip",
+			"name": "Default",
+			"looks": [
+				"amyskapers light",
+				"amyskapers dark"
+			],
+			"firstSeen": "2026-11-30T12:32:35.120Z",
+			"lastSeen": "2026-11-30T12:32:35.120Z",
+			"fixed": null,
+			"returned": false
+		}
+	],
+	"components": [
+		{
+			"component": "React: Button",
+			"tested": 16,
+			"failed": [],
+			"errors": 0,
+			"review": 10
+		},
+		{
+			"component": "React: Card",
+			"tested": 6,
+			"failed": [],
+			"errors": 0,
+			"review": 4
+		},
+		{
+			"component": "React: Interactive",
+			"tested": 12,
+			"failed": [],
+			"errors": 0,
+			"review": 15
+		},
+		{
+			"component": "React: EmptyState",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "React: ExternalLink",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 2
+		},
+		{
+			"component": "React: Field",
+			"tested": 8,
+			"failed": [],
+			"errors": 0,
+			"review": 2
+		},
+		{
+			"component": "React: Notice",
+			"tested": 8,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "React: Overview",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 56
+		},
+		{
+			"component": "React: PageTitle",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "React: Pill",
+			"tested": 6,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "React: Skeleton",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: Button",
+			"tested": 14,
+			"failed": [],
+			"errors": 0,
+			"review": 8
+		},
+		{
+			"component": "Svelte: Card",
+			"tested": 6,
+			"failed": [],
+			"errors": 0,
+			"review": 4
+		},
+		{
+			"component": "Svelte: EmptyState",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: ExternalLink",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 2
+		},
+		{
+			"component": "Svelte: Field",
+			"tested": 4,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: Modal",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 2
+		},
+		{
+			"component": "Svelte: Notice",
+			"tested": 8,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: PageTitle",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: Pagination",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 7
+		},
+		{
+			"component": "Svelte: Pill",
+			"tested": 6,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: SegmentedToggle",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 1
+		},
+		{
+			"component": "Svelte: Skeleton",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: Tabs",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 0
+		},
+		{
+			"component": "Svelte: Tooltip",
+			"tested": 2,
+			"failed": [],
+			"errors": 0,
+			"review": 2
+		}
+	]
+}
