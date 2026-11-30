@@ -1,0 +1,33 @@
+# This repo's own accessibility suite on the reference site, when something that could change it does
+name: Site accessibility
+on:
+  push:
+    branches: [prod]
+    paths: &paths
+      - "packages/**"
+      - "!packages/cli/**"
+      - "!packages/config/**"
+      - "docs/**"
+      - "package-lock.json"
+      - ".github/workflows/site.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:site
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: accessibility-report
+          path: docs/tests/report
+          retention-days: 14

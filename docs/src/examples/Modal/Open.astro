@@ -1,0 +1,8 @@
+---
+import { Modal } from '@amykapernick/astro';
+---
+
+<Modal id="modal" title="Delete gift"><p>This can’t be undone.</p></Modal>
+<script is:inline>
+	document.querySelector(`dialog`).showModal();
+</script>

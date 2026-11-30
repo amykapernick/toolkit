@@ -7,7 +7,7 @@
 - Ask which accessibility level each project needs. It's usually AA.
 - WCAG 2.2 AA is the minimum, AAA wherever possible. Don't lower a test to make it pass.
 - Modals are native `<dialog>`. Use browser features (`closedby`, `command`/`commandfor`) before JavaScript.
-- A new or changed component needs its Svelte and React versions and a story in each. Static ones get an Astro version too.
+- A new or changed component needs its Svelte and React versions and a story in each. Static ones get an Astro version too, with examples in `docs/src/examples`.
 - Nothing copied from work or client repos (`~/makerx`, `~/web`). Ideas are fine, code isn't.
 - Comments don't say which project code came from.
 - Run a second dev server with `astro dev --ignore-lock --port <n>`. `astro dev stop` stops whichever is running, including the user's.
@@ -17,6 +17,7 @@
 - Config files are named `*.config.mjs` (or another type if a tool is simpler that way), in a `config/` folder, with scripts pointing at them. Framework configs (`eslint.astro.config.mjs`) only hold what's extra.
 - Fonts belong to the flavours (`packages/tokens/src/fonts.js`); Storybook and the docs use them from there.
 - Every npm script has a VS Code task: `node packages/cli/src/index.js vscode` adds new ones. The dev site starts on open.
+- `prod` is protected: changes go through a pull request, and `ci` has to pass.
 - All packages share a version and are released as files on GitHub releases, not npm: `npm run release -- x.y.z`. Packages list each other as `"*"` peers.
 - New images go through `packages/images`, markdown through `packages/markdown`.
 - Config preferences: ESLint 10, Stylelint 18 (with our own use-nesting rule), Prettier, PostCSS with CSS Modules. Framework settings extend the base.

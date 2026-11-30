@@ -4,13 +4,14 @@ export { expectNoAxeViolations, expectNoIssues, formatViolations, gotoPage, note
 export { install } from './browser.js';
 export { measureContrast, hideText } from './contrast.js';
 export { measureIndicator, clipFor } from './focus.js';
-export { renderDashboard } from './dashboard.js';
+export { dashboardContent, renderDashboard } from './dashboard.js';
 export { addRun, emptyHistory } from './history.js';
-export { pageTargets, runPa11y, storybookTargets } from './pa11y.js';
+export { exampleTargets, pageTargets, runPa11y, storybookTargets } from './pa11y.js';
 
 /**
  * @typedef {object} Pa11yConfig
  * @property {{ url: string, name?: string, looks?: Record<string, string>[] }[]} [storybooks] tests each story, in each look
+ * @property {{ url: string, list: string, name?: string, looks?: Record<string, string>[] }[]} [examples] tests pages that each have one component, from a JSON list
  * @property {{ url: string, name?: string, paths: string[] }[]} [pages] tests whole pages
  * @property {string} [command] what serves them, if they aren't already running
  * @property {'AA' | 'AAA'} [level]

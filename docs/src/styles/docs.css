@@ -268,3 +268,66 @@ summary {
 .tk-modal h3 {
 	margin-top: 1rem;
 }
+
+.a11y_error {
+	color: var(--error_ink);
+	font-weight: 700;
+}
+
+.a11y_quiet {
+	color: var(--text_secondary);
+}
+
+.a11y_chart {
+	display: block;
+	width: 100%;
+	height: 6rem;
+	fill: var(--error_ink);
+}
+
+.a11y_issues {
+	margin: 0.75rem 0;
+	padding: 0 1rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--surface_bg);
+	overflow-wrap: anywhere;
+
+	& summary {
+		padding: 0.75rem 0;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	& li {
+		margin-bottom: 1rem;
+	}
+
+	& pre {
+		white-space: pre-wrap;
+	}
+}
+
+.a11y_table {
+	width: 100%;
+	border-collapse: collapse;
+	overflow-wrap: anywhere;
+
+	& caption {
+		color: var(--text_secondary);
+		text-align: left;
+	}
+
+	& :is(th, td) {
+		padding: 0.5rem;
+		border-bottom: 1px solid var(--border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	& td a {
+		display: inline-block;
+		min-width: 2.75rem;
+		padding: 0.5rem 0;
+	}
+}

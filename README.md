@@ -98,11 +98,15 @@ export default {
 	level: `AA`,
 	command: `npx vite preview storybook-static --outDir . --port 4396`,
 	storybooks: [{ url: `http://localhost:4396/`, looks: [{ theme: `light` }, { theme: `dark` }] }],
+	// Components on pages of their own, like Astro's, from a list of { component, name, path, root }
+	examples: [{ name: `Astro`, url: `http://localhost:4395/`, list: `/examples.json` }],
 };
 ```
 
 The `pa11y` workflow keeps a dashboard on the `a11y-dashboard` branch: what's wrong with each component, when it
-was first seen, and whether it's been fixed or come back. `npx a11y-dashboard` opens it. `--only button` tests part of it,
+was first seen, and whether it's been fixed or come back. The reference site's Accessibility page
+shows this repo's (set a `DEPLOY_HOOK` secret to rebuild a site after each run), and `npx a11y-dashboard` opens any
+repo's. `--only button` tests part of it,
 without changing the dashboard.
 
 ### By hand
@@ -226,7 +230,7 @@ npm 12 also needs `allow-remote=root` in `.npmrc`, which allows only the address
 
 Packages are for things that should stay the same everywhere. Snippets are copied in to be edited.
 
-To release: `npm run release -- 0.6.0`, then push `prod` and the tag. The `release` workflow does the rest.
+To release: `npm run release -- 0.7.0` on a branch. Merging it to `prod` releases it.
 
 ## Workflows
 

@@ -1,0 +1,28 @@
+---
+// An Astro component by itself, for testing. Looks are chosen in the address, like ?flavour=family&theme=dark
+import '@amykapernick/tokens/fonts.css';
+import '@amykapernick/tokens/css';
+import '@amykapernick/styles/index.css';
+import { examples } from '../../examples/list.js';
+
+export const getStaticPaths = () => examples.map(({ id, component, name, load }) => ({ params: { id }, props: { title: `${component}: ${name}`, load } }));
+
+const { title, load } = Astro.props;
+const { default: Example } = await load();
+---
+
+<!doctype html>
+<html lang="en-AU" data-flavour="amyskapers">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="robots" content="noindex" />
+		<title>{title} | Toolkit</title>
+		<script is:inline>
+			Object.assign(document.documentElement.dataset, Object.fromEntries(new URLSearchParams(location.search)));
+		</script>
+	</head>
+	<body>
+		<main id="example"><Example /></main>
+	</body>
+</html>

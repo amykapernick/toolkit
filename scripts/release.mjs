@@ -1,4 +1,4 @@
-// Gives every package a version, then commits and tags it
+// Gives every package a version and commits it. The release workflow does the rest once it's on prod
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -24,5 +24,4 @@ if (run(`git`, `status`, `--porcelain`)) {
 	run(`git`, `add`, `-A`);
 	run(`git`, `commit`, `-m`, `Release ${version}`);
 }
-run(`git`, `tag`, `v${version}`);
-console.log(`Tagged v${version}. Push with: git push origin prod v${version}`);
+console.log(`Version ${version} is released when this is on prod`);

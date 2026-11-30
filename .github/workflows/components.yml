@@ -1,11 +1,20 @@
-# This repo's own component accessibility tests
+# This repo's own component accessibility tests, when something that could change them does
 name: Component accessibility
 on:
   push:
     branches: [prod]
+    paths: &paths
+      - "packages/**"
+      - "!packages/cli/**"
+      - "!packages/config/**"
+      - "docs/src/examples/**"
+      - "config/storybook/**"
+      - "config/pa11y.config.mjs"
+      - "package-lock.json"
+      - ".github/workflows/components.yml"
+      - ".github/workflows/pa11y.yml"
   pull_request:
-  schedule:
-    - cron: "0 20 * * 0"
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,4 +22,6 @@ jobs:
   pa11y:
     uses: ./.github/workflows/pa11y.yml
     with:
-      build: npm run build-storybook
+      build: npm run build && npm run build-storybook
+    secrets:
+      DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}

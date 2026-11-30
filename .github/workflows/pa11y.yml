@@ -8,6 +8,10 @@ on:
         type: string
         default: npm run build --if-present
       node-version: { type: string, default: "24" }
+    secrets:
+      DEPLOY_HOOK:
+        description: Address that rebuilds the site showing the dashboard, after it changes
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -35,6 +39,8 @@ jobs:
       - name: Save the dashboard
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         working-directory: a11y-dashboard
+        env:
+          DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}
         run: |
           git add -A
           if git diff --cached --quiet; then exit 0; fi
@@ -42,6 +48,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Accessibility results for $GITHUB_SHA"
           git push origin a11y-dashboard
+          if [ -n "$DEPLOY_HOOK" ]; then curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"; fi
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

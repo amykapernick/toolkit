@@ -10,14 +10,14 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { renderDashboard } from '../src/dashboard.js';
 import { addRun, emptyHistory } from '../src/history.js';
-import { pageTargets, runPa11y, storybookTargets } from '../src/pa11y.js';
+import { exampleTargets, pageTargets, runPa11y, storybookTargets } from '../src/pa11y.js';
 
 const { values } = parseArgs({ options: { config: { type: `string`, default: `config/pa11y.config.mjs` }, only: { type: `string` }, list: { type: `boolean`, default: false } } });
 
 /** @type {import('../src/index.js').Pa11yConfig} */
-const { storybooks = [], pages = [], command, level, ignore, title, repository, out = `a11y-dashboard` } = (await import(pathToFileURL(resolve(values.config)))).default;
+const { storybooks = [], examples = [], pages = [], command, level, ignore, title, repository, out = `a11y-dashboard` } = (await import(pathToFileURL(resolve(values.config)))).default;
 
-const urls = [...storybooks, ...pages].map(({ url }) => url);
+const urls = [...storybooks, ...examples, ...pages].map(({ url }) => url);
 const answers = (url) => fetch(url).then(({ ok }) => ok, () => false);
 const allAnswer = async () => (await Promise.all(urls.map(answers))).every(Boolean);
 
@@ -36,7 +36,7 @@ if (command && !await allAnswer()) {
 }
 
 try {
-	const all = [...(await Promise.all(storybooks.map(storybookTargets))).flat(), ...pages.flatMap(pageTargets)];
+	const all = [...(await Promise.all([...storybooks.map(storybookTargets), ...examples.map(exampleTargets)])).flat(), ...pages.flatMap(pageTargets)];
 	const only = values.only?.toLowerCase();
 	const targets = only ? all.filter(({ component, name }) => `${component} ${name}`.toLowerCase().includes(only)) : all;
 	console.log(`${targets.length} tests`);

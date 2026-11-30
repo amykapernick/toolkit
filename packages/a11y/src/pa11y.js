@@ -33,6 +33,21 @@ export const storybookTargets = async ({ url, name = `Storybook`, looks = [{}] }
 	}));
 };
 
+/**
+ * Components on pages of their own, from a list of { component, name, path, root }. Looks go in the address.
+ * @param {{ url: string, list: string, name?: string, looks?: Record<string, string>[] }} examples
+ * @returns {Promise<Target[]>}
+ */
+export const exampleTargets = async ({ url, list, name = `Examples`, looks = [{}] }) => {
+	const response = await fetch(new URL(list, url));
+	if (!response.ok) throw new Error(`${new URL(list, url)} gave ${response.status}`);
+	return (await response.json()).flatMap((example) => looks.map((look) => {
+		const address = new URL(example.path, url);
+		address.search = new URLSearchParams(look);
+		return { component: `${name}: ${example.component}`, name: example.name, look: lookName(look), url: address.href, root: example.root };
+	}));
+};
+
 /** Whole pages. @returns {Target[]} */
 export const pageTargets = ({ url, name = `Pages`, paths }) => paths.map((path) => ({ component: name, name: path, look: ``, url: new URL(path, url).href }));
 

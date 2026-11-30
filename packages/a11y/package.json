@@ -6,6 +6,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.js",
+		"./dashboard": "./src/dashboard.js",
 		"./reporter": "./src/reporter.js"
 	},
 	"bin": {

@@ -1,19 +1,26 @@
-# This repo's own: puts the packages on a GitHub release when a version is tagged
+# This repo's own: releases the packages when their version changes on prod
 name: Release
 on:
   push:
-    tags: ["v*"]
+    branches: [prod]
+    paths: ["packages/cli/package.json", ".github/workflows/release.yml"]
 permissions:
   contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-      - run: npm test
-      - run: test "v$(node -p "require('./packages/cli/package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm run pack
-      - run: gh release create "$GITHUB_REF_NAME" release/*.tgz --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - id: version
+        run: |
+          tag="v$(jq -r .version packages/cli/package.json)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" > /dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.exists != 'true'
+        uses: ./.github/actions/setup
+      - if: steps.version.outputs.exists != 'true'
+        run: npm test && npm run pack
+      - if: steps.version.outputs.exists != 'true'
+        run: gh release create "${{ steps.version.outputs.tag }}" release/*.tgz --target "$GITHUB_SHA" --generate-notes

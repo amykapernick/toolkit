@@ -1,0 +1,26 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { dashboardContent } from '@amykapernick/a11y/dashboard';
+import Layout from '../layouts/Layout.astro';
+
+// A run's own results, or the newest that were saved. Astro runs from docs/
+const file = join(process.cwd(), `../a11y-dashboard/history.json`);
+const newest = async () => {
+	const response = await fetch(`https://raw.githubusercontent.com/amykapernick/toolkit/a11y-dashboard/history.json?${Date.now()}`, { signal: AbortSignal.timeout(10_000) });
+	if (!response.ok) throw new Error(`GitHub gave ${response.status}`);
+	return response.json();
+};
+let content;
+try {
+	const history = existsSync(file) ? JSON.parse(readFileSync(file, `utf8`)) : await newest();
+	content = dashboardContent(history, { title: `Accessibility`, repository: `amykapernick/toolkit`, level: `AAA` });
+}
+catch (error) {
+	console.warn(`Couldn't get the accessibility results: ${error.message}`);
+}
+---
+
+<Layout title="Accessibility">
+	{content ? <Fragment set:html={content} /> : <><h1>Accessibility</h1><p>The results couldn’t be loaded when this was built.</p></>}
+</Layout>

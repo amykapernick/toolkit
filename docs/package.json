@@ -8,6 +8,7 @@
 		"preview": "astro preview --config config/astro.config.mjs"
 	},
 	"dependencies": {
+		"@amykapernick/a11y": "*",
 		"@amykapernick/astro": "*",
 		"@amykapernick/images": "*",
 		"@amykapernick/markdown": "*",
