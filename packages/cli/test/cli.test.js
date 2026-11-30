@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { flavours } from '@amykapernick/tokens';
-import { addSnippet, createProject, diffSnippet, flavourNames, listTemplates } from '../src/commands.js';
+import { addSnippet, createProject, diffSnippet, flavourNames, listTemplates, updateProject } from '../src/commands.js';
 import { parseJsonc, setUpVscode } from '../src/vscode.js';
 
 let dir;
@@ -16,7 +16,7 @@ it.each(listTemplates())(`creates %s with no placeholders left`, (template) => {
 	const target = createProject(template, join(dir, `My Site`), { flavour: `family` });
 	const files = readdirSync(target, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 	for (const file of files) {
-		expect(readFileSync(join(file.parentPath, file.name), `utf8`)).not.toMatch(/\{\{(name|flavour|level)\}\}/);
+		expect(readFileSync(join(file.parentPath, file.name), `utf8`)).not.toMatch(/\{\{(name|flavour|level|toolkit)\}\}/);
 		expect(file.name).not.toMatch(/\.tmpl$/);
 	}
 	expect(JSON.parse(readFileSync(join(target, `package.json`), `utf8`)).name).toBe(`my-site`);
@@ -42,6 +42,16 @@ it(`copies a snippet once, unless forced`, () => {
 	expect(() => addSnippet(`new-secret.ts`, dir)).toThrow(/already exists/);
 	expect(() => addSnippet(`new-secret.ts`, dir, { force: true })).not.toThrow();
 	expect(() => addSnippet(`../package.json`, dir)).toThrow(/Unknown snippet/);
+});
+
+it(`moves every toolkit package to one release`, () => {
+	const target = createProject(`sveltekit-app`, join(dir, `site`));
+	const read = () => readFileSync(join(target, `package.json`), `utf8`);
+	const { version } = JSON.parse(readFileSync(new URL(`../package.json`, import.meta.url), `utf8`));
+	expect(read()).toContain(`"@amykapernick/svelte": "https://github.com/amykapernick/toolkit/releases/download/v${version}/svelte.tgz"`);
+	expect(updateProject(target, `9.0.0`)).toContain(`@amykapernick/config`);
+	expect(read().match(/v9\.0\.0/g)).toHaveLength(Object.values(JSON.parse(read()).dependencies).concat(Object.values(JSON.parse(read()).devDependencies)).filter((value) => value.startsWith(`https:`)).length);
+	expect(updateProject(target, `9.0.0`)).toEqual([]);
 });
 
 describe(`vscode`, () => {

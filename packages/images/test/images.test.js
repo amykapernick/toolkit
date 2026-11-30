@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Picture as ReactPicture } from '../components/Picture.react.js';
-import { createImages, pictureAttributes, pictureHtml } from '../src/index.js';
+import { createImages, markdownImages, pictureAttributes, pictureHtml } from '../src/index.js';
 import images from '../src/vite.js';
 
 let dir;
@@ -103,6 +103,15 @@ describe(`picture`, () => {
 			expect(html.match(/<source /g)).toHaveLength(2);
 		}
 	});
+});
+
+it(`finds markdown's images, and only listed sites'`, async () => {
+	const find = markdownImages({ out: join(dir, `public/images`), cache: join(dir, `cache2`), root: dir });
+	const fileURL = new URL(`post.md`, `file://${dir}/`);
+	expect((await find(`./My Photo.jpg`, { alt: ``, fileURL })).img.src).toMatch(/^\/images\/my-photo-/);
+	expect((await find(`/My Photo.jpg`, { alt: `` })).img.src).toMatch(/^\/images\/my-photo-/);
+	expect(await find(`https://example.com/a.jpg`, { alt: `` })).toBeNull();
+	expect(await find(`/../secret.jpg`, { alt: `` })).toBeNull();
 });
 
 it(`imports through Vite, with its files`, async () => {

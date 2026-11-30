@@ -41,7 +41,7 @@ export const pictureAttributes = (image, { alt, sizes, priority = false, sources
 			decoding: `async`,
 			...(priority && { fetchpriority: `high` }),
 			// The image covers it once it loads
-			...(image.placeholder && !sources.length && { style: `background:url("${image.placeholder}") ${position}/${fit} no-repeat` }),
+			...(image.placeholder && { style: `background:url("${image.placeholder}") ${position}/${fit} no-repeat` }),
 		},
 	};
 };

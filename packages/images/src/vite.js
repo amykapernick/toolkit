@@ -1,5 +1,5 @@
-import { blurPlaceholder, createImages, defaults } from './process.js';
 import { resolve } from 'node:path';
+import { blurPlaceholder, createImages, defaults } from './process.js';
 
 const PREFIX = `\0toolkit-image:`;
 

@@ -1,0 +1,53 @@
+import '@amykapernick/markdown/code.css';
+import Picture from '@amykapernick/images/astro';
+import { PageTitle } from '@amykapernick/astro';
+import Layout from '../layouts/Layout.astro';
+import hills from '../assets/hills.jpg?picture';
+import square from '../assets/hills-square.jpg?picture';
+
+<Layout title="Content">
+
+<PageTitle title="Content" />
+
+Markdown and images, from `@amykapernick/markdown` and `@amykapernick/images`. This page is MDX.
+
+## Callouts
+
+> [!NOTE]
+> `> [!NOTE]` at the start of a quote, the same as GitHub.
+
+> [!TIP] With a title
+> Text after it on the line is the title.
+
+> [!WARNING]
+> Also `IMPORTANT` and `CAUTION`.
+
+## Code
+
+```js title="config/site.config.mjs" caption="Where the site is"
+export default { url: `https://example.com` };
+```
+
+A title and caption go after the language: `title="file.js" caption="What it does"`.
+
+## Tables
+
+| Import | Gives |
+| --- | --- |
+| `photo.jpg?picture` | Everything a picture needs |
+| `photo.jpg?blur` | Only the blurred placeholder |
+
+Table: Tables scroll when they don't fit. A line starting "Table:" straight after one is its caption.
+
+## Abbreviations
+
+List them once. The first time, what it stands for is added: a CMS, and then a CMS again.
+
+## Images
+
+Each one has several sizes and file types, a blurred placeholder while it loads, and only loads when it's
+nearly on screen. Details like the GPS location are left out. This one is square on phones:
+
+<Picture image={hills} sources={[{ media: `(width < 40rem)`, image: square }]} sizes="(width > 74rem) 72rem, 100vw" alt="Teal hills under a pink and orange sky" />
+
+</Layout>

@@ -9,6 +9,12 @@
 			border-collapse: collapse;
 		}
 
+		& caption {
+			padding: 0.5em 0.8em;
+			color: var(--text_secondary);
+			text-align: left;
+		}
+
 		& thead {
 			background: var(--navy);
 			color: var(--navy_text);

@@ -20,7 +20,7 @@ export const highlight = {
 			const grammar = Prism.languages[grammars[language] ?? language];
 			if (!grammar) return;
 			const html = Prism.highlight(ctx.textContent(code).replace(/\n$/, ``), grammar, language);
-			ctx.replaceNode(node, { type: `raw`, value: `<pre class="language-${language}" data-language="${language}"><code>${html}</code></pre>` });
+			ctx.replaceNode(node, { type: `raw`, value: `<pre class="language-${language}" data-language="${language}" tabindex="0"><code>${html}</code></pre>` });
 		},
 	},
 };

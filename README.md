@@ -7,8 +7,9 @@ Shared config, styles, components, workflows and templates for my projects.
 | `packages/tokens` | Palette, flavours, light/dark themes and the fonts they use |
 | `packages/styles` | Base and component CSS |
 | `packages/svelte`, `react`, `astro` | Components on top of the CSS |
-| `packages/utils` | JavaScript helpers, CSS mixins, and Vite and Astro plugins |
-| `packages/markdown` | Markdown on Satteri, with the standard plugins |
+| `packages/utils` | JavaScript helpers, CSS mixins, and Astro plugins |
+| `packages/markdown` | Markdown on Satteri: callouts, code titles, tables, abbreviations, MDX, Notion |
+| `packages/images` | Responsive images: sizes, file types, art direction, blurred placeholders, lazy loading |
 | `packages/config` | ESLint, Stylelint, Prettier, PostCSS, html-validate, TypeScript, `lint-and-file-issues` |
 | `packages/a11y` | Accessibility suite for a whole site, manual checklist, gradient contrast |
 | `packages/cli` | `toolkit` command, templates and snippets |
@@ -114,14 +115,64 @@ CSS Modules go beside their component; `@import '@amykapernick/utils/mixins.css'
 ## Markdown
 
 ```js
-// Astro
-markdown: { processor: satteri(markdown({ values })), syntaxHighlight: `prism` }
-// Anywhere else. Doesn't sanitise, so only for content you trust
-const { html, headings } = await renderMarkdown(source, { values });
+// Astro. MDX uses it too, with @astrojs/mdx
+markdown: { processor: satteri(markdown(options)), syntaxHighlight: `prism` }
+// Other Vite projects: .md imports give { html, headings, frontmatter }, .mdx a React component
+plugins: [markdownFiles(options)] // from @amykapernick/markdown/vite
+// Anywhere else. Anything unsafe is taken out unless it's `trusted`
+const { html, headings, frontmatter } = await renderMarkdown(source, options);
 ```
 
-Both open other sites' links in a new tab and say so, turn a titled image into a figure and a lone video link
-into the video, and fill in `{{values}}`. `@amykapernick/markdown/code.css` styles code blocks.
+| Writing | Gives |
+| --- | --- |
+| `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` | A notice. Text after it on the line is the title |
+| ` ```js title="a.js" caption="What it does" ` | A labelled code block |
+| `Table: …` straight after a table | Its caption. Tables scroll when they don't fit |
+| `![alt](photo.jpg "Caption")` on its own | A figure |
+| A YouTube or Vimeo link on its own | The video |
+| A link to another site | Opens in a new tab, and says so |
+
+| Option | What it does |
+| --- | --- |
+| `startLevel` | The first heading's level (2). Gaps between levels are closed |
+| `abbreviations` | `{ WCAG: 'Web Content…' }`, explained where each is first used |
+| `values` | Fills in `{{name}}` |
+| `images` | `markdownImages()` from `@amykapernick/images`, for responsive images |
+
+`@amykapernick/markdown/code.css` styles code blocks. From Notion:
+
+```js
+import { notionBlocks, notionToMarkdown } from '@amykapernick/markdown/notion';
+
+// Notion's image links stop working after an hour, so save them
+const markdown = await notionToMarkdown(await notionBlocks(notion, pageId), { image: saveImage });
+```
+
+## Images
+
+No framework needed. Each image gets several widths, AVIF and WebP with a JPEG or PNG behind them, a blurred
+placeholder without JavaScript, and its size so nothing moves as it loads. Nothing is made bigger than the original, location details are removed,
+and results are kept so each is only made once.
+
+```js
+// Vite: Astro, SvelteKit, React
+plugins: [images()] // from @amykapernick/images/vite
+import photo from './photo.jpg?picture';
+import Picture from '@amykapernick/images/astro'; // or /svelte, or { Picture } from /react
+<Picture image={photo} alt="…" sizes="(width > 60rem) 50vw, 100vw" />
+
+// Anything else
+const make = createImages({ out: `public/images`, base: `/images` });
+const html = pictureHtml(await make(`photos/a.jpg`), { alt: `…` });
+```
+
+| On a picture | |
+| --- | --- |
+| `priority` | Load it straight away, for the main image at the top of a page |
+| `sources={[{ media: '(width < 40rem)', image: square }]}` | A different image on some screens |
+| `fit`, `position` | Match the CSS `object-fit` and `object-position`, for the placeholder |
+
+`toolkit-images photos public/images --manifest images.json` makes a whole folder.
 
 ## Modals
 
@@ -133,14 +184,28 @@ Open one with state, or with no JavaScript:
 <Modal id="delete" title="Delete gift">…</Modal>
 ```
 
-## Starting a project
+## Installing
+
+Packages are on this repo's [releases](https://github.com/amykapernick/toolkit/releases) instead of npm, so there's nothing to log in to.
+All of them share a version.
 
 ```sh
-npx @amykapernick/toolkit new astro-site my-site --flavour wedding
-npx @amykapernick/toolkit add notion-query-all.ts src/utils
+npx --allow-remote=all https://github.com/amykapernick/toolkit/releases/latest/download/toolkit.tgz new astro-site my-site --flavour wedding
+npx toolkit update            # move a project to the newest release
+npx toolkit add notion-query-all.ts src/utils
 ```
 
+In an existing project, list what's used in `package.json`, including what those packages need (`npm ls` says if one's missing):
+
+```json
+"@amykapernick/config": "https://github.com/amykapernick/toolkit/releases/download/v0.5.0/config.tgz"
+```
+
+npm 12 also needs `allow-remote=root` in `.npmrc`, which allows only the addresses in `package.json`.
+
 Packages are for things that should stay the same everywhere. Snippets are copied in to be edited.
+
+To release: `npm run release -- 0.6.0`, then push `prod` and the tag. The `release` workflow does the rest.
 
 ## Workflows
 

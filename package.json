@@ -24,6 +24,8 @@
 		"lint": "run-s -c \"lint:js -- --fix\" \"lint:styles -- --fix\" \"lint:md -- --fix\"",
 		"lint:ci": "run-s -c lint:js lint:styles lint:md",
 		"lint:styles": "stylelint --config config/stylelint.config.mjs \"packages/**/*.css\" \"docs/src/**/*.{css,svelte}\" --ignore-pattern \"packages/cli/templates/**\" --ignore-pattern \"**/dist/**\"",
+		"pack": "node scripts/pack.mjs",
+		"release": "node scripts/release.mjs",
 		"catalogue": "node scripts/catalogue.mjs",
 		"test:site": "playwright test -c docs/config/playwright.config.mjs",
 		"lint:md": "markdownlint-cli2 --config config/markdownlint.config.mjs \"**/*.md\"",

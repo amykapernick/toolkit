@@ -8,12 +8,31 @@
 		".": "./src/index.js",
 		"./picture": "./src/picture.js",
 		"./vite": "./src/vite.js",
-		"./client": { "types": "./client.d.ts" },
-		"./svelte": { "svelte": "./components/Picture.svelte", "default": "./components/Picture.svelte" },
+		"./client": {
+			"types": "./client.d.ts"
+		},
+		"./svelte": {
+			"svelte": "./components/Picture.svelte",
+			"default": "./components/Picture.svelte"
+		},
 		"./react": "./components/Picture.react.js",
 		"./astro": "./components/Picture.astro"
 	},
-	"bin": { "toolkit-images": "./bin/images.js" },
-	"files": ["src", "bin", "components", "client.d.ts"],
-	"dependencies": { "sharp": "^0.35.6" }
+	"bin": {
+		"toolkit-images": "./bin/images.js"
+	},
+	"files": [
+		"src",
+		"bin",
+		"components",
+		"client.d.ts"
+	],
+	"dependencies": {
+		"sharp": "^0.35.6"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/amykapernick/toolkit.git",
+		"directory": "packages/images"
+	}
 }

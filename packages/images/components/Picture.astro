@@ -3,6 +3,8 @@ import { pictureAttributes } from '../src/picture.js';
 
 const { image, alt, sizes, priority, sources, fit, position, style, ...rest } = Astro.props;
 const picture = pictureAttributes(image, { alt, sizes, priority, sources, fit, position });
+// Set below, where linting can see it
+delete picture.img.alt;
 ---
 
-<picture>{picture.sources.map((source) => <source {...source} />)}<img {...picture.img} {...rest} alt={alt} style={[picture.img.style, style].filter(Boolean).join(`;`) || undefined} /></picture>
+<picture>{picture.sources.map((source) => <source {...source} />)}<img {...picture.img} alt={alt} {...rest} style={[picture.img.style, style].filter(Boolean).join(`;`) || undefined} /></picture>

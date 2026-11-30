@@ -22,6 +22,15 @@
 		}
 	}
 
+	figure:has(> pre) {
+		margin: 0 0 1em;
+
+		& figcaption {
+			margin-bottom: 0.25em;
+			color: var(--text_secondary);
+		}
+	}
+
 	.token {
 		&:is(.comment, .punctuation) {
 			color: var(--text_secondary);

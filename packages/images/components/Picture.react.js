@@ -11,6 +11,6 @@ export const Picture = ({ image, alt, sizes, priority, sources, fit = `cover`, p
 		`picture`,
 		null,
 		...picture.sources.map((source) => createElement(`source`, { key: `${source.media}${source.type}`, ...forReact(source) })),
-		createElement(`img`, { ...forReact(picture.img), ...rest, style: { ...blur, ...style } }),
+		createElement(`img`, { ...forReact(picture.img), ...rest, style: { ...blur, ...style } })
 	);
 };

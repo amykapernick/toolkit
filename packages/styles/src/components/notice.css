@@ -11,6 +11,14 @@
 		color: var(--text_primary);
 		overflow-wrap: anywhere;
 
+		& > :first-child {
+			margin-top: 0;
+		}
+
+		& > :last-child {
+			margin-bottom: 0;
+		}
+
 		&:empty {
 			display: none;
 		}

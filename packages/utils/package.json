@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/utils",
-	"version": "0.3.0",
+	"version": "0.5.0",
 	"description": "Helpers: JavaScript, CSS mixins, and Astro plugins",
 	"license": "MIT",
 	"type": "module",
@@ -21,5 +21,10 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.json",
 		"prepack": "npm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/amykapernick/toolkit.git",
+		"directory": "packages/utils"
 	}
 }

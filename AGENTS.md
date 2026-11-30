@@ -17,6 +17,8 @@
 - Config files are named `*.config.mjs` (or another type if a tool is simpler that way), in a `config/` folder, with scripts pointing at them. Framework configs (`eslint.astro.config.mjs`) only hold what's extra.
 - Fonts belong to the flavours (`packages/tokens/src/fonts.js`); Storybook and the docs use them from there.
 - Every npm script has a VS Code task: `node packages/cli/src/index.js vscode` adds new ones. The dev site starts on open.
+- All packages share a version and are released as files on GitHub releases, not npm: `npm run release -- x.y.z`. Packages list each other as `"*"` peers.
+- New images go through `packages/images`, markdown through `packages/markdown`.
 - Config preferences: ESLint 10, Stylelint 18 (with our own use-nesting rule), Prettier, PostCSS with CSS Modules. Framework settings extend the base.
 - Notes for AI tools go in AGENTS.md; CLAUDE.md only points to it.
 - The wedding projects are in progress: their differences from each other don't matter.

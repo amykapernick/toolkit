@@ -10,6 +10,7 @@
 - **Styles:** CSS Modules beside each component, through PostCSS. Use tokens (`var(--text_primary)`), never hex values in
   components. Shared mixins are in `@amykapernick/utils/mixins.css`.
 - **Style:** tabs, backtick strings, ESLint, Stylelint and Prettier from `@amykapernick/config` (see `config/`).
-- **VS Code:** every npm script has a task. After adding one, run `npx @amykapernick/toolkit vscode`.
+- **VS Code:** every npm script has a task. After adding one, run `npx toolkit vscode`.
+- **Toolkit packages** come from a GitHub release. `npx toolkit update` moves them all to the newest.
 - Check `@amykapernick/*` (the toolkit) before writing a component, util, config or workflow.
 - Notes for AI tools go in this file; `CLAUDE.md` only points here.

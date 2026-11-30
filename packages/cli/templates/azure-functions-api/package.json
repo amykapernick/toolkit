@@ -16,7 +16,8 @@
 		"@azure/functions": "^4.0.0"
 	},
 	"devDependencies": {
-		"@amykapernick/config": "^0.4.0",
+		"@amykapernick/config": "{{toolkit}}/config.tgz",
+		"@amykapernick/toolkit": "{{toolkit}}/toolkit.tgz",
 		"@types/node": "^24.0.0",
 		"eslint": "^10.0.0",
 		"prettier": "^3.8.0",

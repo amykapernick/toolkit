@@ -13,3 +13,4 @@ catalogue.local.md
 storybook-static/
 **/tests/report/
 **/tests/results/
+release/

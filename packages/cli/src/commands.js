@@ -11,6 +11,8 @@ const snippetsDir = join(root, `snippets`);
 // Kept in step with @amykapernick/tokens by a test, so the CLI needs no dependencies
 export const flavourNames = [`amyskapers`, `blog`, `talks`, `family`, `joey`, `wedding`, `aimhigher`];
 export const levels = [`AA`, `AAA`];
+const releases = `https://github.com/amykapernick/toolkit/releases/download`;
+const { version } = JSON.parse(readFileSync(join(root, `package.json`), `utf8`));
 export const listTemplates = () => readdirSync(templatesDir).filter((name) => name !== `base`);
 export const listSnippets = () => readdirSync(snippetsDir);
 
@@ -34,7 +36,7 @@ export const createProject = (template, folder, { flavour = `amyskapers`, level 
 			// npm leaves .gitignore and .npmrc out of packages, so they're stored as .tmpl
 			const to = join(target, path.slice(from.length)).replace(/\.tmpl$/, ``);
 			mkdirSync(dirname(to), { recursive: true });
-			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour).replaceAll(`{{level}}`, level));
+			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour).replaceAll(`{{level}}`, level).replaceAll(`{{toolkit}}`, `${releases}/v${version}`));
 		}
 	}
 	setUpVscode(target);
@@ -55,4 +57,24 @@ export const diffSnippet = (snippet, file) => {
 	oneOf(`snippet`, snippet, listSnippets());
 	if (!existsSync(file)) throw new Error(`${file} doesn't exist`);
 	return spawnSync(`diff`, [`-u`, join(snippetsDir, snippet), file], { stdio: `inherit` }).status ?? 1;
+};
+
+/** The newest release's version */
+export const latestVersion = async () => {
+	const response = await fetch(`https://api.github.com/repos/amykapernick/toolkit/releases/latest`);
+	if (!response.ok) throw new Error(`GitHub gave ${response.status} for the newest release`);
+	return (await response.json()).tag_name.replace(/^v/, ``);
+};
+
+/** Moves every toolkit package in a project to one version, giving the names of those that changed */
+export const updateProject = (folder, to) => {
+	const path = join(folder, `package.json`);
+	const before = readFileSync(path, `utf8`);
+	const changed = [];
+	const after = before.replace(/"(@amykapernick\/([\w-]+))":(\s*)"https:\/\/github\.com\/amykapernick\/toolkit\/releases\/download\/v([^/]+)\/[^"]+"/g, (match, name, file, space, from) => {
+		if (from !== to) changed.push(name);
+		return `"${name}":${space}"${releases}/v${to}/${file}.tgz"`;
+	});
+	if (changed.length) writeFileSync(path, after);
+	return changed;
 };

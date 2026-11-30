@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/tokens",
-	"version": "0.2.0",
+	"version": "0.5.0",
 	"description": "Palette, flavours and light/dark themes",
 	"license": "MIT",
 	"type": "module",
@@ -30,5 +30,10 @@
 		"@fontsource/quicksand": "^5.0.0",
 		"@fontsource/rajdhani": "^5.0.0",
 		"@fontsource/source-code-pro": "^5.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/amykapernick/toolkit.git",
+		"directory": "packages/tokens"
 	}
 }

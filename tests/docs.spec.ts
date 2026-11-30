@@ -18,7 +18,7 @@ for (const flavour of Object.keys(flavours)) {
 	}
 }
 
-for (const path of [`/`, `/reference/`, `/editor/`]) {
+for (const path of [`/`, `/content/`, `/reference/`, `/editor/`]) {
 	test(`${path} passes axe`, async ({ page }) => {
 		await page.goto(path);
 		expect(await problems(page)).toEqual([]);
@@ -28,7 +28,7 @@ for (const path of [`/`, `/reference/`, `/editor/`]) {
 
 test(`pages fit a phone`, async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 800 });
-	for (const path of [`/`, `/components/`, `/reference/`, `/editor/`]) {
+	for (const path of [`/`, `/components/`, `/content/`, `/reference/`, `/editor/`]) {
 		await page.goto(path);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
 	}

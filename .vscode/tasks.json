@@ -207,6 +207,20 @@
 			"problemMatcher": [
 				"$eslint-stylish"
 			]
+		},
+		{
+			"label": "pack",
+			"detail": "node scripts/pack.mjs",
+			"type": "npm",
+			"script": "pack",
+			"problemMatcher": []
+		},
+		{
+			"label": "release",
+			"detail": "node scripts/release.mjs",
+			"type": "npm",
+			"script": "release",
+			"problemMatcher": []
 		}
 	]
 }

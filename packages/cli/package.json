@@ -1,9 +1,20 @@
 {
 	"name": "@amykapernick/toolkit",
-	"version": "0.1.0",
+	"version": "0.5.0",
 	"description": "Start projects from templates and copy in snippets",
 	"license": "MIT",
 	"type": "module",
-	"bin": { "toolkit": "./src/index.js" },
-	"files": ["src", "templates", "snippets"]
+	"bin": {
+		"toolkit": "./src/index.js"
+	},
+	"files": [
+		"src",
+		"templates",
+		"snippets"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/amykapernick/toolkit.git",
+		"directory": "packages/cli"
+	}
 }

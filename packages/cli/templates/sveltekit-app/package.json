@@ -24,14 +24,16 @@
 		"lint:js": "eslint -c config/eslint.config.mjs ."
 	},
 	"dependencies": {
-		"@amykapernick/styles": "^0.1.0",
-		"@amykapernick/svelte": "^0.1.0",
-		"@amykapernick/tokens": "^0.2.0",
-		"@amykapernick/utils": "^0.3.0"
+		"@amykapernick/images": "{{toolkit}}/images.tgz",
+		"@amykapernick/styles": "{{toolkit}}/styles.tgz",
+		"@amykapernick/svelte": "{{toolkit}}/svelte.tgz",
+		"@amykapernick/tokens": "{{toolkit}}/tokens.tgz",
+		"@amykapernick/utils": "{{toolkit}}/utils.tgz"
 	},
 	"devDependencies": {
-		"@amykapernick/a11y": "^0.1.0",
-		"@amykapernick/config": "^0.4.0",
+		"@amykapernick/a11y": "{{toolkit}}/a11y.tgz",
+		"@amykapernick/config": "{{toolkit}}/config.tgz",
+		"@amykapernick/toolkit": "{{toolkit}}/toolkit.tgz",
 		"@playwright/test": "^1.65.0",
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/kit": "^3.0.0",

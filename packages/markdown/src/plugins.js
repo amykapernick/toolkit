@@ -1,15 +1,7 @@
 // Satteri plugins. The same list works in Astro and in renderMarkdown
-import { createSlugger, fillPlaceholders } from '@amykapernick/utils';
+import { fillPlaceholders } from '@amykapernick/utils';
+import { element, onlyChild, text } from './hast.js';
 import { videoEmbed } from './video.js';
-
-const element = (tagName, properties, ...children) => ({ type: `element`, tagName, properties, children });
-const text = (value) => ({ type: `text`, value });
-
-/** The only thing in a paragraph, ignoring spaces around it */
-const onlyChild = (paragraph) => {
-	const content = paragraph.children.filter((child) => child.type !== `text` || child.value.trim());
-	return content.length === 1 ? content[0] : null;
-};
 
 /** {{name}} in text and frontmatter becomes a value. Unknown names are left alone */
 export const placeholders = (values) => ({
@@ -66,21 +58,4 @@ export const videos = {
 			ctx.replaceNode(node, element(`iframe`, { src: video.embedUrl, title: ctx.textContent(link), loading: `lazy`, allowfullscreen: true }));
 		},
 	},
-};
-
-/** Adds ids to headings, and collects them. Astro does this itself */
-export const headings = (found) => () => {
-	const slug = createSlugger();
-	return {
-		name: `headings`,
-		element: {
-			filter: [`h1`, `h2`, `h3`, `h4`, `h5`, `h6`],
-			visit(node, ctx) {
-				const content = ctx.textContent(node);
-				const entry = { text: content, depth: Number(node.tagName[1]), slug: slug(content) };
-				found.push(entry);
-				ctx.setProperty(node, `id`, entry.slug);
-			},
-		},
-	};
 };
