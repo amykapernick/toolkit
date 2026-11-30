@@ -1,0 +1,5 @@
+---
+const { colour = `primary`, outline = false } = Astro.props;
+---
+
+<span class="tk-pill" data-variant={outline ? `outline` : undefined} style={`--pill_colour: var(--${colour})`}><slot /></span>

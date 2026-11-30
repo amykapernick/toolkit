@@ -1,0 +1,33 @@
+{
+	"name": "{{name}}",
+	"private": true,
+	"type": "module",
+	"engines": { "node": ">=24.0.0" },
+	"scripts": {
+		"dev": "astro dev --config config/astro.config.mjs",
+		"build": "astro build --config config/astro.config.mjs",
+		"check": "astro check --config config/astro.config.mjs",
+		"lint": "eslint -c config/eslint.config.mjs --fix . && npm run lint:styles -- --fix",
+		"lint:ci": "eslint -c config/eslint.config.mjs . && npm run lint:styles",
+		"lint:styles": "stylelint --config config/stylelint.config.cjs \"src/**/*.{css,astro}\""
+	},
+	"dependencies": {
+		"@amykapernick/astro": "^0.1.0",
+		"@amykapernick/styles": "^0.1.0",
+		"@amykapernick/tokens": "^0.1.0",
+		"@fontsource/montserrat": "^5.0.0",
+		"astro": "^7.4.0"
+	},
+	"devDependencies": {
+		"@amykapernick/config": "^0.1.0",
+		"@astrojs/check": "^0.9.0",
+		"eslint": "^9.0.0",
+		"eslint-plugin-astro": "^1.0.0",
+		"eslint-plugin-jsx-a11y": "^6.10.0",
+		"eslint-plugin-react-hooks": "^7.0.0",
+		"postcss-html": "^1.8.0",
+		"prettier": "^3.8.0",
+		"stylelint": "^17.0.0",
+		"typescript": "^6.0.0"
+	}
+}

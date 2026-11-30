@@ -1,0 +1,22 @@
+@layer toolkit.components {
+	.tk-empty {
+		display: grid;
+		justify-items: center;
+		padding: 1.5em 1em;
+		color: var(--text_secondary);
+		text-align: center;
+		gap: 0.5em;
+
+		&::before {
+			content: '';
+			width: 2em;
+			height: 2em;
+			border: 2px dashed var(--input_border);
+			border-radius: var(--radius);
+		}
+
+		& :is(h2, h3, p) {
+			margin: 0;
+		}
+	}
+}

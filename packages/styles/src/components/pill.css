@@ -1,0 +1,22 @@
+@layer toolkit.components {
+	.tk-pill {
+		--pill_colour: var(--primary);
+
+		display: inline-flex;
+		align-items: center;
+		width: max-content;
+		max-width: 100%;
+		padding: 0.2em 0.8em;
+		border: 1px solid var(--pill_colour);
+		border-radius: 2em;
+		background: color-mix(in oklch, var(--pill_colour) 12%, var(--surface_bg));
+		color: var(--text_primary);
+		font-size: 0.85em;
+		font-weight: 700;
+		gap: 0.4em;
+
+		&[data-variant='outline'] {
+			background: none;
+		}
+	}
+}

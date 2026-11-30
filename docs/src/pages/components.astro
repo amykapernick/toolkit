@@ -1,0 +1,59 @@
+---
+import { Button, Card, EmptyState, Notice, PageTitle, Pill } from '@amykapernick/astro';
+import Layout from '../layouts/Layout.astro';
+import ReactDemo from '../components/ReactDemo';
+import SvelteDemo from '../components/SvelteDemo.svelte';
+---
+
+<Layout title="Components">
+	<PageTitle title="Components"><Button href="/reference">Reference</Button></PageTitle>
+
+	<section class="docs_section">
+		<h2>Buttons</h2>
+		<div class="docs_row"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="text">Text</Button><Button disabled>Disabled</Button></div>
+		<div class="docs_row"><Button tone="success">Approve</Button><Button tone="warning">Archive</Button><Button tone="danger">Delete</Button><Button variant="secondary" tone="danger">Remove</Button></div>
+	</section>
+
+	<section class="docs_section">
+		<h2>Cards</h2>
+		<div class="docs_columns">
+			<Card><h3>Raised</h3><p>The default.</p></Card>
+			<Card variant="plain"><h3>Plain</h3><p>No shadow.</p></Card>
+			<Card variant="primary"><h3>Primary</h3><p>For one thing that matters most.</p></Card>
+		</div>
+	</section>
+
+	<section class="docs_section">
+		<h2>Notices and pills</h2>
+		<div class="docs_columns">
+			<Notice><strong>Info</strong> RSVPs close in May.</Notice>
+			<Notice tone="success"><strong>Saved</strong> Your changes are live.</Notice>
+			<Notice tone="warning"><strong>Careful</strong> This can’t be undone.</Notice>
+			<Notice tone="error"><strong>Not saved</strong> Check your connection.</Notice>
+		</div>
+		<p></p>
+		<div class="docs_row"><Pill>Primary</Pill><Pill colour="green">Green</Pill><Pill colour="navy">Navy</Pill><Pill colour="orange" outline>Outline</Pill></div>
+	</section>
+
+	<section class="docs_section">
+		<h2>Table, skeleton and empty state</h2>
+		<div class="docs_columns">
+			<div class="tk-table" tabindex="0" role="region" aria-label="Filament costs">
+				<table>
+					<thead><tr><th scope="col">Filament</th><th scope="col" data-numeric>Cost</th></tr></thead>
+					<tbody><tr><td>PLA</td><td data-numeric>$24.00</td></tr><tr><td>PETG</td><td data-numeric>$31.50</td></tr></tbody>
+				</table>
+			</div>
+			<div class="tk-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+			<EmptyState title="No gifts yet" message="Add the first one." />
+		</div>
+	</section>
+
+	<section class="docs_section">
+		<h2>Interactive</h2>
+		<div class="docs_columns">
+			<div><SvelteDemo client:load /></div>
+			<div><ReactDemo client:load /></div>
+		</div>
+	</section>
+</Layout>

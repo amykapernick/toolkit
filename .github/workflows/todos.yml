@@ -1,0 +1,16 @@
+# Turns TODO comments into issues. Replaces the tdg and todo-to-issue copies
+name: TODOs to issues
+on:
+  workflow_call:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  todos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: alstr/todo-to-issue-action@v5
+        with:
+          AUTO_ASSIGN: true
+          CLOSE_ISSUES: true

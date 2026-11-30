@@ -1,0 +1,31 @@
+@layer toolkit.components {
+	.tk-table {
+		overflow-x: auto;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+
+		& table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		& thead {
+			background: var(--navy);
+			color: var(--navy_text);
+			text-align: left;
+		}
+
+		& tbody tr:nth-child(2n) {
+			background: var(--raised_bg);
+		}
+
+		& :is(td, th) {
+			padding: 0.5em 0.8em;
+		}
+
+		& [data-numeric] {
+			text-align: right;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+}

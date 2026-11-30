@@ -1,0 +1,50 @@
+---
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Card, PageTitle } from '@amykapernick/astro';
+import Layout from '../layouts/Layout.astro';
+
+// Read from the repo, so this page can't fall out of date. Astro runs from docs/
+const root = join(process.cwd(), `..`);
+const read = (path) => readFileSync(join(root, path), `utf8`);
+const workflows = readdirSync(join(root, `.github/workflows`))
+	.map((file) => ({ file, text: read(`.github/workflows/${file}`) }))
+	.filter(({ text }) => text.includes(`workflow_call`))
+	.map(({ file, text }) => ({ file, name: text.match(/^name: (.+)$/m)[1], about: text.match(/^# (.+)/)?.[1] }));
+const actions = readdirSync(join(root, `.github/actions`)).map((name) => ({ name, about: read(`.github/actions/${name}/action.yml`).match(/^description: (.+)$/m)[1] }));
+const templates = readdirSync(join(root, `packages/cli/templates`)).filter((name) => name !== `base`);
+const snippets = readdirSync(join(root, `packages/cli/snippets`));
+const utils = [`format`, `markdown`, `theme`, `ui`].flatMap((file) =>
+	[...read(`packages/utils/src/${file}.ts`).matchAll(/^export const (\w+)/gm)].map(([, name]) => name));
+---
+
+<Layout title="Reference">
+	<PageTitle title="Reference" />
+	<div class="docs_columns">
+		<Card tag="section">
+			<h2>Workflows</h2>
+			<p>Call with <code>uses: amykapernick/toolkit/.github/workflows/&lt;file&gt;@prod</code></p>
+			<ul>{workflows.map(({ file, name, about }) => <li><strong>{name}</strong> <code>{file}</code>{about && <> {about}</>}</li>)}</ul>
+		</Card>
+		<Card tag="section">
+			<h2>Actions</h2>
+			<p>Call with <code>uses: amykapernick/toolkit/.github/actions/&lt;name&gt;@prod</code></p>
+			<ul>{actions.map(({ name, about }) => <li><strong>{name}</strong> {about}</li>)}</ul>
+		</Card>
+		<Card tag="section">
+			<h2>Templates</h2>
+			<p><code>toolkit new &lt;template&gt; &lt;folder&gt; --flavour house</code></p>
+			<ul>{templates.map((name) => <li>{name}</li>)}</ul>
+		</Card>
+		<Card tag="section">
+			<h2>Snippets</h2>
+			<p><code>toolkit add &lt;snippet&gt; &lt;folder&gt;</code></p>
+			<ul>{snippets.map((name) => <li>{name}</li>)}</ul>
+		</Card>
+		<Card tag="section">
+			<h2>Utils</h2>
+			<p>From <code>@amykapernick/utils</code></p>
+			<ul>{utils.map((name) => <li><code>{name}</code></li>)}</ul>
+		</Card>
+	</div>
+</Layout>

@@ -1,0 +1,10 @@
+{
+	"name": "@amykapernick/styles",
+	"version": "0.1.0",
+	"description": "Base and component CSS, themed by @amykapernick/tokens",
+	"license": "MIT",
+	"type": "module",
+	"exports": { ".": "./src/index.css", "./index.css": "./src/index.css", "./base.css": "./src/base.css", "./components/*.css": "./src/components/*.css", "./mixins.css": "./src/mixins.css" },
+	"files": ["src"],
+	"sideEffects": ["**/*.css"]
+}

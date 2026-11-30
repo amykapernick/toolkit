@@ -1,0 +1,46 @@
+name: Deploy to Netlify
+on:
+  workflow_call:
+    inputs:
+      directory: { type: string, default: dist }
+      production: { type: boolean, default: false }
+    secrets:
+      NETLIFY_AUTH_TOKEN: { required: true }
+      NETLIFY_SITE_ID: { required: true }
+      BUILD_ENV:
+        description: Extra KEY=value lines for the build
+        required: false
+    outputs:
+      url:
+        description: URL of this deploy
+        value: ${{ jobs.deploy.outputs.url }}
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+      - name: Build
+        env:
+          BUILD_ENV: ${{ secrets.BUILD_ENV }}
+        run: |
+          while IFS='=' read -r key value; do
+            if [ -n "$key" ]; then export "$key=$value"; fi
+          done <<< "$BUILD_ENV"
+          npm run build
+      - name: Deploy
+        id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          DIRECTORY: ${{ inputs.directory }}
+          PRODUCTION: ${{ inputs.production }}
+        run: |
+          args=(deploy --no-build --json --dir "$DIRECTORY")
+          if [ "$PRODUCTION" = true ]; then args+=(--prod); fi
+          npx --yes netlify-cli "${args[@]}" > deploy.json
+          echo "url=$(jq -r .deploy_url deploy.json)" >> "$GITHUB_OUTPUT"

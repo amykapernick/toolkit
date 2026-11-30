@@ -1,0 +1,5 @@
+---
+const { tag: Tag = `div`, variant = `raised`, class: className, ...rest } = Astro.props;
+---
+
+<Tag {...rest} class:list={[`tk-card`, className]} data-variant={variant}><slot /></Tag>

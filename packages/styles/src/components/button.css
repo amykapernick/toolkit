@@ -1,0 +1,84 @@
+@layer toolkit.components {
+	.tk-button {
+		--button_colour: var(--primary);
+		--button_text: var(--primary_text);
+		--button_ink: var(--primary_ink);
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		padding: 0.5em 1.1em;
+		border: var(--border_width) solid var(--button_colour);
+		border-radius: var(--button_radius);
+		background:
+			linear-gradient(
+				155deg,
+				color-mix(in oklch, var(--button_colour), #ffffff var(--button_sheen)) 0%,
+				var(--button_colour) 45%
+			);
+		color: var(--button_text);
+		font: inherit;
+		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: none;
+		text-transform: var(--button_transform);
+		cursor: pointer;
+		gap: 0.5em;
+
+		&:hover {
+			background: var(--surface_bg);
+			color: var(--button_ink);
+		}
+
+		&:disabled {
+			opacity: 0.55;
+			cursor: not-allowed;
+		}
+
+		& svg {
+			width: auto;
+			height: 1em;
+		}
+
+		&[data-tone='success'] {
+			--button_colour: var(--success);
+			--button_text: var(--success_text);
+			--button_ink: var(--success_ink);
+		}
+
+		&[data-tone='warning'] {
+			--button_colour: var(--warning);
+			--button_text: var(--warning_text);
+			--button_ink: var(--warning_ink);
+		}
+
+		&[data-tone='danger'] {
+			--button_colour: var(--error);
+			--button_text: var(--error_text);
+			--button_ink: var(--error_ink);
+		}
+
+		&[data-variant='secondary'] {
+			background: transparent;
+			color: var(--button_ink);
+
+			&:hover {
+				background: var(--button_colour);
+				color: var(--button_text);
+			}
+		}
+
+		&[data-variant='text'] {
+			min-height: 0;
+			padding: 0;
+			border-color: transparent;
+			background: none;
+			color: var(--button_ink);
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}

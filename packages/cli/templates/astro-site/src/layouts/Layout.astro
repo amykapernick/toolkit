@@ -1,0 +1,21 @@
+---
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/700.css';
+import '../styles/app.css';
+import { ThemeScript } from '@amykapernick/astro';
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU" data-flavour="{{flavour}}">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{title}</title>
+		<ThemeScript />
+	</head>
+	<body>
+		<main class="page"><slot /></main>
+	</body>
+</html>

@@ -1,0 +1,11 @@
+{
+	"name": "@amykapernick/astro",
+	"version": "0.1.0",
+	"description": "Static Astro components on @amykapernick/styles. Use the React or Svelte package for interactive ones",
+	"license": "MIT",
+	"type": "module",
+	"exports": { ".": "./src/index.ts", "./*.astro": "./src/*.astro" },
+	"files": ["src"],
+	"peerDependencies": { "@amykapernick/styles": "^0.1.0", "@amykapernick/tokens": "^0.1.0", "astro": ">=5" },
+	"dependencies": { "@amykapernick/utils": "^0.1.0" }
+}

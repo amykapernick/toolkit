@@ -1,0 +1,30 @@
+@layer toolkit.components {
+	.tk-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		margin-bottom: 1em;
+		border-bottom: 1px solid var(--border);
+		gap: 0 1.5em;
+
+		& [role='tab'] {
+			min-height: 2.75rem;
+			padding: 0;
+			border: 0;
+			border-bottom: 3px solid transparent;
+			background: none;
+			color: var(--text_secondary);
+			font: inherit;
+			font-weight: 600;
+			cursor: pointer;
+
+			&:hover {
+				text-decoration: underline;
+			}
+
+			&[aria-selected='true'] {
+				border-color: var(--primary_ink);
+				color: var(--primary_ink);
+			}
+		}
+	}
+}

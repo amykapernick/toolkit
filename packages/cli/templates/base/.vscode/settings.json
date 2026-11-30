@@ -1,0 +1,7 @@
+{
+	"css.validate": false,
+	"stylelint.configFile": "./config/stylelint.config.cjs",
+	"stylelint.validate": ["css", "postcss", "svelte", "astro"],
+	"prettier.configPath": "./config/prettier.config.cjs",
+	"eslint.options": { "overrideConfigFile": "./config/eslint.config.mjs" }
+}

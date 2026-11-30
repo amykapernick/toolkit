@@ -1,0 +1,30 @@
+# Validates on pull requests, deploys on push
+name: Deploy to Cloudflare Workers
+on:
+  workflow_call:
+    inputs:
+      working-directory: { type: string, default: "." }
+    secrets:
+      CLOUDFLARE_API_TOKEN: { required: true }
+      CLOUDFLARE_ACCOUNT_ID: { required: true }
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+        with:
+          working-directory: ${{ inputs.working-directory }}
+      # `wrangler types` reads secret names from .dev.vars; the example file has no real values
+      - run: if [ -f .dev.vars.example ]; then cp .dev.vars.example .dev.vars; fi
+        working-directory: ${{ inputs.working-directory }}
+      - run: npm run check --if-present && npm test --if-present && npm run build --if-present
+        working-directory: ${{ inputs.working-directory }}
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ${{ inputs.working-directory }}
+          command: ${{ github.event_name == 'pull_request' && 'deploy --dry-run' || 'deploy' }}

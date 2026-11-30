@@ -1,0 +1,9 @@
+{
+	"name": "@amykapernick/toolkit",
+	"version": "0.1.0",
+	"description": "Start projects from templates and copy in snippets",
+	"license": "MIT",
+	"type": "module",
+	"bin": { "toolkit": "./src/index.js" },
+	"files": ["src", "templates", "snippets"]
+}

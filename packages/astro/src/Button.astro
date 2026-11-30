@@ -1,0 +1,7 @@
+---
+const { variant = `primary`, tone, href, class: className, ...rest } = Astro.props;
+const Tag = href === undefined ? `button` : `a`;
+const own = href === undefined ? { type: `button` } : { href };
+---
+
+<Tag {...own} {...rest} class:list={[`tk-button`, className]} data-variant={variant} data-tone={tone}><slot /></Tag>

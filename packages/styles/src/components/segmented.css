@@ -1,0 +1,43 @@
+@layer toolkit.components {
+	.tk-segmented {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.tk-segmented_options {
+		display: flex;
+		flex-wrap: wrap;
+		width: max-content;
+		max-width: 100%;
+		overflow: hidden;
+		border: 1px solid var(--primary_ink);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+
+		& label {
+			padding: 0.5em 1em;
+			color: var(--primary_ink);
+			cursor: pointer;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+
+		& input:checked + label {
+			background: var(--primary);
+			color: var(--primary_text);
+		}
+
+		& input:focus-visible + label {
+			outline: 3px solid var(--focus);
+			outline-offset: -5px;
+		}
+
+		& input:checked:focus-visible + label {
+			outline-color: var(--primary_text);
+		}
+	}
+}

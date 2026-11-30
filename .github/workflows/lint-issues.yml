@@ -1,0 +1,16 @@
+# Files one issue per lint rule that --fix can't resolve, and closes them once fixed
+name: Lint issues
+on:
+  workflow_call:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+      - run: npx --no-install lint-and-file-issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

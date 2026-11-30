@@ -1,0 +1,37 @@
+@layer toolkit.components {
+	.tk-modal {
+		width: min(40em, 100% - 2em);
+		max-height: calc(100dvh - 2em);
+		padding: 1.5em;
+		border: var(--border_width) solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+		box-shadow: var(--shadow_popover);
+		color: var(--text_primary);
+
+		&::backdrop {
+			background: rgb(0 0 0 / 60%);
+		}
+	}
+
+	.tk-modal_head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1em;
+		gap: 0.5em 1em;
+
+		& h2 {
+			margin: 0;
+		}
+	}
+
+	.tk-modal_actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		margin-top: 1.5em;
+		gap: 0.5em;
+	}
+}

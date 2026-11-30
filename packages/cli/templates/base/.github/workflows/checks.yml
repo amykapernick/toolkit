@@ -1,0 +1,14 @@
+name: Checks
+on:
+  push:
+    branches: [prod]
+  pull_request:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  checks:
+    uses: amykapernick/toolkit/.github/workflows/node-checks.yml@prod
+  todos:
+    if: github.event_name == 'push'
+    uses: amykapernick/toolkit/.github/workflows/todos.yml@prod

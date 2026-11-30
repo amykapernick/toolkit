@@ -1,0 +1,28 @@
+name: Commit changes
+description: Commits and pushes generated files, if they changed. Needs contents write permission
+inputs:
+  paths:
+    description: Files to commit, separated by spaces
+    required: true
+  message:
+    description: Commit message
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        MESSAGE: ${{ inputs.message }}
+      run: |
+        read -ra paths <<< "$PATHS"
+        git add -- "${paths[@]}"
+        if git diff --cached --quiet; then
+          echo "Nothing changed"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "$MESSAGE"
+        git pull --rebase
+        git push

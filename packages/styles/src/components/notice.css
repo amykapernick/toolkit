@@ -1,0 +1,36 @@
+@layer toolkit.components {
+	.tk-notice {
+		--notice_bg: var(--info_bg);
+		--notice_ink: var(--info_ink);
+
+		padding: 0.8em 1em;
+		border: 1px solid var(--notice_ink);
+		border-radius: var(--radius);
+		background: var(--notice_bg);
+		color: var(--text_primary);
+		overflow-wrap: anywhere;
+
+		&:empty {
+			display: none;
+		}
+
+		& strong {
+			color: var(--notice_ink);
+		}
+
+		&[data-tone='success'] {
+			--notice_bg: var(--success_bg);
+			--notice_ink: var(--success_ink);
+		}
+
+		&[data-tone='warning'] {
+			--notice_bg: var(--warning_bg);
+			--notice_ink: var(--warning_ink);
+		}
+
+		&[data-tone='error'] {
+			--notice_bg: var(--error_bg);
+			--notice_ink: var(--error_ink);
+		}
+	}
+}

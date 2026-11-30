@@ -1,0 +1,55 @@
+/* For projects on postcss-advanced-variables (@mixin/@include), merged from the house, wishlist and
+   wedding copies. Plain-CSS projects don't need this file. */
+
+@mixin sr_only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	white-space: nowrap;
+	clip-path: inset(50%);
+}
+
+@mixin remove_sr_only {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: auto;
+	white-space: normal;
+	clip-path: none;
+}
+
+@mixin block_link {
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+}
+
+@mixin container_spacing {
+	padding: 20px;
+
+	@media (width >= 45em) {
+		padding: 40px;
+	}
+
+	@media (width >= 60em) {
+		padding: 40px 5vw;
+	}
+
+	@media (width >= 80em) {
+		padding: 40px calc(50vw - 35em);
+	}
+}
+
+@mixin subtitle {
+	color: var(--text_secondary);
+	font-size: 0.8em;
+	font-weight: 800;
+	text-transform: uppercase;
+}

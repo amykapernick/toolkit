@@ -1,0 +1,57 @@
+name: Deploy to Azure Static Web Apps
+on:
+  workflow_call:
+    inputs:
+      app-location: { type: string, default: "/" }
+      api-location: { type: string, default: "" }
+      output-location: { type: string, default: dist }
+    secrets:
+      AZURE_STATIC_WEB_APPS_API_TOKEN: { required: true }
+      BUILD_ENV:
+        description: Extra KEY=value lines for the build
+        required: false
+    outputs:
+      url:
+        description: URL of this deploy
+        value: ${{ jobs.deploy.outputs.url }}
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  deploy:
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deploy.outputs.static_web_app_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+        with:
+          working-directory: .${{ inputs.app-location }}
+      - name: Build
+        env:
+          BUILD_ENV: ${{ secrets.BUILD_ENV }}
+        working-directory: .${{ inputs.app-location }}
+        run: |
+          while IFS='=' read -r key value; do
+            if [ -n "$key" ]; then export "$key=$value"; fi
+          done <<< "$BUILD_ENV"
+          npm run build
+      - id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ github.token }}
+          action: upload
+          app_location: .${{ inputs.app-location }}/${{ inputs.output-location }}
+          api_location: ${{ inputs.api-location }}
+          output_location: ""
+          skip_app_build: true
+  close:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close

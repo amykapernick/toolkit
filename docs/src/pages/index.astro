@@ -1,0 +1,39 @@
+---
+import { contrastPairs, resolveFlavour, flavours, hues, THEMES } from '@amykapernick/tokens';
+import { Button, Card, PageTitle, Pill } from '@amykapernick/astro';
+import Layout from '../layouts/Layout.astro';
+
+const resolved = Object.keys(flavours).map((name) => resolveFlavour(name));
+const lowest = (flavour, theme) => Math.min(...contrastPairs(flavour[theme]).map(({ ratio }) => ratio)).toFixed(1);
+---
+
+<Layout title="Flavours">
+	<PageTitle title="Flavours" />
+	<p>Each project has a flavour, and each flavour has a light and dark theme.</p>
+
+	<section class="docs_section docs_flavours">
+		{resolved.flatMap((flavour) => THEMES.map((theme) => (
+			<section data-flavour={flavour.name} data-theme={theme} aria-label={`${flavour.label}, ${theme}`}>
+				<h2>{flavour.label}</h2>
+				<p class="docs_display">Quokkas</p>
+				<Card>
+					<h3>{theme === `light` ? `Light` : `Dark`} theme</h3>
+					<p>Body text with <a href="#palette">a link</a>.</p>
+					<div class="docs_row">
+						<Button>Save</Button>
+						<Button variant="secondary">Cancel</Button>
+					</div>
+					<div class="docs_row"><Pill>Primary</Pill><Pill colour="green">Green</Pill></div>
+					<p>Lowest contrast {lowest(flavour, theme)}:1</p>
+				</Card>
+			</section>
+		)))}
+	</section>
+
+	<section class="docs_section" id="palette">
+		<h2>Shared palette</h2>
+		<ul class="docs_swatches">
+			{Object.keys(hues).map((name) => <li class="docs_swatch" style={`background: var(--${name}); color: var(--${name}_text)`}>{name}</li>)}
+		</ul>
+	</section>
+</Layout>

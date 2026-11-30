@@ -1,0 +1,31 @@
+{
+	"name": "@amykapernick/config",
+	"version": "0.1.0",
+	"description": "Shared ESLint, Stylelint, Prettier and TypeScript config",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./eslint": "./eslint/index.mjs",
+		"./eslint/svelte": "./eslint/svelte.mjs",
+		"./eslint/astro": "./eslint/astro.mjs",
+		"./eslint/react": "./eslint/react.mjs",
+		"./stylelint": "./stylelint.cjs",
+		"./prettier": "./prettier.cjs",
+		"./tsconfig/*.json": "./tsconfig/*.json"
+	},
+	"bin": { "lint-and-file-issues": "./bin/lint-and-file-issues.mjs" },
+	"files": ["eslint", "tsconfig", "bin", "*.cjs"],
+	"dependencies": {
+		"@stylistic/eslint-plugin": "^5.0.0",
+		"@typescript-eslint/eslint-plugin": "^8.74.0",
+		"@typescript-eslint/parser": "^8.74.0",
+		"eslint-plugin-import": "^2.32.0",
+		"globals": "^17.0.0",
+		"stylelint-config-property-sort-order-smacss": "^11.0.0",
+		"stylelint-config-standard": "^40.0.0",
+		"stylelint-order": "^8.0.0",
+		"stylelint-use-nesting": "^6.0.0"
+	},
+	"peerDependencies": { "eslint": "^9.0.0", "stylelint": "^17.0.0" },
+	"peerDependenciesMeta": { "eslint": { "optional": true }, "stylelint": { "optional": true } }
+}

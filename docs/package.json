@@ -1,0 +1,28 @@
+{
+	"name": "docs",
+	"private": true,
+	"type": "module",
+	"scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+	"dependencies": {
+		"@amykapernick/astro": "*",
+		"@amykapernick/react": "*",
+		"@amykapernick/styles": "*",
+		"@amykapernick/svelte": "*",
+		"@amykapernick/tokens": "*",
+		"@amykapernick/utils": "*",
+		"@astrojs/react": "^7.1.0",
+		"@astrojs/svelte": "^9.1.0",
+		"@fontsource-variable/bricolage-grotesque": "^5.0.0",
+		"@fontsource/baskervville": "^5.0.0",
+		"@fontsource/caveat": "^5.0.0",
+		"@fontsource/dm-serif-display": "^5.0.0",
+		"@fontsource/montserrat": "^5.0.0",
+		"@fontsource/ms-madi": "^5.0.0",
+		"@fontsource/rajdhani": "^5.0.0",
+		"@fontsource/source-code-pro": "^5.0.0",
+		"astro": "^7.4.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"svelte": "^5.50.0"
+	}
+}

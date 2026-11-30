@@ -1,0 +1,25 @@
+# Lint, type check, test and build. Scripts the project doesn't have are skipped
+name: Node checks
+on:
+  workflow_call:
+    inputs:
+      node-version: { type: string, default: "24" }
+      working-directory: { type: string, default: "." }
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: ${{ inputs.working-directory }}
+      - run: npm run lint:ci --if-present
+      - run: npm run check --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present

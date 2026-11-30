@@ -1,0 +1,31 @@
+@layer toolkit.components {
+	.tk-card {
+		position: relative;
+		padding: 1em;
+		border: var(--border_width) solid var(--border);
+		border-radius: var(--radius);
+		background: linear-gradient(var(--surface_bg), var(--raised_bg));
+		box-shadow: var(--shadow);
+		color: var(--text_primary);
+		overflow-wrap: anywhere;
+
+		& > :last-child {
+			margin-bottom: 0;
+		}
+
+		&[data-variant='plain'] {
+			background: var(--surface_bg);
+			box-shadow: none;
+		}
+
+		&[data-variant='primary'] {
+			border-color: var(--primary);
+			background: var(--primary);
+			color: var(--primary_text);
+
+			& :is(h1, h2, h3, h4, h5, a) {
+				color: inherit;
+			}
+		}
+	}
+}

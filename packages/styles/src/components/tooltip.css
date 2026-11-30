@@ -1,0 +1,31 @@
+@layer toolkit.components {
+	.tk-tooltip {
+		display: inline-block;
+		position: relative;
+
+		& [role='tooltip'] {
+			visibility: hidden;
+			position: absolute;
+			z-index: 1;
+			bottom: 100%;
+			left: 50%;
+			width: max-content;
+			max-width: min(300px, calc(50vw - 1em));
+			margin-bottom: 0.3em;
+			padding: 0.3em 0.7em;
+			transform: translateX(-50%);
+			transition: opacity 0.15s ease;
+			border-radius: 0.2em;
+			opacity: 0;
+			background: var(--text_primary);
+			color: var(--page_bg);
+			font-size: 0.8em;
+			pointer-events: none;
+		}
+
+		&:is(:hover, :focus-within, [data-open='true']):not([data-dismissed='true']) [role='tooltip'] {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+}

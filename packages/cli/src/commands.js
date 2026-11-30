@@ -1,0 +1,54 @@
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL(`../`, import.meta.url));
+const templatesDir = join(root, `templates`);
+const snippetsDir = join(root, `snippets`);
+
+// Kept in step with @amykapernick/tokens by a test, so the CLI needs no dependencies
+export const flavourNames = [`kapers`, `blog`, `talks`, `house`, `wishlist`, `printing`, `wedding`, `scavenger_hunt`];
+export const listTemplates = () => readdirSync(templatesDir).filter((name) => name !== `base`);
+export const listSnippets = () => readdirSync(snippetsDir);
+
+const oneOf = (kind, value, options) => {
+	if (!options.includes(value)) throw new Error(`Unknown ${kind} "${value}". Use one of: ${options.join(`, `)}`);
+};
+
+export const createProject = (template, folder, { flavour = `kapers` } = {}) => {
+	oneOf(`template`, template, listTemplates());
+	oneOf(`flavour`, flavour, flavourNames);
+	const target = resolve(folder);
+	if (existsSync(target) && readdirSync(target).length) throw new Error(`${target} isn't empty`);
+	const name = basename(target).toLowerCase().replace(/[^a-z0-9._-]+/g, `-`);
+
+	for (const source of [`base`, template]) {
+		const from = join(templatesDir, source);
+		for (const entry of readdirSync(from, { recursive: true, withFileTypes: true })) {
+			if (!entry.isFile()) continue;
+			const path = join(entry.parentPath, entry.name);
+			// npm leaves .gitignore and .npmrc out of packages, so they're stored as .tmpl
+			const to = join(target, path.slice(from.length)).replace(/\.tmpl$/, ``);
+			mkdirSync(dirname(to), { recursive: true });
+			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour));
+		}
+	}
+	return target;
+};
+
+export const addSnippet = (snippet, folder, { force = false } = {}) => {
+	oneOf(`snippet`, snippet, listSnippets());
+	const to = join(resolve(folder), snippet);
+	if (existsSync(to) && !force) throw new Error(`${to} already exists. Compare with "toolkit diff", or use --force`);
+	mkdirSync(dirname(to), { recursive: true });
+	copyFileSync(join(snippetsDir, snippet), to);
+	return to;
+};
+
+/** 0 if they match, 1 if they differ */
+export const diffSnippet = (snippet, file) => {
+	oneOf(`snippet`, snippet, listSnippets());
+	if (!existsSync(file)) throw new Error(`${file} doesn't exist`);
+	return spawnSync(`diff`, [`-u`, join(snippetsDir, snippet), file], { stdio: `inherit` }).status ?? 1;
+};

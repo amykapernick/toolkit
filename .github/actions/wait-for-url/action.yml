@@ -1,0 +1,19 @@
+name: Wait for URL
+description: Waits for a deploy preview to respond (up to 5 minutes)
+inputs:
+  url:
+    description: URL to check
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        URL: ${{ inputs.url }}
+      run: |
+        for _ in $(seq 1 30); do
+          if curl -sfo /dev/null "$URL"; then exit 0; fi
+          sleep 10
+        done
+        echo "$URL didn't respond in time" >&2
+        exit 1

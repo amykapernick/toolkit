@@ -1,0 +1,70 @@
+---
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/rajdhani/400.css';
+import '@fontsource/rajdhani/700.css';
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/caveat/700.css';
+import '@fontsource/baskervville/400.css';
+import '@fontsource/ms-madi/400.css';
+import '@fontsource/source-code-pro/400.css';
+import '@fontsource-variable/bricolage-grotesque';
+import '@amykapernick/tokens/css';
+import '@amykapernick/styles/index.css';
+import '../styles/docs.css';
+import { flavours } from '@amykapernick/tokens';
+import { ThemeScript } from '@amykapernick/astro';
+
+const { title } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, ``) || `/`;
+const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/reference`, `Reference`]];
+---
+
+<!doctype html>
+<html lang="en-AU" data-flavour="kapers">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{title} | Toolkit</title>
+		<ThemeScript />
+		<script is:inline define:vars={{ names: Object.keys(flavours) }}>
+			try {
+				const saved = localStorage.getItem('flavour');
+				if (names.includes(saved)) document.documentElement.dataset.flavour = saved;
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<header class="docs_header">
+			<nav aria-label="Main">
+				{links.map(([href, label]) => <a href={href} aria-current={path === href ? `page` : undefined}>{label}</a>)}
+			</nav>
+			<div class="docs_controls">
+				<div class="tk-field">
+					<label for="flavour">Flavour</label>
+					<select id="flavour">{Object.entries(flavours).map(([name, { label }]) => <option value={name}>{label}</option>)}</select>
+				</div>
+				<div class="tk-field">
+					<label for="theme">Theme</label>
+					<select id="theme"><option value="">Device</option><option value="light">Light</option><option value="dark">Dark</option></select>
+				</div>
+			</div>
+		</header>
+		<main class="docs_main"><slot /></main>
+		<script>
+			import { setTheme } from '@amykapernick/utils';
+
+			const root = document.documentElement;
+			const flavour = document.querySelector<HTMLSelectElement>('#flavour')!;
+			const theme = document.querySelector<HTMLSelectElement>('#theme')!;
+			flavour.value = root.dataset.flavour ?? 'kapers';
+			theme.value = root.dataset.theme ?? '';
+			flavour.addEventListener('change', () => {
+				root.dataset.flavour = flavour.value;
+				try { localStorage.setItem('flavour', flavour.value); } catch { /* still applied */ }
+			});
+			theme.addEventListener('change', () => setTheme((theme.value || null) as 'light' | 'dark' | null));
+		</script>
+	</body>
+</html>
