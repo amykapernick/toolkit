@@ -5,7 +5,7 @@
 * { box-sizing: border-box; }
 body { max-width: 70rem; margin: 0 auto; padding: 1rem; background: var(--bg); color: var(--text); font: 1.125rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
 a { color: var(--link); }
-td a { display: inline-block; padding: 0.5rem 0; }
+td a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 h2 { margin-top: 2.5rem; }
 table { width: 100%; border-collapse: collapse; }
@@ -23,40 +23,10 @@ svg { display: block; width: 100%; height: 6rem; fill: var(--error); }
 <body>
 <main>
 <h1>Toolkit accessibility</h1>
-<p>172 tests against WCAG 2 AAA on <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>: <strong class="a11y_error">6 errors</strong>, and 66 to check by hand.</p>
+<p>172 tests against WCAG 2 AAA on <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>: <strong>0 errors</strong>, and 66 to check by hand.</p>
 
 <h2>Errors</h2>
-<details class="a11y_issues"><summary>Astro: Card: 3</summary><ul><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
-<p class="a11y_quiet">Plain (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
-<p class="a11y_quiet">Primary (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
-<p class="a11y_quiet">Raised (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li></ul></details><details class="a11y_issues"><summary>Astro: Modal: 2</summary><ul><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
-<p class="a11y_quiet">Closed (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
-<p class="a11y_quiet">Open (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li></ul></details><details class="a11y_issues"><summary>Astro: EmptyState: 1</summary><ul><li>
-<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
-<pre><code>&lt;h2>No gifts yet&lt;/h2></code></pre>
-<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
-First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
-</li></ul></details>
+<p>None.</p>
 <h2>To check by hand</h2>
 <details class="a11y_issues"><summary>React: Overview: 28</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
@@ -391,13 +361,43 @@ First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
 </li></ul></details>
 <h2>Components</h2>
 <table class="a11y_table"><caption>What was tested last time</caption><thead><tr><th scope="col">Component</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><th scope="row">Astro: Card</th><td>6</td><td class="a11y_error">3</td><td>2</td></tr><tr><th scope="row">Astro: Modal</th><td>4</td><td class="a11y_error">2</td><td>2</td></tr><tr><th scope="row">Astro: EmptyState</th><td>2</td><td class="a11y_error">1</td><td>1</td></tr><tr><th scope="row">Astro: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">Astro: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Astro: PageTitle</th><td>4</td><td>0</td><td>2</td></tr><tr><th scope="row">Astro: Picture</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>4</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>28</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>1</td></tr></tbody></table>
+<tbody><tr><th scope="row">Astro: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">Astro: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Astro: EmptyState</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Modal</th><td>4</td><td>0</td><td>2</td></tr><tr><th scope="row">Astro: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Astro: PageTitle</th><td>4</td><td>0</td><td>2</td></tr><tr><th scope="row">Astro: Picture</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>4</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>28</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>1</td></tr></tbody></table>
 <h2>Fixed in the last 90 days</h2>
-<p>None.</p>
+<details class="a11y_issues"><summary>Astro: Card: 3</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Plain (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Primary (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Raised (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Modal: 2</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
+<p class="a11y_quiet">Closed (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
+<p class="a11y_quiet">Open (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: EmptyState: 1</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>No gifts yet&lt;/h2></code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+Fixed <time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time>, first seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details>
 <h2>Runs</h2>
-<svg class="a11y_chart" viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="100" width="8" height="0"/><rect x="11" y="100" width="8" height="0"/><rect x="21" y="100" width="8" height="0"/><rect x="31" y="100" width="8" height="0"/><rect x="41" y="0" width="8" height="100"/></svg>
+<svg class="a11y_chart" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="100" width="8" height="0"/><rect x="11" y="100" width="8" height="0"/><rect x="21" y="100" width="8" height="0"/><rect x="31" y="100" width="8" height="0"/><rect x="41" y="0" width="8" height="100"/><rect x="51" y="100" width="8" height="0"/></svg>
 <table class="a11y_table"><caption>Errors in the last 30 runs, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">Commit</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><td><time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/f6a1e535412f3561cb4b5a44e135c413184d41f4">f6a1e53</a></td><td>172</td><td>6</td><td>66</td></tr><tr><td><time datetime="2026-11-30T12:51:18.266Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/4287ddf9d9cfeae3e7fdca0bc0c41504a03aef3c">4287ddf</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:43:48.493Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/af9fa51d9f344fca3da2b317c1f30a431f5e5593">af9fa51</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/3b0a0e108bd32f7ade03a7b1e11352adc2264598">3b0a0e1</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
+<tbody><tr><td><time datetime="2026-11-30T13:23:30.956Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/539be1c4af2bc70f6dc3ca1e90fc3409554d4637">539be1c</a></td><td>172</td><td>0</td><td>66</td></tr><tr><td><time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/f6a1e535412f3561cb4b5a44e135c413184d41f4">f6a1e53</a></td><td>172</td><td>6</td><td>66</td></tr><tr><td><time datetime="2026-11-30T12:51:18.266Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/4287ddf9d9cfeae3e7fdca0bc0c41504a03aef3c">4287ddf</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:43:48.493Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/af9fa51d9f344fca3da2b317c1f30a431f5e5593">af9fa51</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/3b0a0e108bd32f7ade03a7b1e11352adc2264598">3b0a0e1</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
 </main>
 </body>
 </html>
