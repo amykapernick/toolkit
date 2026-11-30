@@ -1,4 +1,10 @@
-import { a11yConfig } from '@amykapernick/a11y';
-import options from './a11y.options.mjs';
+import { fileURLToPath } from 'node:url';
 
-export default a11yConfig(options);
+/** @type {import('@amykapernick/a11y').Options} */
+export default {
+	root: fileURLToPath(new URL(`..`, import.meta.url)),
+	port: 4321,
+	level: `{{level}}`,
+	command: `npm run dev -- --port 4321`,
+	// Pages that share a template can be sampled: samples: [{ pattern: `^/blog/[^/]+/?$` }]
+};

@@ -1,4 +1,9 @@
-import { a11yConfig } from '@amykapernick/a11y';
-import options from './a11y.options.mjs';
+import { fileURLToPath } from 'node:url';
 
-export default a11yConfig(options);
+/** @type {import('@amykapernick/a11y').Options} */
+export default {
+	root: fileURLToPath(new URL(`..`, import.meta.url)),
+	port: 4397,
+	level: `AAA`,
+	command: `npx vite preview . --config config/preview.config.mjs --outDir dist --port 4397 --strictPort`,
+};

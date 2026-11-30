@@ -18,9 +18,9 @@
 		"lint:styles": "stylelint --config config/stylelint.config.mjs \"src/**/*.{css,svelte}\"",
 		"preview": "vite preview --config config/vite.config.mjs",
 		"format": "prettier --config config/prettier.config.mjs --write src",
-		"test:a11y": "playwright test -c config/a11y.config.mjs",
+		"test:a11y": "playwright test -c config/playwright.config.mjs",
 		"test:report": "playwright show-report tests/report",
-		"lint:md": "markdownlint-cli2 --config config/.markdownlint-cli2.mjs \"**/*.md\"",
+		"lint:md": "markdownlint-cli2 --config config/markdownlint.config.mjs \"**/*.md\"",
 		"lint:js": "eslint -c config/eslint.config.mjs ."
 	},
 	"dependencies": {

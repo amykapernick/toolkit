@@ -1,6 +1,6 @@
 // Combine with the main one: [...base, ...astro]. Needs eslint-plugin-astro and eslint-plugin-jsx-a11y-x
 import astro from 'eslint-plugin-astro';
-import { browserAndNode, parser, plugins, rules } from './eslint.mjs';
+import { browserAndNode, parser, plugins, rules } from './eslint.config.mjs';
 
 export default [
 	...astro.configs.recommended,

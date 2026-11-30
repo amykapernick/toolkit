@@ -15,9 +15,9 @@
 		"preview": "astro preview --config config/astro.config.mjs",
 		"lint:html": "html-validate --config config/htmlvalidate.config.mjs \"dist/**/*.html\"",
 		"format": "prettier --config config/prettier.config.mjs --write src",
-		"test:a11y": "playwright test -c config/a11y.config.mjs",
+		"test:a11y": "playwright test -c config/playwright.config.mjs",
 		"test:report": "playwright show-report tests/report",
-		"lint:md": "markdownlint-cli2 --config config/.markdownlint-cli2.mjs \"**/*.md\"",
+		"lint:md": "markdownlint-cli2 --config config/markdownlint.config.mjs \"**/*.md\"",
 		"lint:js": "eslint -c config/eslint.config.mjs ."
 	},
 	"dependencies": {

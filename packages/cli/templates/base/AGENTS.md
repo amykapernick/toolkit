@@ -4,7 +4,7 @@
 - **Semantic HTML first.** Use the native element (`button`, `a`, `dialog`, `details`, `fieldset`, `nav`, `ol`) before a `div`,
   and browser features before JavaScript. Only use ARIA when nothing in HTML does the job; prefer visible or `.sr-only` text.
 - **Accessibility:** WCAG 2.2 {{level}} has to pass; AAA is the aim. Don't lower or skip a check to make it pass.
-- **Config** goes in `config/`, as `.mjs`, with scripts pointing at it. Framework settings (`eslint.astro`) are combined
+- **Config** goes in `config/`, named `*.config.mjs`, with scripts pointing at it. Framework settings (`eslint.astro`) are combined
   with the main ones.
 - **Markdown** goes through `@amykapernick/markdown`.
 - **Styles:** CSS Modules beside each component, through PostCSS. Use tokens (`var(--text_primary)`), never hex values in

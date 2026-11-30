@@ -7,17 +7,17 @@
 	"exports": {
 		"./*.json": "./*.json",
 		"./postcss": {
-			"types": "./postcss.d.mts",
-			"default": "./postcss.mjs"
+			"types": "./postcss.config.d.mts",
+			"default": "./postcss.config.mjs"
 		},
-		"./*": "./*.mjs"
+		"./*": "./*.config.mjs"
 	},
 	"bin": {
 		"lint-and-file-issues": "./bin/lint-and-file-issues.mjs"
 	},
 	"files": [
-		"*.mjs",
-		"*.d.mts",
+		"*.config.mjs",
+		"*.config.d.mts",
 		"tsconfig.*.json",
 		"stylelint-rules",
 		"bin"

@@ -74,9 +74,9 @@ link text, headings, reflow, text spacing, motion, forms, consistency across pag
 from pixels.
 
 ```js
-// config/a11y.options.mjs: what to test
+// config/a11y.config.mjs: what to test
 export default { port: 4321, command: `npm run dev`, level: `AA` };
-// config/a11y.config.mjs, run with -c
+// config/playwright.config.mjs, run with -c
 export default a11yConfig(options);
 // tests/a11y.spec.mjs
 await a11ySuite(options);
@@ -90,7 +90,7 @@ pull request needs, as boxes to tick.
 
 ## Config
 
-Config files go in `config/`, as `.mjs`. Framework settings are separate, and combined with the main ones:
+Config files go in `config/`, named `*.config.mjs`. Framework settings are separate, and combined with the main ones:
 
 ```js
 // config/eslint.config.mjs. Also eslint.react and eslint.svelte

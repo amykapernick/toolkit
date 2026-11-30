@@ -3,14 +3,14 @@ import stylelint from 'stylelint';
 import { ESLint } from 'eslint';
 import { HtmlValidate } from 'html-validate';
 import { describe, expect, it } from 'vitest';
-import astro from '../eslint.astro.mjs';
-import base from '../eslint.mjs';
-import react from '../eslint.react.mjs';
-import svelte from '../eslint.svelte.mjs';
-import htmlConfig from '../html-validate.mjs';
-import postcssConfig, { formatVariables } from '../postcss.mjs';
-import stylelintAstro from '../stylelint.astro.mjs';
-import stylelintConfig from '../stylelint.mjs';
+import astro from '../eslint.astro.config.mjs';
+import base from '../eslint.config.mjs';
+import react from '../eslint.react.config.mjs';
+import svelte from '../eslint.svelte.config.mjs';
+import htmlConfig from '../html-validate.config.mjs';
+import postcssConfig, { formatVariables } from '../postcss.config.mjs';
+import stylelintAstro from '../stylelint.astro.config.mjs';
+import stylelintConfig from '../stylelint.config.mjs';
 
 const lint = async (config, filePath, code) => {
 	const [result] = await new ESLint({ overrideConfigFile: true, overrideConfig: config }).lintText(code, { filePath });

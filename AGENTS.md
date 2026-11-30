@@ -14,7 +14,7 @@
 - **Ask before running Playwright** (`test:browser`, `test:site`): it overpowers the user's computer. Say how many tests first, and use one worker.
 - Keep it simple: the least code and fewest containers that do the job.
 - Semantic HTML first. ARIA only when nothing in HTML does the job; prefer visible or `.sr-only` text.
-- Config files are `.mjs`, in a `config/` folder, with scripts pointing at them. Framework configs (`eslint.astro.mjs`) only hold what's extra.
+- Config files are named `*.config.mjs` (or another type if a tool is simpler that way), in a `config/` folder, with scripts pointing at them. Framework configs (`eslint.astro.config.mjs`) only hold what's extra.
 - Fonts belong to the flavours (`packages/tokens/src/fonts.js`); Storybook and the docs use them from there.
 - Every npm script has a VS Code task: `node packages/cli/src/index.js vscode` adds new ones. The dev site starts on open.
 - Config preferences: ESLint 10, Stylelint 18 (with our own use-nesting rule), Prettier, PostCSS with CSS Modules. Framework settings extend the base.
