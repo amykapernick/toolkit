@@ -18,7 +18,7 @@ const ReactDemo = () => {
 			<Field label="React name" help="As it appears on the invite" error="Enter a name">{(control) => <input {...control} />}</Field>
 			<p></p>
 			<Pagination page={page} total={20} onChange={setPage} />
-			<Modal open={open} onClose={() => setOpen(false)} title="React modal"><p>Escape, Close and the backdrop all close this.</p></Modal>
+			<Modal open={open} onOpenChange={setOpen} title="React modal"><p>Escape, Close and the backdrop all close this.</p></Modal>
 		</>
 	);
 };

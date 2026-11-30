@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { flavours } from '@amykapernick/tokens';
+import { problems, smallTargets } from './axe';
 
 for (const flavour of Object.keys(flavours)) {
 	for (const theme of [`light`, `dark`]) {
@@ -12,26 +12,71 @@ for (const flavour of Object.keys(flavours)) {
 			await page.goto(`/components/`);
 			await expect(page.getByRole(`heading`, { level: 1 })).toHaveText(`Components`);
 			await expect(page.locator(`html`)).toHaveAttribute(`data-flavour`, flavour);
-			const { violations } = await new AxeBuilder({ page }).withTags([`wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`]).analyze();
-			expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.html).join(`, `)}`)).toEqual([]);
+			expect(await problems(page)).toEqual([]);
+			expect(await smallTargets(page)).toEqual([]);
 		});
 	}
 }
 
-for (const path of [`/`, `/reference/`]) {
+for (const path of [`/`, `/reference/`, `/editor/`]) {
 	test(`${path} passes axe`, async ({ page }) => {
 		await page.goto(path);
-		const { violations } = await new AxeBuilder({ page }).analyze();
-		expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.html).join(`, `)}`)).toEqual([]);
+		expect(await problems(page)).toEqual([]);
+		expect(await smallTargets(page)).toEqual([]);
 	});
 }
 
 test(`pages fit a phone`, async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 800 });
-	for (const path of [`/`, `/components/`, `/reference/`]) {
+	for (const path of [`/`, `/components/`, `/reference/`, `/editor/`]) {
 		await page.goto(path);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
 	}
+});
+
+test(`native modal opens, closes on the backdrop and returns focus`, async ({ page }) => {
+	await page.goto(`/components/`);
+	const opener = page.getByRole(`button`, { name: `Open native modal` });
+	const dialog = page.getByRole(`dialog`, { name: `Native modal` });
+	await opener.click();
+	await expect(dialog).toBeVisible();
+	// Its own padding isn't the backdrop
+	const box = (await dialog.boundingBox())!;
+	await page.mouse.click(box.x + 5, box.y + 5);
+	await expect(dialog).toBeVisible();
+	await page.mouse.click(5, 5);
+	await expect(dialog).toBeHidden();
+	await expect(opener).toBeFocused();
+	await opener.click();
+	await dialog.getByRole(`button`, { name: `Close` }).click();
+	await expect(dialog).toBeHidden();
+});
+
+test(`a tooltip shown by hover stays while the pointer is on it, and Escape hides it`, async ({ page }) => {
+	await page.goto(`/components/`);
+	await expect(page.locator(`astro-island[ssr]`)).toHaveCount(0);
+	for (const framework of [`Svelte`, `React`]) {
+		const trigger = page.getByRole(`button`, { name: `${framework} tooltip` });
+		const tip = page.locator(`#${CSS_escape(await trigger.getAttribute(`aria-describedby`))}`);
+		await trigger.hover();
+		await expect(tip).toBeVisible();
+		await tip.hover();
+		await expect(tip).toBeVisible();
+		await page.keyboard.press(`Escape`);
+		await expect(tip).toBeHidden();
+	}
+});
+
+test(`flavour editor previews changes and refuses bad values`, async ({ page }) => {
+	await page.goto(`/editor/#joey`);
+	const light = page.getByRole(`region`, { name: `Joey, light` });
+	const primary = () => light.getByRole(`button`, { name: `Save` }).evaluate((node) => getComputedStyle(node).borderTopColor);
+	const before = await primary();
+	await page.getByLabel(`primary`, { exact: true }).selectOption(`teal`);
+	expect(await primary()).not.toBe(before);
+	await page.getByLabel(`radius`, { exact: true }).fill(`0; } body { display: none`);
+	await expect(page.getByRole(`alert`)).toContainText(`isn't a CSS value`);
+	await expect(page.getByRole(`button`, { name: `Save flavours` })).toBeDisabled();
 });
 
 for (const framework of [`Svelte`, `React`]) {

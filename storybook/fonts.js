@@ -1,0 +1,10 @@
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/rajdhani/400.css';
+import '@fontsource/rajdhani/700.css';
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/caveat/700.css';
+import '@fontsource/baskervville/400.css';
+import '@fontsource/ms-madi/400.css';
+import '@fontsource/source-code-pro/400.css';

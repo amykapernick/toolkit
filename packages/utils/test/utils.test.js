@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { createSlugger, errorText, fillPlaceholders, formatCurrency, formatDuration, getTheme, nextIndex, pageNumbers, slugify } from '../src/index.ts';
+import { createSlugger, errorText, fillPlaceholders, formatCurrency, formatDuration, getTheme, nextIndex, pageNumbers, slugify, tableOfContents, videoEmbed } from '../src/index.ts';
 
 describe(`format`, () => {
 	it(`formats money and durations`, () => {
@@ -46,4 +46,23 @@ describe(`ui`, () => {
 describe(`theme`, () => {
 	afterEach(() => { delete globalThis.window; });
 	it(`falls back to light on the server`, () => expect(getTheme()).toBe(`light`));
+});
+
+describe(`videoEmbed`, () => {
+	it.each([
+		[`https://www.youtube.com/watch?t=3&v=abc-1_2`, `youtube`, `abc-1_2`],
+		[`https://youtu.be/abc`, `youtube`, `abc`],
+		[`https://vimeo.com/123`, `vimeo`, `123`],
+	])(`%s`, (url, provider, id) => {
+		expect(videoEmbed(url)).toMatchObject({ provider });
+		expect(videoEmbed(url).embedUrl).toMatch(new RegExp(`/${id}$`));
+	});
+
+	it(`ignores other sites`, () => expect(videoEmbed(`https://example.com/watch?v=abc`)).toBeNull());
+});
+
+it(`groups headings, skipping an h3 with no h2`, () => {
+	const heading = (text, depth) => ({ text, depth, slug: text });
+	expect(tableOfContents([heading(`x`, 3), heading(`a`, 2), heading(`b`, 3)]))
+		.toEqual([{ heading: `a`, link: `a`, items: [{ heading: `b`, link: `b` }] }]);
 });

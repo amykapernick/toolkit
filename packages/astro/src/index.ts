@@ -5,3 +5,5 @@ export { default as Pill } from './Pill.astro';
 export { default as EmptyState } from './EmptyState.astro';
 export { default as PageTitle } from './PageTitle.astro';
 export { default as ThemeScript } from './ThemeScript.astro';
+export { default as ExternalLink } from './ExternalLink.astro';
+export { default as Modal } from './Modal.astro';

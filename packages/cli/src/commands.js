@@ -8,7 +8,7 @@ const templatesDir = join(root, `templates`);
 const snippetsDir = join(root, `snippets`);
 
 // Kept in step with @amykapernick/tokens by a test, so the CLI needs no dependencies
-export const flavourNames = [`kapers`, `blog`, `talks`, `house`, `wishlist`, `printing`, `wedding`, `scavenger_hunt`];
+export const flavourNames = [`amyskapers`, `blog`, `talks`, `family`, `joey`, `wedding`];
 export const listTemplates = () => readdirSync(templatesDir).filter((name) => name !== `base`);
 export const listSnippets = () => readdirSync(snippetsDir);
 
@@ -16,7 +16,7 @@ const oneOf = (kind, value, options) => {
 	if (!options.includes(value)) throw new Error(`Unknown ${kind} "${value}". Use one of: ${options.join(`, `)}`);
 };
 
-export const createProject = (template, folder, { flavour = `kapers` } = {}) => {
+export const createProject = (template, folder, { flavour = `amyskapers` } = {}) => {
 	oneOf(`template`, template, listTemplates());
 	oneOf(`flavour`, flavour, flavourNames);
 	const target = resolve(folder);

@@ -4,7 +4,7 @@ import { addSnippet, createProject, diffSnippet, flavourNames, listSnippets, lis
 
 const help = `Usage:
   toolkit list
-  toolkit new <template> <folder> [--flavour kapers]
+  toolkit new <template> <folder> [--flavour amyskapers]
   toolkit add <snippet> <folder>     copy a snippet in, to edit as you like
   toolkit diff <snippet> <file>      compare your copy with the toolkit's
 
@@ -13,7 +13,7 @@ const help = `Usage:
 try {
 	const { values, positionals: [command, ...args] } = parseArgs({
 		allowPositionals: true,
-		options: { flavour: { type: `string`, default: `kapers` }, force: { type: `boolean`, default: false } },
+		options: { flavour: { type: `string`, default: `amyskapers` }, force: { type: `boolean`, default: false } },
 	});
 
 	if (command === `list`) {

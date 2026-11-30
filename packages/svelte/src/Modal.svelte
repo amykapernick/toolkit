@@ -1,17 +1,19 @@
 <script lang="ts">
-	// A native modal <dialog>: the browser traps focus, closes it on Escape and returns focus to
-	// whatever opened it.
+	// A native modal <dialog>. The browser does the focus trap, Escape, backdrop click (closedby) and
+	// returning focus. Open it with `bind:open`, or with no JavaScript:
+	// <Button command="show-modal" commandfor="my-modal">…</Button> <Modal id="my-modal" …>
 	import type { Snippet } from 'svelte';
 	import Button from './Button.svelte';
 
-	let { open = $bindable(false), title, children, actions }: {
+	const uid = $props.id();
+	let { id = uid, open = $bindable(false), title, children, actions }: {
+		id?: string;
 		open?: boolean;
 		title: string;
 		children: Snippet;
 		actions?: Snippet;
 	} = $props();
 
-	const id = $props.id();
 	let dialog: HTMLDialogElement | undefined = $state();
 
 	$effect(() => {
@@ -23,28 +25,27 @@
 
 <dialog
 	bind:this={dialog}
+	{id}
 	class="tk-modal"
+	closedby="any"
 	aria-labelledby="{id}-title"
+	ontoggle={(event) => {
+		// Opened by a command button rather than `open`
+		if (event.newState === 'open' && dialog?.open) open = true;
+	}}
 	oncancel={(event) => {
-		// Escape. `close` comes later, too late if something reopens it straight away. A file input's
-		// own cancel event bubbles up to here, so check it's the dialog's
+		// Escape or the backdrop. `close` comes later, too late if something reopens it straight away.
+		// A file input's own cancel event bubbles up to here, so check it's the dialog's
 		if (event.target === dialog) open = false;
 	}}
 	onclose={() => {
 		// Ignore a late `close` once it's open again
 		if (!dialog?.open) open = false;
 	}}
-	onclick={(event) => {
-		if (event.target !== dialog) return;
-		// The dialog's own padding is also a click on it, so check it was really the backdrop
-		const box = dialog.getBoundingClientRect();
-		const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-		if (!inside) open = false;
-	}}
 >
 	<div class="tk-modal_head">
 		<h2 id="{id}-title">{title}</h2>
-		<Button variant="secondary" onclick={() => (open = false)}>Close</Button>
+		<Button variant="secondary" command="close" commandfor={id} onclick={() => (open = false)}>Close</Button>
 	</div>
 	{@render children()}
 	{#if actions}<div class="tk-modal_actions">{@render actions()}</div>{/if}

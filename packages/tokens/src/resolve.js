@@ -1,7 +1,10 @@
-import { hues, neutrals } from './palette.js';
 import { contrast, mix, readable, textOn } from './colour.js';
-import { flavours as defaultFlavours } from './flavours.js';
+import { flavours as defaultFlavours, hues, neutrals } from './data.js';
 
+// The base flavour, and the contrast every flavour aims for (WCAG AAA). AA, 4.5, is the minimum
+export const BASE = `amyskapers`;
+export const TARGET = 7;
+export const MINIMUM = 4.5;
 export const THEMES = [`light`, `dark`];
 export const STATUSES = [`success`, `warning`, `error`, `info`];
 
@@ -18,13 +21,14 @@ export const inherit = (name, all = defaultFlavours, seen = []) => {
 	const flavour = all[name];
 	if (!flavour) throw new Error(`Unknown flavour "${name}". Use one of: ${Object.keys(all).join(`, `)}`);
 	if (seen.includes(name)) throw new Error(`Flavours extend each other in a loop: ${[...seen, name].join(` → `)}`);
-	const parentName = flavour.extends === undefined ? `kapers` : flavour.extends;
-	if (!parentName) return { contrast: 4.5, ...flavour, name, palette: mergeHues(hues, flavour.palette) };
+	const parentName = name === BASE ? null : flavour.extends ?? BASE;
+	if (!parentName) return { contrast: TARGET, ...flavour, name, palette: mergeHues(hues, flavour.palette) };
 	const parent = inherit(parentName, all, [...seen, name]);
 	return {
 		...parent,
 		...flavour,
 		name,
+		accents: flavour.accents ?? [],
 		palette: mergeHues(parent.palette, flavour.palette),
 		fonts: { ...parent.fonts, ...flavour.fonts },
 		shape: { ...parent.shape, ...flavour.shape },
@@ -37,19 +41,37 @@ export const inherit = (name, all = defaultFlavours, seen = []) => {
 	};
 };
 
+/** The closest colour to a hue that text can be read on, preferring one that needs no change */
+export const fillFor = (shades, theme, ratio = TARGET) => {
+	const options = [shades[theme], shades.base];
+	for (const colour of options) {
+		if (contrast(colour, textOn(colour)) >= ratio) return colour;
+	}
+	const shift = (colour, step) => {
+		const on = textOn(colour);
+		return { on, mixed: mix(colour, on === neutrals.white ? neutrals.black : neutrals.white, step / 100) };
+	};
+	for (let step = 1; step <= 100; step += 1) {
+		for (const colour of options) {
+			const { on, mixed } = shift(colour, step);
+			if (contrast(mixed, on) >= ratio) return mixed;
+		}
+	}
+	throw new Error(`No fill of ${shades.base} reaches ${ratio}:1`);
+};
+
+const unknownHue = (name) => { throw new Error(`There's no colour called "${name}"`); };
+
 const colourTokens = (flavour, theme) => {
 	const { roles, palette, contrast: ratio } = flavour;
 	const { page, surface, text, muted, border } = roles[theme];
 	const towards = theme === `light` ? neutrals.black : neutrals.white;
 	const raised = mix(surface, theme === `light` ? page : neutrals.white, theme === `light` ? 0.4 : 0.06);
 	const grounds = [page, surface, raised];
-	const ink = (role) => readable(palette[roles[role]][theme], { against: grounds, towards, ratio });
-	// A fill that its own text colour can be read on
-	const fill = (hue) => {
-		const colour = palette[hue][theme];
-		const on = textOn(colour);
-		return readable(colour, { against: [on], towards: on === neutrals.white ? neutrals.black : neutrals.white, ratio });
-	};
+	// `neutral` is the text colour, for flavours that keep headings plain
+	const hue = (role) => (roles[role] === `neutral` ? { base: text, light: text, dark: text } : palette[roles[role]] ?? unknownHue(roles[role]));
+	const ink = (role) => readable(hue(role)[theme], { against: grounds, towards, ratio });
+	const fill = (shades) => fillFor(shades, theme, ratio);
 
 	const tokens = {
 		page_bg: page,
@@ -65,24 +87,24 @@ const colourTokens = (flavour, theme) => {
 		subheading: ink(`subheading`),
 		link: ink(`link`),
 		focus: ink(`primary`),
-		primary: fill(roles.primary),
+		primary: fill(hue(`primary`)),
 		primary_ink: ink(`primary`),
-		accent_fill: palette[roles.accent].base,
+		accent_fill: fill(hue(`accent`)),
 	};
 	tokens.primary_text = textOn(tokens.primary);
 	tokens.accent_text = textOn(tokens.accent_fill);
 
 	for (const status of STATUSES) {
-		const hue = palette[roles[status]][theme];
-		const bg = mix(surface, hue, theme === `light` ? 0.1 : 0.16);
+		const shade = hue(status)[theme];
+		const bg = mix(surface, shade, theme === `light` ? 0.1 : 0.16);
 		tokens[`${status}_bg`] = bg;
-		tokens[status] = fill(roles[status]);
+		tokens[status] = fill(hue(status));
 		tokens[`${status}_text`] = textOn(tokens[status]);
-		tokens[`${status}_ink`] = readable(hue, { against: [...grounds, bg], towards, ratio });
+		tokens[`${status}_ink`] = readable(shade, { against: [...grounds, bg], towards, ratio });
 	}
 
 	for (const [name, shades] of Object.entries(palette)) {
-		tokens[name] = fill(name);
+		tokens[name] = fill(shades);
 		tokens[`${name}_text`] = textOn(tokens[name]);
 		tokens[`${name}_base`] = shades.base;
 	}
@@ -95,13 +117,26 @@ export const resolveFlavour = (name, all = defaultFlavours) => {
 	return {
 		name,
 		label: flavour.label,
-		source: flavour.source,
+		accents: flavour.accents ?? [],
 		contrast: flavour.contrast,
 		light: colourTokens(flavour, `light`),
 		dark: colourTokens(flavour, `dark`),
 		fonts: { display: flavour.fonts.heading, ...flavour.fonts },
 		shape: flavour.shape,
 	};
+};
+
+const ACCENT_TOKENS = [`primary`, `primary_text`, `primary_ink`, `accent_fill`, `accent_text`, `link`, `focus`];
+
+/** The tokens one of a flavour's accents changes */
+export const resolveAccent = (name, accent, all = defaultFlavours) => {
+	const flavour = inherit(name, all);
+	if (!flavour.accents?.includes(accent)) throw new Error(`${name} has no "${accent}" accent`);
+	const roles = { ...flavour.roles, primary: accent, accent, link: accent };
+	return Object.fromEntries(THEMES.map((theme) => {
+		const tokens = colourTokens({ ...flavour, roles }, theme);
+		return [theme, Object.fromEntries(ACCENT_TOKENS.map((key) => [key, tokens[key]]))];
+	}));
 };
 
 /** Text/background pairs that must be readable, used by the tests and the docs site */

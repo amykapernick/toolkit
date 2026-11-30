@@ -1,6 +1,6 @@
 <script lang="ts">
-	// Shows on hover, focus and long press; Escape hides it (WCAG 1.4.13).
-	// Put a focusable element inside and give it the id passed to the snippet as aria-describedby.
+	// Shows on hover, focus and long press, stays while the pointer is on it, and Escape hides it
+	// (WCAG 1.4.13). Give a focusable element the id passed to the snippet as aria-describedby.
 	import { onDestroy, type Snippet } from 'svelte';
 
 	const { label, children }: { label: string; children: Snippet<[string]> } = $props();
@@ -16,14 +16,16 @@
 	onDestroy(() => clearTimeout(timer));
 </script>
 
+<!-- On the document, as a tooltip shown by hover doesn't have focus -->
+<svelte:document onkeydown={(event) => { if (event.key === 'Escape') dismissed = true; }} />
+
 <span
 	class="tk-tooltip"
 	role="presentation"
 	data-open={open}
 	data-dismissed={dismissed}
-	onkeydown={(event) => event.key === 'Escape' && (dismissed = true)}
-	onmouseleave={() => (dismissed = false)}
-	onfocusout={() => (dismissed = false)}
+	onmouseenter={() => (dismissed = false)}
+	onfocusin={() => (dismissed = false)}
 	ontouchstart={() => (timer = setTimeout(() => (open = true), 500))}
 	ontouchend={end}
 	ontouchcancel={end}

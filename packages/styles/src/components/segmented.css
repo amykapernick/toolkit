@@ -17,6 +17,9 @@
 		background: var(--surface_bg);
 
 		& label {
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
 			padding: 0.5em 1em;
 			color: var(--primary_ink);
 			cursor: pointer;
@@ -38,6 +41,16 @@
 
 		& input:checked:focus-visible + label {
 			outline-color: var(--primary_text);
+		}
+	}
+
+	/* Forced colours drop backgrounds, which is all that marks the chosen option */
+
+	@media (forced-colors: active) {
+		.tk-segmented_options input:checked + label {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
 		}
 	}
 }

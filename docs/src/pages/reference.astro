@@ -14,7 +14,7 @@ const workflows = readdirSync(join(root, `.github/workflows`))
 const actions = readdirSync(join(root, `.github/actions`)).map((name) => ({ name, about: read(`.github/actions/${name}/action.yml`).match(/^description: (.+)$/m)[1] }));
 const templates = readdirSync(join(root, `packages/cli/templates`)).filter((name) => name !== `base`);
 const snippets = readdirSync(join(root, `packages/cli/snippets`));
-const utils = [`format`, `markdown`, `theme`, `ui`].flatMap((file) =>
+const utils = [`format`, `markdown`, `theme`, `toc`, `ui`, `video`].flatMap((file) =>
 	[...read(`packages/utils/src/${file}.ts`).matchAll(/^export const (\w+)/gm)].map(([, name]) => name));
 ---
 
@@ -33,7 +33,7 @@ const utils = [`format`, `markdown`, `theme`, `ui`].flatMap((file) =>
 		</Card>
 		<Card tag="section">
 			<h2>Templates</h2>
-			<p><code>toolkit new &lt;template&gt; &lt;folder&gt; --flavour house</code></p>
+			<p><code>toolkit new &lt;template&gt; &lt;folder&gt; --flavour family</code></p>
 			<ul>{templates.map((name) => <li>{name}</li>)}</ul>
 		</Card>
 		<Card tag="section">

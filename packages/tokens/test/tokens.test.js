@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrast, contrastPairs, flavourCss, flavours, inherit, resolveFlavour, textOn, THEMES } from '../src/index.js';
+import { contrast, contrastPairs, flavourCss, flavours, inherit, resolveAccent, resolveFlavour, TARGET, textOn, THEMES, validateFlavours } from '../src/index.js';
 
 describe(`contrast`, () => {
 	it(`matches the WCAG extremes`, () => {
@@ -20,8 +20,8 @@ describe(`contrast`, () => {
 describe.each(Object.keys(flavours))(`%s`, (name) => {
 	const flavour = resolveFlavour(name);
 
-	it.each(THEMES)(`is readable in the %s theme`, (theme) => {
-		const failures = contrastPairs(flavour[theme]).filter(({ ratio }) => ratio < flavour.contrast);
+	it.each(THEMES)(`is AAA readable in the %s theme`, (theme) => {
+		const failures = contrastPairs(flavour[theme]).filter(({ ratio }) => ratio < TARGET);
 		expect(failures).toEqual([]);
 	});
 
@@ -37,15 +37,51 @@ describe.each(Object.keys(flavours))(`%s`, (name) => {
 	});
 });
 
+describe(`accents`, () => {
+	const { accents } = resolveFlavour(`joey`);
+
+	it.each(accents)(`%s is AAA readable`, (accent) => {
+		const base = resolveFlavour(`joey`);
+		const changes = resolveAccent(`joey`, accent);
+		for (const theme of THEMES) {
+			expect(contrastPairs({ ...base[theme], ...changes[theme] }).filter(({ ratio }) => ratio < TARGET)).toEqual([]);
+		}
+	});
+
+	it(`are in the stylesheet`, () => {
+		for (const accent of accents) expect(flavourCss(`joey`)).toContain(`[data-flavour='joey'][data-accent='${accent}']`);
+	});
+});
+
 describe(`inherit`, () => {
+	const all = { ...flavours, cousin: { label: `Cousin`, extends: `family` } };
+
 	it(`keeps the parent's values unless overridden`, () => {
-		const wishlist = inherit(`wishlist`);
-		expect(wishlist.shape.button_fill).toBe(`gradient`);
-		expect(wishlist.palette.green).toEqual({ base: `#64ad66`, light: `#275942`, dark: `#64ad66` });
+		expect(inherit(`cousin`, all).shape.button_fill).toBe(`gradient`);
+		expect(inherit(`cousin`, all).palette.green.light).toBe(`#275942`);
+		expect(inherit(`family`).fonts.main).toBe(inherit(`amyskapers`).fonts.main);
 	});
 
 	it(`reports unknown flavours and loops`, () => {
 		expect(() => inherit(`nope`)).toThrow(/Unknown flavour/);
 		expect(() => inherit(`a`, { a: { extends: `b` }, b: { extends: `a` } })).toThrow(/loop/);
 	});
+});
+
+describe(`validateFlavours`, () => {
+	const withJoey = (change) => ({ ...flavours, joey: { ...flavours.joey, ...change } });
+
+	it(`accepts the real flavours`, () => expect(validateFlavours(flavours)).toEqual([]));
+
+	it.each([
+		[`a missing base`, { joey: { label: `Joey` } }],
+		[`a name that isn't safe in a selector`, { ...flavours, [`a']{}`]: { label: `x` } }],
+		[`an unknown hue`, withJoey({ roles: { primary: `beige` } })],
+		[`an unknown role`, withJoey({ roles: { banner: `navy` } })],
+		[`a colour that isn't hex`, withJoey({ roles: { light: { page: `red` } } })],
+		[`CSS that breaks out of its declaration`, withJoey({ shape: { radius: `0; } body { display: none` } })],
+		[`a font that loads something`, withJoey({ fonts: { main: `url(https://example.com)` } })],
+		[`an unknown field`, withJoey({ extra: 1 })],
+		[`an inheritance loop`, withJoey({ extends: `joey` })],
+	])(`rejects %s`, (_, value) => expect(validateFlavours(value)).not.toEqual([]));
 });

@@ -1,5 +1,5 @@
 ---
-import { Button, Card, EmptyState, Notice, PageTitle, Pill } from '@amykapernick/astro';
+import { Button, Card, EmptyState, ExternalLink, Modal, Notice, PageTitle, Pill } from '@amykapernick/astro';
 import Layout from '../layouts/Layout.astro';
 import ReactDemo from '../components/ReactDemo';
 import SvelteDemo from '../components/SvelteDemo.svelte';
@@ -47,6 +47,15 @@ import SvelteDemo from '../components/SvelteDemo.svelte';
 			<div class="tk-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
 			<EmptyState title="No gifts yet" message="Add the first one." />
 		</div>
+	</section>
+
+	<section class="docs_section">
+		<h2>No JavaScript</h2>
+		<div class="docs_row">
+			<Button command="show-modal" commandfor="native">Open native modal</Button>
+			<ExternalLink href="https://developer.mozilla.org/docs/Web/API/Invoker_Commands_API">Invoker commands</ExternalLink>
+		</div>
+		<Modal id="native" title="Native modal"><p>Opened and closed by the browser.</p></Modal>
 	</section>
 
 	<section class="docs_section">

@@ -53,6 +53,17 @@
 		font-size: 1.2em;
 	}
 
+	p,
+	li {
+		max-width: 80ch;
+	}
+
+	/* Nothing scrolls under a sticky header and hides the focused element */
+	:target,
+	:focus-visible {
+		scroll-margin-block: 5rem;
+	}
+
 	a {
 		color: var(--link);
 

@@ -12,7 +12,7 @@ afterEach(() => rmSync(dir, { recursive: true }));
 it(`knows every flavour`, () => expect(flavourNames).toEqual(Object.keys(flavours)));
 
 it.each(listTemplates())(`creates %s with no placeholders left`, (template) => {
-	const target = createProject(template, join(dir, `My Site`), { flavour: `house` });
+	const target = createProject(template, join(dir, `My Site`), { flavour: `family` });
 	const files = readdirSync(target, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 	for (const file of files) {
 		expect(readFileSync(join(file.parentPath, file.name), `utf8`)).not.toMatch(/\{\{(name|flavour)\}\}/);

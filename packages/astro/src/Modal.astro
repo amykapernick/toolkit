@@ -1,0 +1,15 @@
+---
+// No JavaScript: open it with <Button command="show-modal" commandfor={id}>
+import Button from './Button.astro';
+
+const { id, title } = Astro.props;
+---
+
+<dialog id={id} class="tk-modal" closedby="any" aria-labelledby={`${id}-title`}>
+	<div class="tk-modal_head">
+		<h2 id={`${id}-title`}>{title}</h2>
+		<Button variant="secondary" command="close" commandfor={id}>Close</Button>
+	</div>
+	<slot />
+	{Astro.slots.has(`actions`) && <div class="tk-modal_actions"><slot name="actions" /></div>}
+</dialog>

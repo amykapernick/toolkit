@@ -20,7 +20,13 @@
 			background: var(--text_primary);
 			color: var(--page_bg);
 			font-size: 0.8em;
-			pointer-events: none;
+		}
+
+		/* Covers the gap, so the pointer can reach the tooltip without it closing */
+		& [role='tooltip']::after {
+			content: '';
+			position: absolute;
+			inset: 100% 0 -0.4em;
 		}
 
 		&:is(:hover, :focus-within, [data-open='true']):not([data-dismissed='true']) [role='tooltip'] {

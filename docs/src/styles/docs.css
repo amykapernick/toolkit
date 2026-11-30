@@ -82,3 +82,50 @@
 	font-family: var(--font_display);
 	font-size: 2rem;
 }
+
+.editor {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+	align-items: start;
+	gap: 2rem;
+
+	& fieldset {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+		min-width: 0;
+		margin: 0 0 1.5rem;
+		padding: 1rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		gap: 0.75rem;
+	}
+
+	& legend {
+		padding: 0 0.5rem;
+		font-weight: 700;
+	}
+}
+
+.editor_side {
+	display: grid;
+	position: sticky;
+	top: 1rem;
+	min-width: 0;
+	gap: 1rem;
+}
+
+.editor_preview {
+	padding: 1.25rem;
+	border: 1px solid var(--border);
+}
+
+.editor_colour {
+	display: grid;
+	grid-template-columns: 2.75rem 1fr;
+	gap: 0.25rem;
+
+	& input[type='color'] {
+		min-height: 2.75rem;
+		padding: 0.2rem;
+	}
+}

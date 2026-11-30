@@ -3,7 +3,8 @@ import { errorText, nextIndex, pageNumbers } from '@amykapernick/utils';
 
 const classes = (...names: (string | undefined)[]) => names.filter(Boolean).join(` `);
 
-type ButtonCommon = { variant?: `primary` | `secondary` | `text`; tone?: `success` | `warning` | `danger` };
+/** command/commandfor are native invokers: `show-modal` opens a Modal by id with no JavaScript */
+type ButtonCommon = { command?: string; commandfor?: string; variant?: `primary` | `secondary` | `text`; tone?: `success` | `warning` | `danger` };
 type ButtonProps = ButtonCommon & (
 	| ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>)
 	| ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
@@ -36,45 +37,49 @@ export const Field = ({ label, help, error, children }: { label: string; help?: 
 	);
 };
 
-/** A native modal <dialog>: the browser traps focus, closes on Escape and returns focus */
-export const Modal = ({ open, onClose, title, children, actions }: { open: boolean; onClose: () => void; title: string; children: ReactNode; actions?: ReactNode }) => {
-	const id = useId();
+type ModalProps = { id?: string; open?: boolean; onOpenChange?: (open: boolean) => void; title: string; children: ReactNode; actions?: ReactNode };
+
+/**
+ * A native modal <dialog>. The browser does the focus trap, Escape, backdrop click (closedby) and
+ * returning focus. Pass open and onOpenChange, or leave them out and open it with
+ * `<Button command="show-modal" commandfor={id}>`.
+ */
+export const Modal = ({ id: ownId, open, onOpenChange, title, children, actions }: ModalProps) => {
+	const generated = useId();
+	const id = ownId ?? generated;
 	const ref = useRef<HTMLDialogElement>(null);
 
 	useEffect(() => {
 		const dialog = ref.current;
-		if (!dialog) return;
+		if (!dialog || open === undefined) return;
 		if (open && !dialog.open) dialog.showModal();
 		if (!open && dialog.open) dialog.close();
 	}, [open]);
 
 	return (
-		// Escape already closes a modal dialog, so the backdrop click needs no keyboard version
-		// eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
 		<dialog
 			ref={ref}
+			id={id}
 			className="tk-modal"
+			closedby="any"
 			aria-labelledby={`${id}-title`}
+			onToggle={() => {
+				// Opened by a command button rather than `open`
+				if (ref.current?.open && open === false) onOpenChange?.(true);
+			}}
 			onCancel={(event) => {
-				// Escape. `close` comes later, too late if something reopens it straight away. A file
-				// input's own cancel event bubbles up to here, so check it's the dialog's
-				if (event.target === ref.current) onClose();
+				// Escape or the backdrop. `close` comes later, too late if something reopens it straight
+				// away. A file input's own cancel event bubbles up to here, so check it's the dialog's
+				if (event.target === ref.current) onOpenChange?.(false);
 			}}
 			onClose={() => {
 				// Ignore a late `close` once it's open again, or when the parent already closed it
-				if (open && !ref.current?.open) onClose();
-			}}
-			onClick={(event) => {
-				if (event.target !== ref.current) return;
-				// The dialog's own padding is also a click on it, so check it was really the backdrop
-				const box = ref.current.getBoundingClientRect();
-				const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-				if (!inside) onClose();
+				if (open && !ref.current?.open) onOpenChange?.(false);
 			}}
 		>
 			<div className="tk-modal_head">
 				<h2 id={`${id}-title`}>{title}</h2>
-				<Button variant="secondary" onClick={onClose}>Close</Button>
+				<Button variant="secondary" command="close" commandfor={id} onClick={() => onOpenChange?.(false)}>Close</Button>
 			</div>
 			{children}
 			{actions && <div className="tk-modal_actions">{actions}</div>}
@@ -144,13 +149,21 @@ export const SegmentedToggle = <Value extends string>({ legend, options, value, 
 	);
 };
 
-/** Shows on hover, focus and long press; Escape hides it. Put the id on a focusable child as aria-describedby */
+/** Shows on hover, focus and long press, stays while the pointer is on it, and Escape hides it. Put the id on a focusable child as aria-describedby */
 export const Tooltip = ({ label, children }: { label: string; children: (id: string) => ReactNode }) => {
 	const id = useId();
 	const [open, setOpen] = useState(false);
 	const [dismissed, setDismissed] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-	useEffect(() => () => clearTimeout(timer.current), []);
+	useEffect(() => {
+		// On the document, as a tooltip shown by hover doesn't have focus
+		const onKey = (event: globalThis.KeyboardEvent) => { if (event.key === `Escape`) setDismissed(true); };
+		document.addEventListener(`keydown`, onKey);
+		return () => {
+			document.removeEventListener(`keydown`, onKey);
+			clearTimeout(timer.current);
+		};
+	}, []);
 	const end = () => {
 		clearTimeout(timer.current);
 		setOpen(false);
@@ -161,9 +174,8 @@ export const Tooltip = ({ label, children }: { label: string; children: (id: str
 			role="presentation"
 			data-open={open}
 			data-dismissed={dismissed}
-			onKeyDown={(event) => { if (event.key === `Escape`) setDismissed(true); }}
-			onMouseLeave={() => setDismissed(false)}
-			onBlur={() => setDismissed(false)}
+			onMouseEnter={() => setDismissed(false)}
+			onFocus={() => setDismissed(false)}
 			onTouchStart={() => { timer.current = setTimeout(() => setOpen(true), 500); }}
 			onTouchEnd={end}
 			onTouchCancel={end}
@@ -199,6 +211,15 @@ export const Pagination = ({ page, total, onChange }: { page: number; total: num
 			<Button variant="secondary" disabled={page >= total} onClick={() => onChange(page + 1)}>Next</Button>
 		</nav>
 	));
+
+/** From family-wishlist */
+export const ExternalLink = ({ href, children }: { href: string; children: ReactNode }) => (
+	<a className="tk-external" href={href} target="_blank" rel="noopener noreferrer external">
+		{children}
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+		<span className="sr-only"> (opens in a new tab)</span>
+	</a>
+);
 
 /** Runs an async action with busy and error state. From scavenger-hunt's kit.tsx */
 export const useAction = () => {

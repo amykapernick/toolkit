@@ -1,0 +1,27 @@
+---
+import { PageTitle } from '@amykapernick/astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Flavour editor">
+	<PageTitle title="Flavour editor" />
+	<p>Blank fields come from the parent flavour. Text colours are adjusted to reach 7:1, so a colour here can come out darker or lighter.</p>
+	<div class="docs_row">
+		<div class="tk-field"><label for="edit-name">Editing</label><select id="edit-name"></select></div>
+		<div class="tk-field"><label for="new-name">New flavour</label><input id="new-name" pattern="[a-z][a-z0-9_]*" autocomplete="off" /></div>
+		<button class="tk-button" type="button" data-variant="secondary" id="add">Add flavour</button>
+	</div>
+	<div class="editor">
+		<form id="fields" autocomplete="off"></form>
+		<div class="editor_side">
+			<div id="problems" class="tk-notice" data-tone="error" role="alert"></div>
+			<div id="preview"></div>
+			<div class="docs_row">
+				<button class="tk-button" type="button" id="save">Save flavours</button>
+				<button class="tk-button" type="button" data-variant="secondary" id="copy">Copy JSON</button>
+			</div>
+			<p id="status" class="tk-notice" data-tone="success" role="status"></p>
+		</div>
+	</div>
+	<script src="../scripts/editor.ts"></script>
+</Layout>

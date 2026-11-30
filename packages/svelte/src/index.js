@@ -11,3 +11,4 @@ export { default as Skeleton } from './Skeleton.svelte';
 export { default as EmptyState } from './EmptyState.svelte';
 export { default as PageTitle } from './PageTitle.svelte';
 export { default as Pagination } from './Pagination.svelte';
+export { default as ExternalLink } from './ExternalLink.svelte';
