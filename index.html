@@ -22,12 +22,12 @@ svg { display: block; width: 100%; height: 6rem; fill: var(--error); }
 <body>
 <main>
 <h1>Toolkit accessibility</h1>
-<p>122 tests against WCAG 2 AAA on <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>: <strong>0 errors</strong>, and 115 to check by hand.</p>
+<p>122 tests against WCAG 2 AAA on <time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time>: <strong>0 errors</strong>, and 52 to check by hand.</p>
 
 <h2>Errors</h2>
 <p>None.</p>
 <h2>To check by hand</h2>
-<details><summary>React: Overview: 56</summary><ul><li>
+<details><summary>React: Overview: 28</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
 <p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)</code>.
@@ -167,190 +167,35 @@ First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
 <p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
+</li></ul></details><details><summary>React: Button: 5</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(1)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Interactive: 15</summary><ul><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;legend class=&quot;sr-only&quot;>View&lt;/legend></code></pre>
-<p class="quiet">Segmented Toggle (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > fieldset > legend</code>.
+<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
+<p class="quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
+<p class="quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
+<p class="quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;a href=&quot;#&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Read more&lt;/a></code></pre>
+<p class="quiet">Link (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > a</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li></ul></details><details><summary>React: Interactive: 4</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page &lt;/sp...&lt;/button></code></pre>
 <p class="quiet">Pagination (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page &lt;/sp...&lt;/button></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(3) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(4) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(6) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page &lt;/span></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(8) > button > span</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
@@ -358,89 +203,19 @@ First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 <p class="quiet">Modal (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;/button></code></pre>
-<p class="quiet">Modal (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;by-command&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;/button></code></pre>
 <p class="quiet">Modal With Command (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;by-command&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;/button></code></pre>
-<p class="quiet">Modal With Command (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;_r_0_&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
 <p class="quiet">Tooltip (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;_r_0_&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Tooltip (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > span > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Button: 10</summary><ul><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Success (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Warning (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Danger (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;a href=&quot;#&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Read more&lt;/a></code></pre>
-<p class="quiet">Link (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > a</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;a href=&quot;#&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Read more&lt;/a></code></pre>
-<p class="quiet">Link (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > a</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Button: 8</summary><ul><li>
+</li></ul></details><details><summary>Svelte: Button: 4</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
@@ -448,66 +223,16 @@ First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 <p class="quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Success (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
 <p class="quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Warning (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
 <p class="quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Danger (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Pagination: 7</summary><ul><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page&lt;/spa...&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(4) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page&lt;/spa...&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(6) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>Page&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > nav > ol > li:nth-child(8) > button > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Card: 4</summary><ul><li>
+</li></ul></details><details><summary>React: Card: 2</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
@@ -516,46 +241,6 @@ First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;p>Three things left.&lt;/p></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.</p>
-<pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G18.BgImage</code>, at <code>#storybook-root > div > h2</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;p>Three things left.&lt;/p></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > p</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Card: 4</summary><ul><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
-<pre><code>&lt;p>Three things left.&lt;/p></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.</p>
-<pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G18.BgImage</code>, at <code>#storybook-root > div > h2</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;p>Three things left.&lt;/p></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > p</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: ExternalLink: 2</summary><ul><li>
-<p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
-<pre><code>&lt;a class=&quot;tk-external&quot; href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot;>Shop page&lt;svg viewBox=&quot;0 0 24 2...&lt;/a></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;> (opens in a new tab)&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > a > span</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li></ul></details><details><summary>React: Field: 2</summary><ul><li>
 <p>This select element does not have a value available to an accessibility API.</p>
@@ -567,51 +252,51 @@ First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 <pre><code>&lt;select id=&quot;_r_0_&quot; aria-describedby=&quot;_r_0_-help&quot;>&lt;option>Small&lt;/option>&lt;option>L...&lt;/select></code></pre>
 <p class="quiet">Select (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1.H85.2</code>, at <code>#_r_0_</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: ExternalLink: 2</summary><ul><li>
+</li></ul></details><details><summary>Svelte: Card: 2</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
+<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;p>Three things left.&lt;/p></code></pre>
+<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li></ul></details><details><summary>React: ExternalLink: 1</summary><ul><li>
+<p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
+<pre><code>&lt;a class=&quot;tk-external&quot; href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot;>Shop page&lt;svg viewBox=&quot;0 0 24 2...&lt;/a></code></pre>
+<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
+First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li></ul></details><details><summary>Svelte: ExternalLink: 1</summary><ul><li>
 <p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
 <pre><code>&lt;a class=&quot;tk-external&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot; href=&quot;https://example.com&quot;>Shop page&lt;!---->&lt;svg viewBox=&quot;0...&lt;/a></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;span class=&quot;sr-only&quot;>(opens in a new tab)&lt;/span></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > a > span</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Modal: 2</summary><ul><li>
+</li></ul></details><details><summary>Svelte: Modal: 1</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;story-modal&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;!---->&lt;/button></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;story-modal&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > button</code>.
+</li></ul></details><details><summary>Svelte: Pagination: 1</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page&lt;/spa...&lt;/button></code></pre>
+<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Tooltip: 2</summary><ul><li>
+</li></ul></details><details><summary>Svelte: Tooltip: 1</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;c1&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
 <p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li><li>
-<p>This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 7:1.</p>
-<pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;c1&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.BgImage</code>, at <code>#storybook-root > div > span > button</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: SegmentedToggle: 1</summary><ul><li>
-<p>This element is absolutely positioned and the background color can not be determined. Ensure the contrast ratio between the text and all covered parts of the background are at least 7:1.</p>
-<pre><code>&lt;legend class=&quot;sr-only&quot;>View&lt;/legend></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_6.G17.Abs</code>, at <code>#storybook-root > fieldset > legend</code>.
-First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li></ul></details>
 <h2>Components</h2>
 <table><caption>What was tested last time</caption><thead><tr><th scope="col">Component</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>10</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>4</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>15</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>56</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>8</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>7</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>2</td></tr></tbody></table>
+<tbody><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>4</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>28</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>1</td></tr></tbody></table>
 <h2>Fixed in the last 90 days</h2>
 <p>None.</p>
 <h2>Runs</h2>
-
+<svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="100" width="8" height="0"/><rect x="11" y="100" width="8" height="0"/></svg>
 <table><caption>Errors in the last 30 runs, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">Commit</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
+<tbody><tr><td><time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/3b0a0e108bd32f7ade03a7b1e11352adc2264598">3b0a0e1</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
 </main>
 </body>
 </html>
