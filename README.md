@@ -219,7 +219,7 @@ npx toolkit add notion-query-all.ts src/utils
 In an existing project, list what's used in `package.json`, including what those packages need (`npm ls` says if one's missing):
 
 ```json
-"@amykapernick/config": "https://github.com/amykapernick/toolkit/releases/download/v0.5.0/config.tgz"
+"@amykapernick/config": "https://github.com/amykapernick/toolkit/releases/download/v0.6.0/config.tgz"
 ```
 
 npm 12 also needs `allow-remote=root` in `.npmrc`, which allows only the addresses in `package.json`.

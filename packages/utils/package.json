@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/utils",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"description": "Helpers: JavaScript, CSS mixins, and Astro plugins",
 	"license": "MIT",
 	"type": "module",

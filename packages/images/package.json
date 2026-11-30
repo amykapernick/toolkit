@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/images",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"description": "Responsive images for any project: file types, sizes, art direction, blurred placeholders and lazy loading",
 	"license": "MIT",
 	"type": "module",

@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/astro",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"description": "Static Astro components on @amykapernick/styles. Use the React or Svelte package for interactive ones",
 	"license": "MIT",
 	"type": "module",
