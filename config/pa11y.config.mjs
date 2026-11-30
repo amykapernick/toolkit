@@ -12,6 +12,8 @@ export default {
 	level: `AAA`,
 	command: `npx vite preview storybook-static --config docs/config/preview.config.mjs --outDir . --port 4396 --strictPort`,
 	out: `${root}a11y-dashboard`,
+	// Text on gradients, which the unit tests measure in every flavour. axe still lists them to check
+	ignore: [`G17`, `G18`].map((code) => `WCAG2AAA.Principle1.Guideline1_4.1_4_6.${code}.BgImage`),
 	storybooks: [
 		{ name: `React`, url, looks },
 		{ name: `Svelte`, url: `${url}svelte/`, looks },

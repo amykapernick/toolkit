@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import pa11y from 'pa11y';
 import puppeteer from 'puppeteer';
+import { pa11yDefaults } from './options.js';
 
 /**
  * @typedef {{ component: string, name: string, look: string, url: string, root?: string }} Target one thing to test
@@ -64,7 +65,7 @@ export const runPa11y = async (targets, { level = `AA`, ignore = [], timeout = 3
 					runners: [`axe`, `htmlcs`],
 					includeWarnings: true,
 					timeout,
-					ignore,
+					ignore: [...pa11yDefaults.ignore, ...ignore],
 					...(target.root && {
 						rootElement: target.root,
 						actions: [`wait for element ${target.root} > * to be added`],

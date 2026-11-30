@@ -17,7 +17,7 @@ import { selectPages } from './site.js';
  * @property {object} [pa11y] extra pa11y options. `ignore` is added to the defaults
  */
 
-const pa11yDefaults = {
+export const pa11yDefaults = {
 	standard: `WCAG2AAA`,
 	runners: [`axe`, `htmlcs`],
 	includeNotices: true,
