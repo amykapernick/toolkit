@@ -5,298 +5,399 @@
 * { box-sizing: border-box; }
 body { max-width: 70rem; margin: 0 auto; padding: 1rem; background: var(--bg); color: var(--text); font: 1.125rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
 a { color: var(--link); }
+td a { display: inline-block; padding: 0.5rem 0; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 h2 { margin-top: 2.5rem; }
 table { width: 100%; border-collapse: collapse; }
 caption { color: var(--quiet); text-align: left; }
 th, td { padding: 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.error { color: var(--error); font-weight: 700; }
+.a11y_error { color: var(--error); font-weight: 700; }
 details { margin: 0.75rem 0; padding: 0 1rem; border-radius: 0.5rem; background: var(--panel); }
 summary { padding: 0.75rem 0; font-weight: 700; cursor: pointer; }
 li { margin-bottom: 1rem; }
 li p { margin: 0.25rem 0; }
-.quiet { color: var(--quiet); }
+.a11y_quiet { color: var(--quiet); }
 pre { margin: 0.25rem 0; white-space: pre-wrap; }
 svg { display: block; width: 100%; height: 6rem; fill: var(--error); }
 </style></head>
 <body>
 <main>
 <h1>Toolkit accessibility</h1>
-<p>122 tests against WCAG 2 AAA on <time datetime="2026-11-30T12:51:18.266Z">30 Nov 2026</time>: <strong>0 errors</strong>, and 52 to check by hand.</p>
+<p>172 tests against WCAG 2 AAA on <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>: <strong class="a11y_error">6 errors</strong>, and 66 to check by hand.</p>
 
 <h2>Errors</h2>
-<p>None.</p>
+<details class="a11y_issues"><summary>Astro: Card: 3</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Plain (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Primary (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Raised (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Modal: 2</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
+<p class="a11y_quiet">Closed (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2 id=&quot;modal-title&quot;>Delete gift&lt;/h2></code></pre>
+<p class="a11y_quiet">Open (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#modal-title</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: EmptyState: 1</summary><ul><li>
+<p>The heading structure is not logically nested. This h2 element appears to be the primary document heading, so should be an h1 element.</p>
+<pre><code>&lt;h2>No gifts yet&lt;/h2></code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1_AAA.G141</code>, at <code>#example > div > h2</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details>
 <h2>To check by hand</h2>
-<details><summary>React: Overview: 28</summary><ul><li>
+<details class="a11y_issues"><summary>React: Overview: 28</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(1) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(2) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(3) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(4) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(5) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(6) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(7) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(8) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(9) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(10) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(11) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(12) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(13) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(1)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(1)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;secondary&quot; class=&quot;tk-button&quot;>Cancel&lt;/button></code></pre>
-<p class="quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)</code>.
+<p class="a11y_quiet">Every Flavour (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > section:nth-child(14) > div > p:nth-child(1) > button:nth-child(2)</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Button: 5</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>React: Button: 5</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;a href=&quot;#&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Read more&lt;/a></code></pre>
-<p class="quiet">Link (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > a</code>.
+<p class="a11y_quiet">Link (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > a</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Interactive: 4</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Button: 5</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Delete&lt;/button></code></pre>
+<p class="a11y_quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;a href=&quot;/reference&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Reference&lt;/a></code></pre>
+<p class="a11y_quiet">Link (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > a</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
+<p class="a11y_quiet">Primary (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Approve&lt;/button></code></pre>
+<p class="a11y_quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Archive&lt;/button></code></pre>
+<p class="a11y_quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>React: Interactive: 4</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page &lt;/sp...&lt;/button></code></pre>
-<p class="quiet">Pagination (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button</code>.
+<p class="a11y_quiet">Pagination (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(2) > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;/button></code></pre>
-<p class="quiet">Modal (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Modal (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;by-command&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;/button></code></pre>
-<p class="quiet">Modal With Command (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Modal With Command (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;_r_0_&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;/button></code></pre>
-<p class="quiet">Tooltip (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
+<p class="a11y_quiet">Tooltip (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Button: 4</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: Button: 4</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;success&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Success (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;warning&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Warning (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; data-tone=&quot;danger&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Danger (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Card: 2</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>React: Card: 2</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;p>Three things left.&lt;/p></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: Field: 2</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>React: Field: 2</summary><ul><li>
 <p>This select element does not have a value available to an accessibility API.</p>
 <pre><code>&lt;select id=&quot;_r_0_&quot; aria-describedby=&quot;_r_0_-help&quot;>&lt;option>Small&lt;/option>&lt;option>L...&lt;/select></code></pre>
-<p class="quiet">Select (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.Select.Value</code>, at <code>#_r_0_</code>.
+<p class="a11y_quiet">Select (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.Select.Value</code>, at <code>#_r_0_</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>If this selection list contains groups of related options, they should be grouped with optgroup.</p>
 <pre><code>&lt;select id=&quot;_r_0_&quot; aria-describedby=&quot;_r_0_-help&quot;>&lt;option>Small&lt;/option>&lt;option>L...&lt;/select></code></pre>
-<p class="quiet">Select (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1.H85.2</code>, at <code>#_r_0_</code>.
+<p class="a11y_quiet">Select (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_3.1_3_1.H85.2</code>, at <code>#_r_0_</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Card: 2</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: Card: 2</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;h2>Gift list&lt;/h2></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > h2</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
 </li><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;p>Three things left.&lt;/p></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > p</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>React: ExternalLink: 1</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Card: 2</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;h2>Quokkas&lt;/h2></code></pre>
+<p class="a11y_quiet">Raised (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > div > h2</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;p>On Rottnest.&lt;/p></code></pre>
+<p class="a11y_quiet">Raised (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > div > p</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Modal: 2</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;modal&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Delete&lt;/button></code></pre>
+<p class="a11y_quiet">Closed (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>This element has &quot;position: fixed&quot;. This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.</p>
+<pre><code>&lt;dialog id=&quot;modal&quot; class=&quot;tk-modal&quot; closedby=&quot;any&quot; aria-labelledby=&quot;modal-title&quot; open=&quot;&quot;>&lt;header class=&quot;tk-modal_head&quot;>&lt;...&lt;/dialog></code></pre>
+<p class="a11y_quiet">Open (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206</code>, at <code>#modal</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: PageTitle: 2</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;h1>Gifts&lt;/h1></code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > header > h1</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Add a gift&lt;/button></code></pre>
+<p class="a11y_quiet">With an action (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > header > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>React: ExternalLink: 1</summary><ul><li>
 <p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
 <pre><code>&lt;a class=&quot;tk-external&quot; href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot;>Shop page&lt;svg viewBox=&quot;0 0 24 2...&lt;/a></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: ExternalLink: 1</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: ExternalLink: 1</summary><ul><li>
 <p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
 <pre><code>&lt;a class=&quot;tk-external&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot; href=&quot;https://example.com&quot;>Shop page&lt;!---->&lt;svg viewBox=&quot;0...&lt;/a></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#storybook-root > a</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Modal: 1</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: Modal: 1</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;story-modal&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Open modal&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Pagination: 1</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: Pagination: 1</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-current=&quot;page&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>&lt;span class=&quot;sr-only&quot;>Page&lt;/spa...&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > nav > ol > li:nth-child(5) > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
-</li></ul></details><details><summary>Svelte: Tooltip: 1</summary><ul><li>
+</li></ul></details><details class="a11y_issues"><summary>Svelte: Tooltip: 1</summary><ul><li>
 <p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
 <pre><code>&lt;button type=&quot;button&quot; aria-describedby=&quot;c1&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Save&lt;!---->&lt;/button></code></pre>
-<p class="quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#storybook-root > div > span > button</code>.
 First seen <time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: EmptyState: 1</summary><ul><li>
+<p>Elements must meet minimum color contrast ratio thresholds (https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI)</p>
+<pre><code>&lt;button type=&quot;button&quot; data-variant=&quot;primary&quot; class=&quot;tk-button&quot;>Add a gift&lt;/button></code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). axe: <code>color-contrast</code>, at <code>#example > div > button</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: ExternalLink: 1</summary><ul><li>
+<p>Check that this link's link text contains information indicating that the link will open in a new window.</p>
+<pre><code>&lt;a class=&quot;tk-external&quot; href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer external&quot;>Opening hours&lt;svg viewBox=&quot;0 0 ...&lt;/a></code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle3.Guideline3_2.3_2_5.H83.3</code>, at <code>#example > p > a</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
+</li></ul></details><details class="a11y_issues"><summary>Astro: Picture: 1</summary><ul><li>
+<p>Check that this element has an inherited foreground colour to complement the corresponding inline background colour or image.</p>
+<pre><code>&lt;img src=&quot;/_astro/hills-e41c0873388d-1600.C1UiC6fb.jpg&quot; srcset=&quot;/_astro/hills-e41c0873388d-320.aY1-GbmY.jpg 320w, /_astro/hills-e41c0873388d-640.CFW9lVrN.jpg 640w, /_astro/hills-e41c0873388d-960.TNdm_K3w.jpg 960w, /_astro/hills-e41c0873388d-1280.DHp1...</code></pre>
+<p class="a11y_quiet">Default (amyskapers light, amyskapers dark). HTML_CodeSniffer: <code>WCAG2AAA.Principle1.Guideline1_4.1_4_3_F24.F24.BGColour</code>, at <code>#example > picture > img</code>.
+First seen <time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time>.</p>
 </li></ul></details>
 <h2>Components</h2>
-<table><caption>What was tested last time</caption><thead><tr><th scope="col">Component</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>4</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>28</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>1</td></tr></tbody></table>
+<table class="a11y_table"><caption>What was tested last time</caption><thead><tr><th scope="col">Component</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
+<tbody><tr><th scope="row">Astro: Card</th><td>6</td><td class="a11y_error">3</td><td>2</td></tr><tr><th scope="row">Astro: Modal</th><td>4</td><td class="a11y_error">2</td><td>2</td></tr><tr><th scope="row">Astro: EmptyState</th><td>2</td><td class="a11y_error">1</td><td>1</td></tr><tr><th scope="row">Astro: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">Astro: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Astro: PageTitle</th><td>4</td><td>0</td><td>2</td></tr><tr><th scope="row">Astro: Picture</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Astro: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Button</th><td>16</td><td>0</td><td>5</td></tr><tr><th scope="row">React: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">React: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">React: Field</th><td>8</td><td>0</td><td>2</td></tr><tr><th scope="row">React: Interactive</th><td>12</td><td>0</td><td>4</td></tr><tr><th scope="row">React: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Overview</th><td>2</td><td>0</td><td>28</td></tr><tr><th scope="row">React: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">React: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Button</th><td>14</td><td>0</td><td>4</td></tr><tr><th scope="row">Svelte: Card</th><td>6</td><td>0</td><td>2</td></tr><tr><th scope="row">Svelte: EmptyState</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: ExternalLink</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Field</th><td>4</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Modal</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Notice</th><td>8</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: PageTitle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Pagination</th><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">Svelte: Pill</th><td>6</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: SegmentedToggle</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Skeleton</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tabs</th><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Svelte: Tooltip</th><td>2</td><td>0</td><td>1</td></tr></tbody></table>
 <h2>Fixed in the last 90 days</h2>
 <p>None.</p>
 <h2>Runs</h2>
-<svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="100" width="8" height="0"/><rect x="11" y="100" width="8" height="0"/><rect x="21" y="100" width="8" height="0"/><rect x="31" y="100" width="8" height="0"/></svg>
-<table><caption>Errors in the last 30 runs, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">Commit</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
-<tbody><tr><td><time datetime="2026-11-30T12:51:18.266Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/4287ddf9d9cfeae3e7fdca0bc0c41504a03aef3c">4287ddf</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:43:48.493Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/af9fa51d9f344fca3da2b317c1f30a431f5e5593">af9fa51</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/3b0a0e108bd32f7ade03a7b1e11352adc2264598">3b0a0e1</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
+<svg class="a11y_chart" viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="100" width="8" height="0"/><rect x="11" y="100" width="8" height="0"/><rect x="21" y="100" width="8" height="0"/><rect x="31" y="100" width="8" height="0"/><rect x="41" y="0" width="8" height="100"/></svg>
+<table class="a11y_table"><caption>Errors in the last 30 runs, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">Commit</th><th scope="col">Tests</th><th scope="col">Errors</th><th scope="col">To check</th></tr></thead>
+<tbody><tr><td><time datetime="2026-11-30T13:15:00.427Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/f6a1e535412f3561cb4b5a44e135c413184d41f4">f6a1e53</a></td><td>172</td><td>6</td><td>66</td></tr><tr><td><time datetime="2026-11-30T12:51:18.266Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/4287ddf9d9cfeae3e7fdca0bc0c41504a03aef3c">4287ddf</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:43:48.493Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/af9fa51d9f344fca3da2b317c1f30a431f5e5593">af9fa51</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:37:07.081Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/3b0a0e108bd32f7ade03a7b1e11352adc2264598">3b0a0e1</a></td><td>122</td><td>0</td><td>52</td></tr><tr><td><time datetime="2026-11-30T12:32:35.120Z">30 Nov 2026</time></td><td><a href="https://github.com/amykapernick/toolkit/commit/e03860951da91658a7f6a4d7166f1097421113b2">e038609</a></td><td>122</td><td>0</td><td>115</td></tr></tbody></table>
 </main>
 </body>
 </html>
