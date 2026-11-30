@@ -1,9 +1,10 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { flavours } from '@amykapernick/tokens';
 import { addSnippet, createProject, diffSnippet, flavourNames, listTemplates } from '../src/commands.js';
+import { parseJsonc, setUpVscode } from '../src/vscode.js';
 
 let dir;
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), `toolkit-`)); });
@@ -20,6 +21,10 @@ it.each(listTemplates())(`creates %s with no placeholders left`, (template) => {
 	}
 	expect(JSON.parse(readFileSync(join(target, `package.json`), `utf8`)).name).toBe(`my-site`);
 	expect(readFileSync(join(target, `.gitignore`), `utf8`)).toContain(`.env`);
+	expect(readFileSync(join(target, `CLAUDE.md`), `utf8`)).toBe(`@AGENTS.md\n`);
+	const { tasks } = JSON.parse(readFileSync(join(target, `.vscode/tasks.json`), `utf8`));
+	expect(tasks.map(({ script }) => script)).toEqual(Object.keys(JSON.parse(readFileSync(join(target, `package.json`), `utf8`)).scripts));
+	expect(tasks.filter(({ runOptions }) => runOptions).map(({ label }) => label)).toHaveLength(1);
 });
 
 it(`won't write into a folder that has files, or use unknown names`, () => {
@@ -36,4 +41,41 @@ it(`copies a snippet once, unless forced`, () => {
 	expect(() => addSnippet(`new-secret.ts`, dir)).toThrow(/already exists/);
 	expect(() => addSnippet(`new-secret.ts`, dir, { force: true })).not.toThrow();
 	expect(() => addSnippet(`../package.json`, dir)).toThrow(/Unknown snippet/);
+});
+
+describe(`vscode`, () => {
+	const project = (tasks) => {
+		mkdirSync(join(dir, `.vscode`));
+		writeFileSync(join(dir, `package.json`), JSON.stringify({ scripts: { predev: `x`, dev: `astro dev`, preview: `astro preview`, lint: `eslint .`, prepare: `x` } }));
+		if (tasks) writeFileSync(join(dir, `.vscode/tasks.json`), tasks);
+	};
+	const read = () => JSON.parse(readFileSync(join(dir, `.vscode/tasks.json`), `utf8`)).tasks;
+
+	it(`adds a task per script and starts dev on open`, () => {
+		project();
+		setUpVscode(dir);
+		expect(read().map(({ label }) => label)).toEqual([`dev`, `preview`, `lint`]);
+		expect(read()[0]).toMatchObject({ isBackground: true, runOptions: { runOn: `folderOpen` } });
+		expect(setUpVscode(dir)).toEqual([]);
+	});
+
+	it(`keeps existing tasks, and doesn't start a second server on open`, () => {
+		const mine = { label: `start`, type: `shell`, command: `op run -- npm run dev`, runOptions: { runOn: `folderOpen` } };
+		project(JSON.stringify({ version: `2.0.0`, inputs: [1], tasks: [mine] }));
+		setUpVscode(dir);
+		expect(read()[0]).toEqual(mine);
+		expect(read().filter(({ runOptions }) => runOptions)).toHaveLength(1);
+		expect(JSON.parse(readFileSync(join(dir, `.vscode/tasks.json`), `utf8`)).inputs).toEqual([1]);
+	});
+
+	it(`won't lose comments unless forced`, () => {
+		project(`{ // mine\n"tasks": [] }`);
+		expect(() => setUpVscode(dir)).toThrow(/comments/);
+		expect(() => setUpVscode(dir, { force: true })).not.toThrow();
+	});
+
+	it(`reads JSON with comments, trailing commas and URLs`, () => {
+		expect(parseJsonc(`{ "a": "http://x", /* c */ "b": [1, 2, ], // d\n }`)).toEqual({ value: { a: `http://x`, b: [1, 2] }, hadComments: true });
+		expect(parseJsonc(`{ "a": "say \\"//\\" , }" }`).value).toEqual({ a: `say "//" , }` });
+	});
 });

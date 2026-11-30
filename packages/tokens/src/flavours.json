@@ -170,5 +170,51 @@
 			"radius": "0",
 			"heading_weight": "400"
 		}
+	},
+	"aimhigher": {
+		"label": "AimHigher Web",
+		"palette": {
+			"aim_blue": {
+				"base": "#009dee",
+				"light": "#005e8e",
+				"dark": "#80bedd"
+			},
+			"aim_teal": {
+				"base": "#00a5b3",
+				"light": "#00636b",
+				"dark": "#80d6dd"
+			}
+		},
+		"roles": {
+			"primary": "aim_blue",
+			"accent": "aim_teal",
+			"heading": "neutral",
+			"subheading": "neutral",
+			"link": "aim_blue",
+			"info": "aim_teal",
+			"light": {
+				"page": "#ffffff",
+				"surface": "#ffffff",
+				"text": "#171717",
+				"muted": "#4c4c4d",
+				"border": "#e5e5e5"
+			},
+			"dark": {
+				"page": "#171717",
+				"surface": "#242424",
+				"text": "#ffffff",
+				"muted": "#e5e5e5",
+				"border": "#4c4c4d"
+			}
+		},
+		"fonts": {
+			"heading": "Quicksand, Montserrat, system-ui, sans-serif"
+		},
+		"shape": {
+			"radius": "0.3em",
+			"button_radius": "0.3em",
+			"heading_transform": "none",
+			"button_transform": "none"
+		}
 	}
 }

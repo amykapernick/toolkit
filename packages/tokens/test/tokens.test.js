@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrast, contrastPairs, flavourCss, flavours, inherit, resolveAccent, resolveFlavour, TARGET, textOn, THEMES, validateFlavours } from '../src/index.js';
+import { contrast, contrastPairs, distance, flavourCss, flavours, hues, inherit, mixOklab, nearest, resolveAccent, resolveFlavour, TARGET, textOn, THEMES, validateFlavours } from '../src/index.js';
 
 describe(`contrast`, () => {
 	it(`matches the WCAG extremes`, () => {
@@ -14,6 +14,22 @@ describe(`contrast`, () => {
 
 	it(`rejects anything that isn't hex`, () => {
 		expect(() => contrast(`red`, `#ffffff`)).toThrow(/hex/);
+	});
+});
+
+describe(`oklab`, () => {
+	it(`measures difference`, () => {
+		expect(distance(`#364c93`, `#364c93`)).toBe(0);
+		expect(distance(`#000000`, `#ffffff`)).toBeCloseTo(1, 3);
+	});
+
+	it(`mixes like color-mix(in oklab)`, () => {
+		expect(mixOklab(`#ff0000`, `#0000ff`, 0)).toBe(`#ff0000`);
+		expect(mixOklab(`#000000`, `#ffffff`, 0.5)).toBe(`#636363`);
+	});
+
+	it(`finds the nearest palette shade`, () => {
+		expect(nearest(`#374d94`, hues)[0]).toMatchObject({ hue: `navy`, value: `#364c93` });
 	});
 });
 

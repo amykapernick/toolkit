@@ -31,7 +31,6 @@ import SvelteDemo from '../components/SvelteDemo.svelte';
 			<Notice tone="warning"><strong>Careful</strong> This can’t be undone.</Notice>
 			<Notice tone="error"><strong>Not saved</strong> Check your connection.</Notice>
 		</div>
-		<p></p>
 		<div class="docs_row"><Pill>Primary</Pill><Pill colour="green">Green</Pill><Pill colour="navy">Navy</Pill><Pill colour="orange" outline>Outline</Pill></div>
 	</section>
 
@@ -53,8 +52,8 @@ import SvelteDemo from '../components/SvelteDemo.svelte';
 		<h2>No JavaScript</h2>
 		<div class="docs_row">
 			<Button command="show-modal" commandfor="native">Open native modal</Button>
-			<ExternalLink href="https://developer.mozilla.org/docs/Web/API/Invoker_Commands_API">Invoker commands</ExternalLink>
 		</div>
+		<p>Opened by <ExternalLink href="https://developer.mozilla.org/docs/Web/API/Invoker_Commands_API">invoker commands</ExternalLink>, with no script.</p>
 		<Modal id="native" title="Native modal"><p>Opened and closed by the browser.</p></Modal>
 	</section>
 

@@ -53,9 +53,14 @@
 		font-size: 1.2em;
 	}
 
+	/* 1.4.8: lines of 80 characters or fewer, and 1.5 line spacing between paragraphs */
 	p,
 	li {
-		max-width: 80ch;
+		max-width: 70ch;
+	}
+
+	p {
+		margin: 0 0 1em;
 	}
 
 	/* Nothing scrolls under a sticky header and hides the focused element */
@@ -93,15 +98,19 @@
 		white-space: nowrap;
 		clip-path: inset(50%);
 	}
+}
+
+/* After the components, so it applies to them too */
+
+@layer toolkit.preferences {
 
 	@media (prefers-reduced-motion: reduce) {
 		*,
 		*::before,
 		*::after {
 			scroll-behavior: auto;
-			transition-duration: 0s;
-			animation-duration: 0s;
-			animation-iteration-count: 1;
+			transition: none;
+			animation: none;
 		}
 	}
 }

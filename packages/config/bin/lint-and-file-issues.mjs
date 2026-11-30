@@ -26,8 +26,8 @@ import { pathToFileURL } from 'node:url';
 const fromProject = createRequire(pathToFileURL(`${process.cwd()}/package.json`));
 const load = (name) => import(pathToFileURL(fromProject.resolve(name)).href);
 const { ESLint } = await load(`eslint`);
-const stylelintConfig = `./config/stylelint.config.cjs`;
-const stylelint = existsSync(stylelintConfig) ? (await load(`stylelint`)).default : null;
+const stylelintConfig = [`mjs`, `cjs`, `js`].map((ext) => `./config/stylelint.config.${ext}`).find((path) => existsSync(path));
+const stylelint = stylelintConfig ? (await load(`stylelint`)).default : null;
 
 const token = process.env.GITHUB_TOKEN;
 const repoSlug = process.env.GITHUB_REPOSITORY;
@@ -47,7 +47,7 @@ console.log(await eslintFormatter.format(eslintResults));
 
 const { results: stylelintResults, report: stylelintOutput } = stylelint
 	? await stylelint.lint({
-		files: [process.env.STYLE_FILES ?? `src/**/*.{css,svelte}`],
+		files: [process.env.STYLE_FILES ?? `src/**/*.{css,svelte,astro}`],
 		configFile: stylelintConfig,
 		fix: true,
 		formatter: `string`,

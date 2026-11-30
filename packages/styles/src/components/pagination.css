@@ -1,13 +1,16 @@
 @layer toolkit.components {
-	.tk-pagination {
+	.tk-pagination ol {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		gap: 0.4em;
+	}
 
-		& .tk-button {
-			min-width: 2.75rem;
-		}
+	.tk-pagination .tk-button {
+		min-width: 2.75rem;
 	}
 }

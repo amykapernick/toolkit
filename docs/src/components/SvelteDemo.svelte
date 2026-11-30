@@ -17,6 +17,5 @@
 </div>
 <div class="docs_row"><SegmentedToggle legend="Svelte view" options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]} bind:value={size} /></div>
 <Field label="Svelte name" help="As it appears on the invite" error="Enter a name">{#snippet children(control)}<input {...control} />{/snippet}</Field>
-<p></p>
-<Pagination {page} total={20} onchange={(next) => (page = next)} />
+<Pagination label="Svelte pages" {page} total={20} onchange={(next) => (page = next)} />
 <Modal bind:open title="Svelte modal"><p>Escape, Close and the backdrop all close this.</p></Modal>

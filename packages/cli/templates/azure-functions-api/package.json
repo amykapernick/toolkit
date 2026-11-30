@@ -3,17 +3,22 @@
 	"private": true,
 	"type": "module",
 	"main": "dist/functions/*.js",
-	"engines": { "node": ">=24.0.0" },
+	"engines": {
+		"node": ">=24.0.0"
+	},
 	"scripts": {
 		"build": "tsc",
 		"start": "npm run build && func start",
-		"lint:ci": "eslint -c config/eslint.config.mjs ."
+		"lint:ci": "eslint -c config/eslint.config.mjs .",
+		"lint": "eslint -c config/eslint.config.mjs --fix ."
 	},
-	"dependencies": { "@azure/functions": "^4.0.0" },
+	"dependencies": {
+		"@azure/functions": "^4.0.0"
+	},
 	"devDependencies": {
-		"@amykapernick/config": "^0.1.0",
+		"@amykapernick/config": "^0.2.0",
 		"@types/node": "^24.0.0",
-		"eslint": "^9.0.0",
+		"eslint": "^10.0.0",
 		"prettier": "^3.8.0",
 		"typescript": "^6.0.0"
 	}

@@ -16,8 +16,7 @@ const ReactDemo = () => {
 			</div>
 			<div className="docs_row"><SegmentedToggle legend="React view" options={[{ value: `day`, label: `Day` }, { value: `week`, label: `Week` }]} value={size} onChange={setSize} /></div>
 			<Field label="React name" help="As it appears on the invite" error="Enter a name">{(control) => <input {...control} />}</Field>
-			<p></p>
-			<Pagination page={page} total={20} onChange={setPage} />
+			<Pagination label="React pages" page={page} total={20} onChange={setPage} />
 			<Modal open={open} onOpenChange={setOpen} title="React modal"><p>Escape, Close and the backdrop all close this.</p></Modal>
 		</>
 	);

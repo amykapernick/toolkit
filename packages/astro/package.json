@@ -7,5 +7,5 @@
 	"exports": { ".": "./src/index.ts", "./*.astro": "./src/*.astro" },
 	"files": ["src"],
 	"peerDependencies": { "@amykapernick/styles": "^0.1.0", "@amykapernick/tokens": "^0.1.0", "astro": ">=5" },
-	"dependencies": { "@amykapernick/utils": "^0.1.0" }
+	"dependencies": { "@amykapernick/utils": "^0.2.0" }
 }

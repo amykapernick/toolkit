@@ -1,0 +1,10 @@
+@import '@amykapernick/utils/mixins.css';
+
+.hero {
+
+	@include auto_grid(20rem, 2rem);
+
+	max-width: $max_width;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}

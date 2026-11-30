@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { addSnippet, createProject, diffSnippet, flavourNames, listSnippets, listTemplates } from './commands.js';
+import { setUpVscode } from './vscode.js';
 
 const help = `Usage:
   toolkit list
   toolkit new <template> <folder> [--flavour amyskapers]
   toolkit add <snippet> <folder>     copy a snippet in, to edit as you like
   toolkit diff <snippet> <file>      compare your copy with the toolkit's
+  toolkit vscode [folder]            add VS Code tasks for a project's scripts
 
---force overwrites an existing snippet file`;
+--force overwrites an existing snippet file, or a tasks.json with comments`;
 
 try {
 	const { values, positionals: [command, ...args] } = parseArgs({
@@ -27,6 +29,9 @@ try {
 	}
 	else if (command === `diff` && args.length === 2) {
 		process.exitCode = diffSnippet(args[0], args[1]);
+	}
+	else if (command === `vscode` && args.length <= 1) {
+		console.log(setUpVscode(args[0] ?? `.`, { force: values.force }).join(`\n`) || `Nothing to add`);
 	}
 	else {
 		console.log(help);

@@ -10,7 +10,8 @@ const serve = (dir: string, port: number) => ({
 export default defineConfig({
 	testDir: `tests`,
 	fullyParallel: true,
-	workers: 4,
+	// One at a time locally, so it does not overpower the computer
+	workers: process.env.CI ? 2 : 1,
 	use: { baseURL: `http://localhost:4399` },
 	webServer: [serve(`docs`, 4399), serve(`storybook-static`, 4398)],
 });

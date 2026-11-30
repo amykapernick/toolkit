@@ -1,9 +1,8 @@
 ---
-import { Card, PageTitle } from '@amykapernick/astro';
+import Hero from '../components/hero/index.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="{{name}}">
-	<PageTitle title="{{name}}" />
-	<Card><p>Start here.</p></Card>
+	<Hero title="{{name}}" />
 </Layout>

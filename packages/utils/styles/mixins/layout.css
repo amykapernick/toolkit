@@ -1,0 +1,23 @@
+/* From wedding and house */
+
+@mixin container_spacing($max: 70em) {
+	padding: 20px;
+
+	@media (width >= 45em) {
+		padding: 40px;
+	}
+
+	@media (width >= 60em) {
+		padding: 40px 5vw;
+	}
+
+	@media (width >= 80em) {
+		padding: 40px calc(50vw - ($max / 2));
+	}
+}
+
+@mixin auto_grid($min: 16rem, $gap: 1rem) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
+	gap: $gap;
+}

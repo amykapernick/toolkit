@@ -1,0 +1,38 @@
+# Runs the project's accessibility suite (npm run test:a11y, from @amykapernick/a11y)
+name: Accessibility
+on:
+  workflow_call:
+    inputs:
+      url:
+        description: A deployed site to test. Leave out to test a local one
+        type: string
+        default: ""
+      working-directory: { type: string, default: "." }
+permissions:
+  contents: read
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+        with:
+          working-directory: ${{ inputs.working-directory }}
+      - run: npx playwright install --with-deps chromium
+      - if: inputs.url != ''
+        uses: amykapernick/toolkit/.github/actions/wait-for-url@prod
+        with:
+          url: ${{ inputs.url }}
+      - run: npm run test:a11y
+        env:
+          BASE_URL: ${{ inputs.url }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: accessibility-report
+          path: ${{ inputs.working-directory }}/tests/report
+          retention-days: 14

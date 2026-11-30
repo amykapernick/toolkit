@@ -1,0 +1,29 @@
+# Comments the manual checks a pull request needs, as boxes to tick, and sets the a11y-manual-checks
+# status once they're all ticked. Call it on pull_request and on issue_comment (edited).
+# A pull request from a fork can't comment, as its token is read only.
+name: Manual accessibility checks
+on:
+  workflow_call:
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+jobs:
+  manual:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.user.login == 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      # The default branch's copy for a comment, so a tick never runs a pull request's code with this token
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: amykapernick/toolkit
+          ref: prod
+          path: .toolkit
+      - run: node .toolkit/packages/a11y/bin/manual-checks.js --pr
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

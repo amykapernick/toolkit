@@ -79,6 +79,42 @@ test(`flavour editor previews changes and refuses bad values`, async ({ page }) 
 	await expect(page.getByRole(`button`, { name: `Save flavours` })).toBeDisabled();
 });
 
+test(`flavour editor undoes, reverts, finds, mixes and filters`, async ({ page }) => {
+	await page.goto(`/editor/#joey`);
+	const radius = page.getByLabel(`radius`, { exact: true });
+	const before = await radius.inputValue();
+	await radius.fill(`2rem`);
+	await page.getByText(/^Changes/).click();
+	await expect(page.locator(`#changes li`)).toHaveText(/joey shape radius: .* to 2rem/);
+	await page.getByRole(`button`, { name: `Undo` }).click();
+	await expect(radius).toHaveValue(before);
+	await expect(page.locator(`#changes li`)).toHaveCount(0);
+	await radius.fill(`3rem`);
+	await page.getByRole(`button`, { name: `Revert joey shape radius` }).click();
+	await expect(radius).toHaveValue(before);
+
+	await page.getByText(`Find or mix a colour`).click();
+	await page.getByLabel(`Colour to find`).fill(`#374d94`);
+	await expect(page.locator(`#nearest li`).first()).toContainText(`navy`);
+	const use = page.locator(`#nearest li`).first().getByRole(`button`);
+	await expect(use).toBeDisabled();
+	const pageColour = page.locator(`#roles-light-page`);
+	await pageColour.focus();
+	await use.click();
+	await expect(pageColour).toHaveValue(`#364c93`);
+	await page.getByRole(`button`, { name: `Undo` }).click();
+
+	await page.getByLabel(`First colour`).selectOption(`#000000`);
+	await page.getByLabel(`Second colour`).selectOption(`#ffffff`);
+	await expect(page.locator(`#mixed`)).toContainText(`#636363`);
+
+	await page.getByLabel(`Filter by name`).fill(`error ink`);
+	await expect(page.locator(`#matrix tbody tr`)).toHaveCount(1);
+	await page.getByLabel(`Filter by name`).fill(``);
+	await page.getByLabel(`Only below AAA`).check();
+	await expect(page.locator(`#matrix-status`)).toHaveText(`0 colours`);
+});
+
 for (const framework of [`Svelte`, `React`]) {
 	test(`${framework} modal, tabs and tooltip work by keyboard`, async ({ page }) => {
 		await page.goto(`/components/`);

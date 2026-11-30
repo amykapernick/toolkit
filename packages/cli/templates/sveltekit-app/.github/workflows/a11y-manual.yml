@@ -1,0 +1,12 @@
+name: Manual accessibility checks
+on:
+  pull_request:
+  issue_comment:
+    types: [edited]
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+jobs:
+  manual:
+    uses: amykapernick/toolkit/.github/workflows/a11y-manual.yml@prod

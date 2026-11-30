@@ -1,6 +1,6 @@
 /* Layers keep the toolkit below any unlayered project CSS, so overriding never needs !important */
 
-@layer toolkit.base, toolkit.components;
+@layer toolkit.base, toolkit.components, toolkit.preferences;
 
 @import './base.css';
 

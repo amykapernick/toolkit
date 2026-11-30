@@ -15,5 +15,7 @@ export const problems = async (page: Page) => {
 /** Buttons, links and fields smaller than AAA's 44px target. Links in text are exempt */
 export const smallTargets = (page: Page) => page.evaluate(() =>
 	[...document.querySelectorAll<HTMLElement>(`button, select, a.tk-button, input:not(.sr-only), textarea, [role=tab], .tk-segmented label`)]
+		// Pressing a checkbox or radio's label presses it, so the label is part of the target
+		.map((node) => ((node as HTMLInputElement).type === `checkbox` || (node as HTMLInputElement).type === `radio` ? (node as HTMLInputElement).labels?.[0] ?? node : node))
 		.filter((node) => node.checkVisibility() && (node.offsetHeight < 44 || node.offsetWidth < 24))
 		.map((node) => `${node.outerHTML.slice(0, 90)} ${node.offsetWidth}x${node.offsetHeight}`));

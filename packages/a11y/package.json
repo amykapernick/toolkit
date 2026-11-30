@@ -1,0 +1,12 @@
+{
+	"name": "@amykapernick/a11y",
+	"version": "0.1.0",
+	"description": "WCAG 2.2 A to AAA checks for a whole site: axe, pa11y, keyboard, focus, reflow, motion and pixel contrast",
+	"license": "MIT",
+	"type": "module",
+	"exports": { ".": "./src/index.js", "./reporter": "./src/reporter.js" },
+	"bin": { "a11y-manual-checks": "./bin/manual-checks.js", "gradient-contrast": "./bin/gradient-contrast.js" },
+	"files": ["src", "bin", "CHECKLIST.md"],
+	"dependencies": { "@axe-core/playwright": "^4.14.0", "axe-core": "^4.14.0", "pa11y": "^10.0.0", "pngjs": "^7.0.0" },
+	"peerDependencies": { "@playwright/test": "^1.60.0" }
+}

@@ -9,5 +9,5 @@
 	"exports": { ".": { "types": "./src/index.d.ts", "svelte": "./src/index.js", "default": "./src/index.js" } },
 	"files": ["src"],
 	"peerDependencies": { "@amykapernick/styles": "^0.1.0", "@amykapernick/tokens": "^0.1.0", "svelte": "^5.20.0" },
-	"dependencies": { "@amykapernick/utils": "^0.1.0" }
+	"dependencies": { "@amykapernick/utils": "^0.2.0" }
 }

@@ -2,13 +2,14 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setUpVscode } from './vscode.js';
 
 const root = fileURLToPath(new URL(`../`, import.meta.url));
 const templatesDir = join(root, `templates`);
 const snippetsDir = join(root, `snippets`);
 
 // Kept in step with @amykapernick/tokens by a test, so the CLI needs no dependencies
-export const flavourNames = [`amyskapers`, `blog`, `talks`, `family`, `joey`, `wedding`];
+export const flavourNames = [`amyskapers`, `blog`, `talks`, `family`, `joey`, `wedding`, `aimhigher`];
 export const listTemplates = () => readdirSync(templatesDir).filter((name) => name !== `base`);
 export const listSnippets = () => readdirSync(snippetsDir);
 
@@ -34,6 +35,7 @@ export const createProject = (template, folder, { flavour = `amyskapers` } = {})
 			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour));
 		}
 	}
+	setUpVscode(target);
 	return target;
 };
 

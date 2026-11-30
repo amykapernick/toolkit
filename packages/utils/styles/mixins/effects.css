@@ -1,0 +1,15 @@
+/* The blog's block of colour behind a card. The element needs position: relative. Set --shadow_colour
+   to change it: a var() can't be a mixin's default value */
+@mixin offset_shadow($x: 10px, $y: 10px) {
+	isolation: isolate;
+
+	&::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		transform: translate($x, $y);
+		background: var(--shadow_colour, var(--accent_fill));
+		mix-blend-mode: multiply;
+	}
+}

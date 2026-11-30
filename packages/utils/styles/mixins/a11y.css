@@ -1,0 +1,54 @@
+/* Merged from house, wishlist and wedding */
+
+@mixin sr_only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	white-space: nowrap;
+	clip-path: inset(50%);
+}
+
+@mixin remove_sr_only {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: auto;
+	white-space: normal;
+	clip-path: none;
+}
+
+/* Makes a whole card clickable from the one real link inside it. The card needs position: relative */
+@mixin block_link {
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+}
+
+/* 2.5.5: a 44px target around something that looks smaller */
+@mixin target_size {
+	position: relative;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: max(100%, 44px);
+		height: max(100%, 44px);
+		transform: translate(-50%, -50%);
+	}
+}
+
+@mixin reduced_motion {
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+		animation: none;
+	}
+}

@@ -11,10 +11,12 @@
 		padding: 0.5em 1.1em;
 		border: var(--border_width) solid var(--button_colour);
 		border-radius: var(--button_radius);
+
+		/* The sheen goes away from the text colour, so it only ever adds contrast */
 		background:
 			linear-gradient(
 				155deg,
-				color-mix(in oklch, var(--button_colour), #ffffff var(--button_sheen)) 0%,
+				color-mix(in oklch, var(--button_colour), oklch(from var(--button_text) calc(1 - l) 0 0deg) var(--button_sheen)) 0%,
 				var(--button_colour) 45%
 			);
 		color: var(--button_text);

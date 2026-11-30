@@ -8,3 +8,5 @@ import '@fontsource/caveat/700.css';
 import '@fontsource/baskervville/400.css';
 import '@fontsource/ms-madi/400.css';
 import '@fontsource/source-code-pro/400.css';
+import '@fontsource/quicksand/400.css';
+import '@fontsource/quicksand/700.css';

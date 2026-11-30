@@ -1,0 +1,196 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build",
+			"detail": "npm run build:packages && npm run build --workspace docs",
+			"type": "npm",
+			"script": "build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build:packages",
+			"detail": "npm run build -w @amykapernick/tokens -w @amykapernick/utils -w @amykapernick/react",
+			"type": "npm",
+			"script": "build:packages",
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "dev",
+			"detail": "npm run build:packages && npm run dev --workspace docs",
+			"type": "npm",
+			"script": "dev",
+			"isBackground": true,
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"group": "servers"
+			},
+			"problemMatcher": {
+				"owner": "server",
+				"pattern": {
+					"regexp": "\\[ERROR\\]\\s+(.*)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "astro\\s+v\\d|\\[vite\\]|VITE",
+					"endsPattern": "ready in|Local"
+				}
+			},
+			"runOptions": {
+				"runOn": "folderOpen"
+			}
+		},
+		{
+			"label": "test",
+			"detail": "npm run build:packages && vitest run",
+			"type": "npm",
+			"script": "test",
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "test:browser",
+			"detail": "playwright test",
+			"type": "npm",
+			"script": "test:browser",
+			"group": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "storybook",
+			"detail": "npm run build:packages && run-p storybook:*",
+			"type": "npm",
+			"script": "storybook",
+			"isBackground": true,
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"group": "servers"
+			},
+			"problemMatcher": {
+				"owner": "server",
+				"pattern": {
+					"regexp": "\\[ERROR\\]\\s+(.*)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "astro\\s+v\\d|\\[vite\\]|VITE",
+					"endsPattern": "ready in|Local"
+				}
+			}
+		},
+		{
+			"label": "storybook:react",
+			"detail": "storybook dev -c packages/react/.storybook -p 6006",
+			"type": "npm",
+			"script": "storybook:react",
+			"isBackground": true,
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"group": "servers"
+			},
+			"problemMatcher": {
+				"owner": "server",
+				"pattern": {
+					"regexp": "\\[ERROR\\]\\s+(.*)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "astro\\s+v\\d|\\[vite\\]|VITE",
+					"endsPattern": "ready in|Local"
+				}
+			}
+		},
+		{
+			"label": "storybook:svelte",
+			"detail": "cd packages/svelte && storybook dev -p 6007 --no-open",
+			"type": "npm",
+			"script": "storybook:svelte",
+			"isBackground": true,
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"group": "servers"
+			},
+			"problemMatcher": {
+				"owner": "server",
+				"pattern": {
+					"regexp": "\\[ERROR\\]\\s+(.*)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "astro\\s+v\\d|\\[vite\\]|VITE",
+					"endsPattern": "ready in|Local"
+				}
+			}
+		},
+		{
+			"label": "build-storybook",
+			"detail": "npm run build:packages && storybook build -c packages/react/.storybook -o storybook-static && cd packages/svelte && storybook build -o ../../storybook-static/svelte",
+			"type": "npm",
+			"script": "build-storybook",
+			"problemMatcher": []
+		},
+		{
+			"label": "check",
+			"detail": "svelte-check --workspace packages/svelte --tsconfig ./tsconfig.json && tsc --noEmit -p packages/react && tsc --noEmit -p packages/utils",
+			"type": "npm",
+			"script": "check",
+			"problemMatcher": "$tsc"
+		},
+		{
+			"label": "lint",
+			"detail": "eslint . --fix && npm run lint:styles -- --fix",
+			"type": "npm",
+			"script": "lint",
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
+		},
+		{
+			"label": "lint:ci",
+			"detail": "eslint . && npm run lint:styles",
+			"type": "npm",
+			"script": "lint:ci",
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
+		},
+		{
+			"label": "lint:styles",
+			"detail": "stylelint \"packages/styles/src/**/*.css\" \"docs/src/**/*.css\"",
+			"type": "npm",
+			"script": "lint:styles",
+			"problemMatcher": []
+		},
+		{
+			"label": "catalogue",
+			"detail": "node scripts/catalogue.mjs",
+			"type": "npm",
+			"script": "catalogue",
+			"problemMatcher": []
+		},
+		{
+			"label": "test:site",
+			"detail": "playwright test -c docs/a11y.config.mjs",
+			"type": "npm",
+			"script": "test:site",
+			"group": "test",
+			"problemMatcher": []
+		}
+	]
+}

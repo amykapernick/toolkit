@@ -5,7 +5,9 @@
 
 		& > span {
 			height: 1em;
-			animation: tk-shimmer 1.4s ease-in-out infinite;
+
+			/* Stops within 5 seconds, so it needs no pause control (2.2.2) */
+			animation: tk-shimmer 1.4s ease-in-out 3;
 			border-radius: 0.3em;
 			background: linear-gradient(90deg, var(--border) 25%, var(--raised_bg) 50%, var(--border) 75%);
 			background-size: 200% 100%;

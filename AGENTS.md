@@ -10,4 +10,10 @@
 - Nothing copied from work or client repos (`~/makerx`, `~/web`). Ideas are fine, code isn't.
 - Say in a comment which project shared code came from.
 - Run a second dev server with `astro dev --ignore-lock --port <n>`. `astro dev stop` stops whichever is running, including the user's.
-- Before finishing: `npm run lint:ci && npm run check && npm test && npm run build && npm run build-storybook && npm run test:browser`.
+- **Ask before running Playwright** (`test:browser`, `test:site`): it overpowers the user's computer. Say how many tests first, and use one worker.
+- Semantic HTML first: the native element, then ARIA only for what's missing.
+- Every npm script has a VS Code task: `node packages/cli/src/index.js vscode` adds new ones. The dev site starts on open.
+- Config preferences: ESLint 10, Stylelint 17 (18 isn't supported by stylelint-use-nesting yet), Prettier, PostCSS with CSS Modules. Framework settings extend the base.
+- Notes for AI tools go in AGENTS.md; CLAUDE.md only points to it.
+- The wedding projects are in progress: their differences from each other don't matter.
+- Before finishing: `npm run lint:ci && npm run check && npm test && npm run build && npm run build-storybook`.

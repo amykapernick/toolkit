@@ -1,0 +1,29 @@
+{
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "explicit",
+		"source.fixAll.stylelint": "explicit"
+	},
+	"prettier.configPath": "./prettier.config.mjs",
+	"eslint.options": {
+		"overrideConfigFile": "./eslint.config.mjs"
+	},
+	"eslint.validate": [
+		"javascript",
+		"typescript",
+		"javascriptreact",
+		"typescriptreact",
+		"svelte"
+	],
+	"css.validate": false,
+	"stylelint.configFile": "./stylelint.config.mjs",
+	"stylelint.validate": [
+		"css",
+		"postcss",
+		"svelte"
+	],
+	"[svelte]": {
+		"editor.defaultFormatter": "svelte.svelte-vscode"
+	}
+}

@@ -1,0 +1,21 @@
+@mixin subtitle {
+	color: var(--text_secondary);
+	font-size: 0.8em;
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+/* From blog */
+@mixin clamp_lines($lines: 3) {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: $lines;
+	-webkit-box-orient: vertical;
+}
+
+/* From amys_kapers */
+@mixin wavy_underline($colour) {
+	text-decoration: underline wavy $colour 5px;
+	text-decoration-skip-ink: none;
+	text-underline-offset: 0.4em;
+}

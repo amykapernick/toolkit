@@ -1,9 +1,10 @@
 ---
-const { title, message } = Astro.props;
+const { title, level = 2, message } = Astro.props;
+const Heading = `h${level}`;
 ---
 
 <div class="tk-empty">
-	<h2>{title}</h2>
+	<Heading>{title}</Heading>
 	{message && <p>{message}</p>}
 	<slot />
 </div>

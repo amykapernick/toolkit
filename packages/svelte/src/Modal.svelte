@@ -43,10 +43,10 @@
 		if (!dialog?.open) open = false;
 	}}
 >
-	<div class="tk-modal_head">
+	<header class="tk-modal_head">
 		<h2 id="{id}-title">{title}</h2>
 		<Button variant="secondary" command="close" commandfor={id} onclick={() => (open = false)}>Close</Button>
-	</div>
+	</header>
 	{@render children()}
-	{#if actions}<div class="tk-modal_actions">{@render actions()}</div>{/if}
+	{#if actions}<footer class="tk-modal_actions">{@render actions()}</footer>{/if}
 </dialog>

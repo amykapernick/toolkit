@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	const { title, message, children }: { title: string; message?: string; children?: Snippet } = $props();
+	const { title, level = 2, message, children }: { title: string; level?: 2 | 3 | 4; message?: string; children?: Snippet } = $props();
 </script>
 
 <div class="tk-empty">
-	<h2>{title}</h2>
+	<svelte:element this={`h${level}`}>{title}</svelte:element>
 	{#if message}<p>{message}</p>{/if}
 	{@render children?.()}
 </div>

@@ -13,7 +13,7 @@ type ButtonProps = ButtonCommon & (
 export const Button = ({ variant = `primary`, tone, ...rest }: ButtonProps) => {
 	const shared = { 'data-variant': variant, 'data-tone': tone, 'className': classes(`tk-button`, rest.className) };
 	return rest.href !== undefined
-		// eslint-disable-next-line jsx-a11y/anchor-has-content -- content comes in as children
+		// eslint-disable-next-line jsx-a11y-x/anchor-has-content -- content comes in as children
 		? <a {...rest} {...shared} />
 		: <button type="button" {...rest} {...shared} />;
 };
@@ -77,12 +77,12 @@ export const Modal = ({ id: ownId, open, onOpenChange, title, children, actions 
 				if (open && !ref.current?.open) onOpenChange?.(false);
 			}}
 		>
-			<div className="tk-modal_head">
+			<header className="tk-modal_head">
 				<h2 id={`${id}-title`}>{title}</h2>
 				<Button variant="secondary" command="close" commandfor={id} onClick={() => onOpenChange?.(false)}>Close</Button>
-			</div>
+			</header>
 			{children}
-			{actions && <div className="tk-modal_actions">{actions}</div>}
+			{actions && <footer className="tk-modal_actions">{actions}</footer>}
 		</dialog>
 	);
 };
@@ -126,6 +126,8 @@ export const Tabs = ({ label, tabs, active, onChange, panel }: { label: string; 
 				))}
 			</div>
 			{tabs.map((tab) => (
+				// Focusable so a panel with nothing focusable in it can still be reached and scrolled
+				// eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
 				<div key={tab.id} role="tabpanel" id={`${id}-panel-${tab.id}`} aria-labelledby={`${id}-tab-${tab.id}`} tabIndex={0} hidden={active !== tab.id}>
 					{active === tab.id && panel(tab.id)}
 				</div>
@@ -189,26 +191,36 @@ export const Tooltip = ({ label, children }: { label: string; children: (id: str
 export const Skeleton = ({ rows = 3 }: { rows?: number }) =>
 	<div className="tk-skeleton" aria-hidden="true">{Array.from({ length: rows }, (_, i) => <span key={i} />)}</div>;
 
-export const EmptyState = ({ title, message, children }: { title: string; message?: string; children?: ReactNode }) => (
-	<div className="tk-empty">
-		<h2>{title}</h2>
-		{message && <p>{message}</p>}
-		{children}
-	</div>
-);
+export const EmptyState = ({ title, level = 2, message, children }: { title: string; level?: 2 | 3 | 4; message?: string; children?: ReactNode }) => {
+	const Heading = `h${level}` as const;
+	return (
+		<div className="tk-empty">
+			<Heading>{title}</Heading>
+			{message && <p>{message}</p>}
+			{children}
+		</div>
+	);
+};
 
 export const PageTitle = ({ title, children }: { title: string; children?: ReactNode }) =>
-	<div className="tk-page_title"><h1>{title}</h1>{children}</div>;
+	<header className="tk-page_title"><h1>{title}</h1>{children}</header>;
 
-export const Pagination = ({ page, total, onChange }: { page: number; total: number; onChange: (page: number) => void }) => (total <= 1
+/** Give each a different label if a page has more than one */
+export const Pagination = ({ label = `Pagination`, page, total, onChange }: { label?: string; page: number; total: number; onChange: (page: number) => void }) => (total <= 1
 	? null
 	: (
-		<nav className="tk-pagination" aria-label="Pagination">
-			<Button variant="secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>Previous</Button>
-			{pageNumbers(page, total).map((item, index) => (item === null
-				? <span key={`gap-${index}`}>…</span>
-				: <Button key={item} variant={item === page ? `primary` : `secondary`} aria-label={`Page ${item}`} aria-current={item === page ? `page` : undefined} onClick={() => onChange(item)}>{item}</Button>))}
-			<Button variant="secondary" disabled={page >= total} onClick={() => onChange(page + 1)}>Next</Button>
+		<nav className="tk-pagination" aria-label={label}>
+			<ol>
+				<li><Button variant="secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>Previous</Button></li>
+				{pageNumbers(page, total).map((item, index) => (
+					<li key={item ?? `gap-${index}`}>
+						{item === null
+							? `…`
+							: <Button variant={item === page ? `primary` : `secondary`} aria-label={`Page ${item}`} aria-current={item === page ? `page` : undefined} onClick={() => onChange(item)}>{item}</Button>}
+					</li>
+				))}
+				<li><Button variant="secondary" disabled={page >= total} onClick={() => onChange(page + 1)}>Next</Button></li>
+			</ol>
 		</nav>
 	));
 

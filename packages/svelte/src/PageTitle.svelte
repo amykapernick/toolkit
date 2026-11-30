@@ -4,7 +4,7 @@
 	const { title, children }: { title: string; children?: Snippet } = $props();
 </script>
 
-<div class="tk-page_title">
+<header class="tk-page_title">
 	<h1>{title}</h1>
 	{@render children?.()}
-</div>
+</header>
