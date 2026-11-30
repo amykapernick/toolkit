@@ -17,5 +17,5 @@
 {:else if component === 'tabs'}<Tabs label="Gift" tabs={[{ id: 'one', label: 'Details' }, { id: 'two', label: 'History' }]} bind:active={tab}>{#snippet panel(id)}<p>{id === 'one' ? 'Details' : 'History'}</p>{/snippet}</Tabs>
 {:else if component === 'segmented'}<SegmentedToggle legend="View" options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]} bind:value={option} />
 {:else if component === 'table'}<div class="tk-table"><table><thead><tr><th scope="col">Filament</th></tr></thead><tbody><tr><td>PLA</td></tr><tr><td>PETG</td></tr></tbody></table></div>
-{:else}<h4>Heading</h4><p>Body text with <a href="#components-page">a link</a>.</p><p class="tk-field_help">Quieter text</p>
+{:else}<h4>Heading</h4><p>Body text with <a href="#components-basics">a link</a>.</p><p class="tk-field_help">Quieter text</p>
 {/if}

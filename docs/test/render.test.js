@@ -25,7 +25,7 @@ beforeAll(async () => {
 });
 afterAll(() => server.close());
 
-it.each([`page`, `button`, `card`, `field`, `modal`, `notice`, `pill`, `tabs`, `segmented`, `table`])(`%s`, async (part) => {
+it.each([`basics`, `button`, `card`, `field`, `modal`, `notice`, `pill`, `tabs`, `segmented`, `table`])(`%s`, async (part) => {
 	const body = await html(`Components`, { part });
 	expect(body).toContain(`<h2>${part}</h2>`);
 	expect(body).toContain(`data-theme="dark"`);
@@ -58,5 +58,5 @@ it(`edits, refuses bad values, and undoes`, () => {
 
 it(`the whole editor`, async () => {
 	const body = await html(`Editor`);
-	for (const text of [`Components`, `Palette`, `All colours`, `Settings`, `Undo`, `Reload`, `Log`]) expect(body).toContain(text);
+	for (const text of [`By component`, `Palette`, `All colours`, `Settings`, `Undo`, `Reload`, `Log`]) expect(body).toContain(text);
 });

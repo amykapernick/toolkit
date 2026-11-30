@@ -112,17 +112,20 @@
 		font-size: 1.2rem;
 	}
 
-	& nav {
+	& ul {
 		display: flex;
 		flex: 1;
 		flex-wrap: wrap;
 		justify-content: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		gap: 1rem;
 	}
 }
 
 .editor_bar a,
-.editor_split nav a {
+.editor_split li > a {
 	display: flex;
 	align-items: center;
 	min-height: 2.75rem;
@@ -172,7 +175,7 @@
 		width: 100%;
 	}
 
-	& nav ul {
+	& ul {
 		padding: 0;
 		list-style: none;
 	}

@@ -46,7 +46,7 @@
 	};
 </script>
 
-<Modal title={picking ? `${picking.token}, ${picking.name} ${picking.theme}` : ''} bind:open={() => Boolean(picking), (open) => { if (!open) shut(); }}>
+<Modal title={picking ? `${picking.token}, ${picking.name} ${picking.theme}` : 'Choose a colour'} bind:open={() => Boolean(picking), (open) => { if (!open) shut(); }}>
 	<Field label="Value" help="A hex colour, a palette shade like navy/light, or a mix like mix(navy/base, #ffffff, 40%)" error={colour ? null : 'That isn’t a colour'}>
 		{#snippet children(control)}<input {...control} bind:value />{/snippet}
 	</Field>

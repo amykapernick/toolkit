@@ -9,14 +9,13 @@
 	import Settings from './Settings.svelte';
 	import { editor } from './state.svelte.js';
 
-	const views = { components: ['Components', Components], palette: ['Palette', Palette], colours: ['All colours', Colours], options: ['Settings', Settings] };
+	const views = { components: ['By component', Components], palette: ['Palette', Palette], colours: ['All colours', Colours], options: ['Settings', Settings] };
 
 	let hash = $state('components');
 	let diff = $state('');
 	let logOpen = $state(false);
 
 	const view = $derived(views[hash.split('-')[0]] ? hash.split('-')[0] : 'components');
-	const View = $derived(views[view][1]);
 
 	const readHash = () => (hash = location.hash.slice(1) || 'components');
 
@@ -43,11 +42,11 @@
 		</select>
 	</label>
 	<SegmentedToggle legend="Theme" options={[...THEMES, 'all'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} bind:value={editor.theme} />
-	<nav>
+	<ul>
 		{#each Object.entries(views) as [id, [label]] (id)}
-			<a href="#{id}" aria-current={view === id ? 'page' : undefined}>{label}</a>
+			<li><a href="#{id}" aria-current={view === id ? 'page' : undefined}>{label}</a></li>
 		{/each}
-	</nav>
+	</ul>
 	<Button variant="secondary" disabled={!editor.history.length} onclick={() => editor.undo()}>Undo</Button>
 	<Button variant="secondary" onclick={() => editor.load()}>Reload</Button>
 	<Button variant="secondary" onclick={showLog}>Log</Button>
@@ -62,7 +61,11 @@
 	{/if}
 </output>
 
-<View part={hash.split('-').slice(1).join('-')} />
+{#each Object.entries(views) as [id, [, View]] (id)}
+	<section {id} hidden={view !== id}>
+		{#if view === id}<View part={hash.split('-').slice(1).join('-')} />{/if}
+	</section>
+{/each}
 
 <Picker />
 

@@ -8,23 +8,27 @@
 	const { part } = $props();
 
 	let search = $state('');
-	const current = $derived(components[part] ? part : 'page');
+	const current = $derived(components[part] ? part : 'basics');
 	const listed = $derived(Object.entries(components).filter(([name, variants]) => matches([name, ...variants.map((variant) => variant.name)].join(' '), search)));
 	const troubled = $derived(new Set(editor.problems.flatMap(({ text, ground }) => [text, ground])));
 	const hasProblem = (variants) => variants.some(({ slots }) => Object.values(slots).some((token) => troubled.has(token)));
 </script>
 
 <div class="editor_split">
-	<nav>
+	<div>
 		<label>Find a component <input type="search" bind:value={search} /></label>
 		<ul>
 			{#each listed as [name, variants] (name)}
 				<li><a href="#components-{name}" aria-current={current === name ? 'page' : undefined}>{name}{hasProblem(variants) ? ' (below AAA)' : ''}</a></li>
 			{/each}
 		</ul>
-	</nav>
+	</div>
 	<div>
-		<h2>{current}</h2>
+		{#each Object.keys(components) as name (name)}
+			<section id="components-{name}" hidden={current !== name}>
+				{#if current === name}<h2>{name}</h2>{/if}
+			</section>
+		{/each}
 		{#each components[current] as variant (variant.name)}
 			<section class="editor_variant">
 				<h3>{variant.name}</h3>

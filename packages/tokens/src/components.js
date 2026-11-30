@@ -6,7 +6,7 @@ const button = (name, colour, text, ink) => ({
 const notice = (name) => ({ name, slots: { background: `${name}_bg`, border: `${name}_ink`, text: `text_primary`, strong: `${name}_ink` } });
 
 export const components = {
-	page: [{ name: `text`, slots: { 'background': `page_bg`, 'text': `text_primary`, 'quieter text': `text_secondary`, 'heading': `heading`, 'subheading': `subheading`, 'link': `link`, 'focus ring': `focus` } }],
+	basics: [{ name: `text`, slots: { 'background': `page_bg`, 'text': `text_primary`, 'quieter text': `text_secondary`, 'heading': `heading`, 'subheading': `subheading`, 'link': `link`, 'focus ring': `focus` } }],
 	button: [
 		button(`primary`, `primary`, `primary_text`, `primary_ink`),
 		{ name: `secondary`, slots: { 'text': `primary_ink`, 'border': `primary`, 'hover background': `primary`, 'hover text': `primary_text` } },
