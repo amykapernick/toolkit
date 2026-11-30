@@ -5,9 +5,9 @@
 		"source.fixAll.eslint": "explicit",
 		"source.fixAll.stylelint": "explicit"
 	},
-	"prettier.configPath": "./prettier.config.mjs",
+	"prettier.configPath": "./config/prettier.config.mjs",
 	"eslint.options": {
-		"overrideConfigFile": "./eslint.config.mjs"
+		"overrideConfigFile": "./config/eslint.config.mjs"
 	},
 	"eslint.validate": [
 		"javascript",
@@ -17,7 +17,7 @@
 		"svelte"
 	],
 	"css.validate": false,
-	"stylelint.configFile": "./stylelint.config.mjs",
+	"stylelint.configFile": "./config/stylelint.config.mjs",
 	"stylelint.validate": [
 		"css",
 		"postcss",

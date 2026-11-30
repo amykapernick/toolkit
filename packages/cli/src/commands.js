@@ -10,6 +10,7 @@ const snippetsDir = join(root, `snippets`);
 
 // Kept in step with @amykapernick/tokens by a test, so the CLI needs no dependencies
 export const flavourNames = [`amyskapers`, `blog`, `talks`, `family`, `joey`, `wedding`, `aimhigher`];
+export const levels = [`AA`, `AAA`];
 export const listTemplates = () => readdirSync(templatesDir).filter((name) => name !== `base`);
 export const listSnippets = () => readdirSync(snippetsDir);
 
@@ -17,9 +18,10 @@ const oneOf = (kind, value, options) => {
 	if (!options.includes(value)) throw new Error(`Unknown ${kind} "${value}". Use one of: ${options.join(`, `)}`);
 };
 
-export const createProject = (template, folder, { flavour = `amyskapers` } = {}) => {
+export const createProject = (template, folder, { flavour = `amyskapers`, level = `AA` } = {}) => {
 	oneOf(`template`, template, listTemplates());
 	oneOf(`flavour`, flavour, flavourNames);
+	oneOf(`level`, level, levels);
 	const target = resolve(folder);
 	if (existsSync(target) && readdirSync(target).length) throw new Error(`${target} isn't empty`);
 	const name = basename(target).toLowerCase().replace(/[^a-z0-9._-]+/g, `-`);
@@ -32,7 +34,7 @@ export const createProject = (template, folder, { flavour = `amyskapers` } = {})
 			// npm leaves .gitignore and .npmrc out of packages, so they're stored as .tmpl
 			const to = join(target, path.slice(from.length)).replace(/\.tmpl$/, ``);
 			mkdirSync(dirname(to), { recursive: true });
-			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour));
+			writeFileSync(to, readFileSync(path, `utf8`).replaceAll(`{{name}}`, name).replaceAll(`{{flavour}}`, flavour).replaceAll(`{{level}}`, level));
 		}
 	}
 	setUpVscode(target);

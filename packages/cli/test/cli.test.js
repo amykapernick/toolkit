@@ -16,7 +16,7 @@ it.each(listTemplates())(`creates %s with no placeholders left`, (template) => {
 	const target = createProject(template, join(dir, `My Site`), { flavour: `family` });
 	const files = readdirSync(target, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 	for (const file of files) {
-		expect(readFileSync(join(file.parentPath, file.name), `utf8`)).not.toMatch(/\{\{(name|flavour)\}\}/);
+		expect(readFileSync(join(file.parentPath, file.name), `utf8`)).not.toMatch(/\{\{(name|flavour|level)\}\}/);
 		expect(file.name).not.toMatch(/\.tmpl$/);
 	}
 	expect(JSON.parse(readFileSync(join(target, `package.json`), `utf8`)).name).toBe(`my-site`);
@@ -33,6 +33,7 @@ it(`won't write into a folder that has files, or use unknown names`, () => {
 	expect(() => createProject(`nope`, join(dir, `x`))).toThrow(/Unknown template/);
 	expect(() => createProject(`base`, join(dir, `x`))).toThrow(/Unknown template/);
 	expect(() => createProject(`astro-site`, join(dir, `x`), { flavour: `nope` })).toThrow(/Unknown flavour/);
+	expect(() => createProject(`astro-site`, join(dir, `x`), { level: `A` })).toThrow(/Unknown level/);
 });
 
 it(`copies a snippet once, unless forced`, () => {

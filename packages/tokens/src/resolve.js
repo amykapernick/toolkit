@@ -1,4 +1,5 @@
 import { contrast, mix, readable, textOn } from './colour.js';
+import { resolveValue } from './value.js';
 import { flavours as defaultFlavours, hues, neutrals } from './data.js';
 
 // The base flavour, and the contrast every flavour aims for (WCAG AAA). AA, 4.5, is the minimum
@@ -32,6 +33,10 @@ export const inherit = (name, all = defaultFlavours, seen = []) => {
 		palette: mergeHues(parent.palette, flavour.palette),
 		fonts: { ...parent.fonts, ...flavour.fonts },
 		shape: { ...parent.shape, ...flavour.shape },
+		overrides: {
+			light: { ...parent.overrides?.light, ...flavour.overrides?.light },
+			dark: { ...parent.overrides?.dark, ...flavour.overrides?.dark },
+		},
 		roles: {
 			...parent.roles,
 			...flavour.roles,
@@ -111,6 +116,16 @@ const colourTokens = (flavour, theme) => {
 	return tokens;
 };
 
+/** The tokens for a theme, with the flavour's overrides in place of what was worked out */
+const withOverrides = (flavour, theme) => {
+	const tokens = colourTokens(flavour, theme);
+	for (const [token, value] of Object.entries(flavour.overrides?.[theme] ?? {})) {
+		if (!(token in tokens)) throw new Error(`There's no token called "${token}"`);
+		tokens[token] = resolveValue(value, flavour.palette);
+	}
+	return tokens;
+};
+
 /** Every token for a flavour: colours per theme, plus fonts and shape */
 export const resolveFlavour = (name, all = defaultFlavours) => {
 	const flavour = inherit(name, all);
@@ -119,8 +134,8 @@ export const resolveFlavour = (name, all = defaultFlavours) => {
 		label: flavour.label,
 		accents: flavour.accents ?? [],
 		contrast: flavour.contrast,
-		light: colourTokens(flavour, `light`),
-		dark: colourTokens(flavour, `dark`),
+		light: withOverrides(flavour, `light`),
+		dark: withOverrides(flavour, `dark`),
 		fonts: { display: flavour.fonts.heading, ...flavour.fonts },
 		shape: flavour.shape,
 	};

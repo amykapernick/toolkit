@@ -4,10 +4,11 @@ Shared config, styles, components, workflows and templates for my projects.
 
 | Where | What |
 |---|---|
-| `packages/tokens` | Palette, flavours and light/dark themes |
+| `packages/tokens` | Palette, flavours, light/dark themes and the fonts they use |
 | `packages/styles` | Base and component CSS |
 | `packages/svelte`, `react`, `astro` | Components on top of the CSS |
-| `packages/utils` | JavaScript helpers, CSS mixins, and Vite, Astro and rehype plugins |
+| `packages/utils` | JavaScript helpers, CSS mixins, and Vite and Astro plugins |
+| `packages/markdown` | Markdown on Satteri, with the standard plugins |
 | `packages/config` | ESLint, Stylelint, Prettier, PostCSS, html-validate, TypeScript, `lint-and-file-issues` |
 | `packages/a11y` | Accessibility suite for a whole site, manual checklist, gradient contrast |
 | `packages/cli` | `toolkit` command, templates and snippets |
@@ -41,16 +42,16 @@ Joey's one colour can be swapped with an accent: `data-flavour="joey" data-accen
 `teal`, `green`, `pink`).
 
 ```css
+@import '@amykapernick/tokens/fonts/family.css';
 @import '@amykapernick/tokens/flavours/family.css';
 @import '@amykapernick/styles/index.css';
 ```
 
-Themes follow the device unless `data-theme="light"` or `"dark"` is set on `<html>`. Load the flavour's
-fonts in the project. Styles are in cascade layers, so a project's own CSS always wins.
+Themes follow the device unless `data-theme="light"` or `"dark"` is set on `<html>`. Styles are in cascade layers, so a project's own CSS always wins.
 
 ### Changing or adding one
 
-Use the flavour editor (`npm run dev`, then Flavour editor) or edit `packages/tokens/src/flavours.json`.
+Use the flavour editor (`npm run dev`, then Flavour editor), which saves as you go, or edit `packages/tokens/src/flavours.json`.
 A flavour lists only what differs from its parent (`extends`, or `amyskapers`):
 
 | Field | What it is |
@@ -59,6 +60,7 @@ A flavour lists only what differs from its parent (`extends`, or `amyskapers`):
 | `roles` | Which colour does which job (`neutral` is the text colour), and surface colours per theme |
 | `accents` | Colours the flavour can be switched to |
 | `fonts`, `shape` | Font stacks; radii, borders, shadows, heading and button treatment |
+| `overrides` | A token's value in one theme: a hex colour, `navy/light`, or `mix(navy/base, #ffffff, 40%)` |
 | `contrast` | Contrast to aim for. 7 unless set; 4.5 is the lowest allowed |
 
 A new flavour also goes in `flavourNames` in `packages/cli/src/commands.js` (a test checks).
@@ -73,14 +75,14 @@ from pixels. It came from aimhigher.
 
 ```js
 // config/a11y.options.mjs: what to test
-export default { port: 4321, command: `npm run dev`, level: `AAA` };
-// config/a11y.config.mjs
+export default { port: 4321, command: `npm run dev`, level: `AA` };
+// config/a11y.config.mjs, run with -c
 export default a11yConfig(options);
 // tests/a11y.spec.mjs
 await a11ySuite(options);
 ```
 
-`level: 'AA'` fails on AA and only reports AAA. `BASE_URL` tests a deployed site, `PAGES=/,/about/` just
+`level` is AA unless set, which still reports AAA. Each project chooses; `toolkit new` asks. `BASE_URL` tests a deployed site, `PAGES=/,/about/` just
 those pages. Run one group with `--project desktop -g contrast`.
 
 Some things need a person: see `packages/a11y/CHECKLIST.md`. The `a11y-manual` workflow comments the ones a
@@ -88,19 +90,38 @@ pull request needs, as boxes to tick.
 
 ## Config
 
+Config files go in `config/`, as `.mjs`. Framework settings are separate, and combined with the main ones:
+
 ```js
-// config/eslint.config.mjs (or /react, /svelte, or no suffix)
-export { default } from '@amykapernick/config/eslint/astro';
-// config/stylelint.config.mjs
-export default { extends: [`@amykapernick/config/stylelint`] };
-// config/prettier.config.mjs (or /svelte, or no suffix)
-export { default } from '@amykapernick/config/prettier/astro';
-// Vite's css.postcss: $variables, mixins, rgba($hex, 0.5) and nesting
-postcss({ variables })
+// config/eslint.config.mjs. Also eslint.react and eslint.svelte
+import base from '@amykapernick/config/eslint';
+import astro from '@amykapernick/config/eslint.astro';
+
+export default [...base, ...astro];
 ```
+
+| File | Combine with |
+|---|---|
+| `eslint` | `[...base, ...astro]` |
+| `stylelint` | `{ extends: [base, astro] }` |
+| `prettier` | `{ ...base, ...astro }` |
+| `postcss` | `postcss({ variables })` for Vite's `css.postcss`: `$variables`, mixins and nesting |
+| `html-validate`, `tsconfig.base.json` | |
 
 CSS Modules go beside their component; `@import '@amykapernick/utils/mixins.css'` for shared mixins.
 `toolkit vscode` adds a VS Code task for each npm script, with the dev site starting when the folder opens.
+
+## Markdown
+
+```js
+// Astro
+markdown: { processor: satteri(markdown({ values })), syntaxHighlight: `prism` }
+// Anywhere else. Doesn't sanitise, so only for content you trust
+const { html, headings } = await renderMarkdown(source, { values });
+```
+
+Both open other sites' links in a new tab and say so, turn a titled image into a figure and a lone video link
+into the video, and fill in `{{values}}`. `@amykapernick/markdown/code.css` styles code blocks.
 
 ## Modals
 

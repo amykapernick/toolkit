@@ -1,17 +1,27 @@
 {
 	"name": "@amykapernick/utils",
-	"version": "0.2.0",
-	"description": "Helpers: JavaScript, CSS mixins, and Vite, Astro and rehype plugins",
+	"version": "0.3.0",
+	"description": "Helpers: JavaScript, CSS mixins, and Vite and Astro plugins",
 	"license": "MIT",
 	"type": "module",
 	"exports": {
-		".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
 		"./mixins.css": "./styles/mixins/index.css",
 		"./mixins/*.css": "./styles/mixins/*.css",
 		"./vite/*": "./vite/*.mjs",
-		"./astro/*": "./astro/*.mjs",
-		"./rehype/*": "./rehype/*.mjs"
+		"./astro/*": "./astro/*.mjs"
 	},
-	"files": ["dist", "styles", "vite", "astro", "rehype"],
-	"scripts": { "build": "tsc -p tsconfig.json", "prepack": "npm run build" }
+	"files": [
+		"dist",
+		"styles",
+		"vite",
+		"astro"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"prepack": "npm run build"
+	}
 }

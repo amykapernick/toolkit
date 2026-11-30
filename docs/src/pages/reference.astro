@@ -2,6 +2,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Card, PageTitle } from '@amykapernick/astro';
+import * as markdown from '@amykapernick/markdown';
+import * as utils from '@amykapernick/utils';
 import Layout from '../layouts/Layout.astro';
 
 // Read from the repo, so this page can't fall out of date. Astro runs from docs/
@@ -14,8 +16,6 @@ const workflows = readdirSync(join(root, `.github/workflows`))
 const actions = readdirSync(join(root, `.github/actions`)).map((name) => ({ name, about: read(`.github/actions/${name}/action.yml`).match(/^description: (.+)$/m)[1] }));
 const templates = readdirSync(join(root, `packages/cli/templates`)).filter((name) => name !== `base`);
 const snippets = readdirSync(join(root, `packages/cli/snippets`));
-const utils = [`format`, `markdown`, `theme`, `toc`, `ui`, `video`].flatMap((file) =>
-	[...read(`packages/utils/src/${file}.ts`).matchAll(/^export const (\w+)/gm)].map(([, name]) => name));
 ---
 
 <Layout title="Reference">
@@ -44,7 +44,12 @@ const utils = [`format`, `markdown`, `theme`, `toc`, `ui`, `video`].flatMap((fil
 		<Card tag="section">
 			<h2>Utils</h2>
 			<p>From <code>@amykapernick/utils</code></p>
-			<ul>{utils.map((name) => <li><code>{name}</code></li>)}</ul>
+			<ul>{Object.keys(utils).map((name) => <li><code>{name}</code></li>)}</ul>
+		</Card>
+		<Card tag="section">
+			<h2>Markdown</h2>
+			<p>From <code>@amykapernick/markdown</code></p>
+			<ul>{Object.keys(markdown).map((name) => <li><code>{name}</code></li>)}</ul>
 		</Card>
 	</div>
 </Layout>

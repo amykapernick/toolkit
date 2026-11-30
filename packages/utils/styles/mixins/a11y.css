@@ -23,6 +23,7 @@
 }
 
 /* Makes a whole card clickable from the one real link inside it. The card needs position: relative */
+
 @mixin block_link {
 	&::before {
 		content: '';
@@ -32,6 +33,7 @@
 }
 
 /* 2.5.5: a 44px target around something that looks smaller */
+
 @mixin target_size {
 	position: relative;
 
@@ -47,6 +49,7 @@
 }
 
 @mixin reduced_motion {
+
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;
 		animation: none;

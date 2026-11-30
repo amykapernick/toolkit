@@ -1,12 +1,12 @@
 ---
-import '../../../storybook/fonts.js';
+import '@amykapernick/tokens/fonts.css';
 import '@amykapernick/tokens/css';
 import '@amykapernick/styles/index.css';
 import '../styles/docs.css';
 import { flavours } from '@amykapernick/tokens';
 import { ThemeScript } from '@amykapernick/astro';
 
-const { title } = Astro.props;
+const { title, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, ``) || `/`;
 const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Flavour editor`], [`/reference`, `Reference`]];
 ---
@@ -19,15 +19,16 @@ const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Fl
 		<title>{title} | Toolkit</title>
 		<ThemeScript />
 		<script is:inline define:vars={{ names: Object.keys(flavours) }}>
-			try {
-				const saved = localStorage.getItem('flavour');
-				if (names.includes(saved)) document.documentElement.dataset.flavour = saved;
-			} catch (e) {}
+	try {
+		const saved = localStorage.getItem(`flavour`);
+		if (names.includes(saved)) document.documentElement.dataset.flavour = saved;
+	}
+ catch { /* Storage is blocked */ }
 		</script>
 	</head>
 	<body>
 		<header class="docs_header">
-			<nav aria-label="Main">
+			<nav>
 				{links.map(([href, label]) => <a href={href} aria-current={path === href ? `page` : undefined}>{label}</a>)}
 			</nav>
 			<div class="docs_controls">
@@ -41,20 +42,21 @@ const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Fl
 				</div>
 			</div>
 		</header>
-		<main class="docs_main"><slot /></main>
+		<main class:list={{ docs_main: !wide }}><slot /></main>
 		<script>
-			import { setTheme } from '@amykapernick/utils';
+	import { setTheme } from '@amykapernick/utils';
 
-			const root = document.documentElement;
-			const flavour = document.querySelector<HTMLSelectElement>('#flavour')!;
-			const theme = document.querySelector<HTMLSelectElement>('#theme')!;
-			flavour.value = root.dataset.flavour ?? 'amyskapers';
-			theme.value = root.dataset.theme ?? '';
-			flavour.addEventListener('change', () => {
-				root.dataset.flavour = flavour.value;
-				try { localStorage.setItem('flavour', flavour.value); } catch { /* still applied */ }
-			});
-			theme.addEventListener('change', () => setTheme((theme.value || null) as 'light' | 'dark' | null));
+	const root = document.documentElement;
+	const flavour = document.querySelector<HTMLSelectElement>(`#flavour`)!;
+	const theme = document.querySelector<HTMLSelectElement>(`#theme`)!;
+	flavour.value = root.dataset.flavour ?? `amyskapers`;
+	theme.value = root.dataset.theme ?? ``;
+	flavour.addEventListener(`change`, () => {
+		root.dataset.flavour = flavour.value;
+		try { localStorage.setItem(`flavour`, flavour.value); }
+ catch { /* still applied */ }
+	});
+	theme.addEventListener(`change`, () => setTheme((theme.value || null) as `light` | `dark` | null));
 		</script>
 	</body>
 </html>

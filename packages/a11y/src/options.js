@@ -7,7 +7,7 @@ import { selectPages } from './site.js';
  * @property {string} [root] the project's folder (default: where the command runs)
  * @property {string} [command] what starts the site, if it isn't already running
  * @property {number} [port] the port it runs on (default 4321)
- * @property {'AAA' | 'AA'} [level] what fails. With AA, AAA problems are reported but don't fail
+ * @property {'AAA' | 'AA'} [level] what fails (default AA, which still reports AAA problems). Choose for each project
  * @property {string[]} [pages] paths to test, instead of crawling the site
  * @property {{ pattern: string, min?: number }[]} [samples] groups of similar pages to test a few of,
  * as regular expressions: `{ pattern: '^/blog/[^/]+/?$' }`
@@ -33,7 +33,7 @@ const pa11yDefaults = {
 };
 
 /** @param {Options} options */
-export const normalise = ({ root = process.cwd(), port = 4321, level = `AAA`, samples = [], exclude = [], skip = [], navToggle = `nav button[aria-expanded]`, pa11y = {}, ...rest } = {}) => ({
+export const normalise = ({ root = process.cwd(), port = 4321, level = `AA`, samples = [], exclude = [], skip = [], navToggle = `nav button[aria-expanded]`, pa11y = {}, ...rest } = {}) => ({
 	...rest,
 	root,
 	port,

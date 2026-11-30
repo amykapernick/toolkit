@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	const { tone = 'info', children }: { tone?: 'info' | 'success' | 'warning' | 'error'; children: Snippet } = $props();
+	/** `live` is for one that appears after something happens, so screen readers announce it */
+	const { tone = 'info', live = false, children }: { tone?: 'info' | 'success' | 'warning' | 'error'; live?: boolean; children: Snippet } = $props();
 </script>
 
-<div class="tk-notice" data-tone={tone} role={tone === 'error' ? 'alert' : 'status'}>{@render children()}</div>
+<svelte:element this={live ? 'output' : 'div'} class="tk-notice" data-tone={tone}>{@render children()}</svelte:element>

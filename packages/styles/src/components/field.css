@@ -8,6 +8,11 @@
 			font-weight: 700;
 		}
 
+		& ::placeholder {
+			opacity: 1;
+			color: var(--text_secondary);
+		}
+
 		& :is(input, select, textarea) {
 			width: 100%;
 			min-height: 2.75rem;
@@ -27,11 +32,6 @@
 		& textarea {
 			min-height: 6em;
 		}
-	}
-
-	.tk-field ::placeholder {
-		opacity: 1;
-		color: var(--text_secondary);
 	}
 
 	.tk-field_help {

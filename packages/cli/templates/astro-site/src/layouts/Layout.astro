@@ -1,10 +1,10 @@
 ---
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/700.css';
+import '@amykapernick/tokens/fonts/{{flavour}}.css';
 import '../styles/app.css';
 import { ThemeScript } from '@amykapernick/astro';
 
-const { title } = Astro.props;
+// Markdown pages pass theirs as frontmatter
+const { title } = Astro.props.frontmatter ?? Astro.props;
 ---
 
 <!doctype html>

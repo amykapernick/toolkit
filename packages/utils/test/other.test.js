@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 import postcssConfig from '@amykapernick/config/postcss';
-import rehypeFigure from '../rehype/figure.mjs';
 
 const mixins = [`a11y`, `layout`, `text`, `effects`].map((file) => readFileSync(new URL(`../styles/mixins/${file}.css`, import.meta.url), `utf8`)).join(`\n`);
 const compile = async (code) => (await postcss(postcssConfig().plugins).process(`${mixins}\n${code}`, { from: undefined })).css;
@@ -24,27 +23,5 @@ describe(`mixins`, () => {
 		const css = await compile(`.x { @include ${include}; }`);
 		expect(css).toMatch(expected);
 		expect(css).not.toMatch(/\$|@include|@mixin/);
-	});
-});
-
-describe(`rehypeFigure`, () => {
-	const element = (tagName, properties = {}, ...children) => ({ type: `element`, tagName, properties, children });
-	const run = (...children) => {
-		const tree = { type: `root`, children };
-		rehypeFigure()(tree);
-		return tree.children;
-	};
-
-	it(`replaces the paragraph and keeps the alt text`, () => {
-		const [figure] = run(element(`p`, {}, element(`img`, { alt: `A quokka`, title: `On Rottnest` })));
-		expect(figure.tagName).toBe(`figure`);
-		expect(figure.children[0].properties).toEqual({ loading: `lazy`, alt: `A quokka` });
-		expect(figure.children[1].children[0].value).toBe(`On Rottnest`);
-	});
-
-	it(`leaves untitled images, and images among text, alone`, () => {
-		const untitled = element(`p`, {}, element(`img`, { alt: `x` }));
-		const inline = element(`p`, {}, { type: `text`, value: `Hi ` }, element(`img`, { title: `x` }));
-		expect(run(untitled, inline)).toEqual([untitled, inline]);
 	});
 });

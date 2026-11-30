@@ -3,12 +3,13 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview"
+		"dev": "astro dev --config config/astro.config.mjs",
+		"build": "astro build --config config/astro.config.mjs",
+		"preview": "astro preview --config config/astro.config.mjs"
 	},
 	"dependencies": {
 		"@amykapernick/astro": "*",
+		"@amykapernick/markdown": "*",
 		"@amykapernick/react": "*",
 		"@amykapernick/styles": "*",
 		"@amykapernick/svelte": "*",

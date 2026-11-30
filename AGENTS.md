@@ -4,6 +4,7 @@
 - Colours only come from `packages/tokens`. Component CSS uses semantic tokens, never hex values.
 - A component's CSS lives once in `packages/styles`; Svelte and React versions must behave the same.
 - Plain CSS with native nesting, tabs, backtick strings in JS.
+- Ask which accessibility level each project needs. It's usually AA.
 - WCAG 2.2 AA is the minimum, AAA wherever possible. Don't lower a test to make it pass.
 - Modals are native `<dialog>`. Use browser features (`closedby`, `command`/`commandfor`) before JavaScript.
 - A new or changed component needs its Svelte and React versions and a story in each. Static ones get an Astro version too.
@@ -11,9 +12,12 @@
 - Say in a comment which project shared code came from.
 - Run a second dev server with `astro dev --ignore-lock --port <n>`. `astro dev stop` stops whichever is running, including the user's.
 - **Ask before running Playwright** (`test:browser`, `test:site`): it overpowers the user's computer. Say how many tests first, and use one worker.
-- Semantic HTML first: the native element, then ARIA only for what's missing.
+- Keep it simple: the least code and fewest containers that do the job.
+- Semantic HTML first. ARIA only when nothing in HTML does the job; prefer visible or `.sr-only` text.
+- Config files are `.mjs`, in a `config/` folder, with scripts pointing at them. Framework configs (`eslint.astro.mjs`) only hold what's extra.
+- Fonts belong to the flavours (`packages/tokens/src/fonts.js`); Storybook and the docs use them from there.
 - Every npm script has a VS Code task: `node packages/cli/src/index.js vscode` adds new ones. The dev site starts on open.
-- Config preferences: ESLint 10, Stylelint 17 (18 isn't supported by stylelint-use-nesting yet), Prettier, PostCSS with CSS Modules. Framework settings extend the base.
+- Config preferences: ESLint 10, Stylelint 18 (with our own use-nesting rule), Prettier, PostCSS with CSS Modules. Framework settings extend the base.
 - Notes for AI tools go in AGENTS.md; CLAUDE.md only points to it.
 - The wedding projects are in progress: their differences from each other don't matter.
 - Before finishing: `npm run lint:ci && npm run check && npm test && npm run build && npm run build-storybook`.

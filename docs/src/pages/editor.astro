@@ -1,60 +1,8 @@
 ---
-import { PageTitle } from '@amykapernick/astro';
 import Layout from '../layouts/Layout.astro';
+import Editor from '../editor/Editor.svelte';
 ---
 
-<Layout title="Flavour editor">
-	<PageTitle title="Flavour editor" />
-	<p>Blank fields come from the parent flavour. Text colours are adjusted to reach 7:1, so a colour here can come out darker or lighter.</p>
-	<form id="editor" autocomplete="off" novalidate>
-		<div class="docs_row">
-			<div class="tk-field"><label for="edit-name">Editing</label><select id="edit-name"></select></div>
-			<div class="tk-field"><label for="new-name">New flavour</label><input id="new-name" /></div>
-			<button class="tk-button" type="button" data-variant="secondary" id="add">Add flavour</button>
-		</div>
-		<div class="editor">
-			<div id="fields"></div>
-			<div class="editor_side">
-				<div id="problems" class="tk-notice" data-tone="error" role="alert"></div>
-				<div id="preview"></div>
-				<div class="docs_row">
-					<button class="tk-button" type="submit" id="save">Save flavours</button>
-					<button class="tk-button" type="button" data-variant="secondary" id="undo">Undo</button>
-					<button class="tk-button" type="button" data-variant="secondary" id="copy">Copy as code</button>
-				</div>
-				<output id="status" class="tk-notice" data-tone="success"></output>
-
-				<details>
-					<summary>Changes <span id="change-count"></span></summary>
-					<ul id="changes" class="editor_list"></ul>
-				</details>
-
-				<details id="colours">
-					<summary>Find or mix a colour</summary>
-					<div class="editor_tools">
-						<div class="tk-field"><label for="find">Colour to find</label><input id="find" /></div>
-						<button class="tk-button" type="button" data-variant="secondary" id="eyedropper" hidden>Pick from the screen</button>
-						<ol id="nearest" class="editor_list"></ol>
-						<div class="tk-field"><label for="mix-a">First colour</label><select id="mix-a"></select></div>
-						<div class="tk-field"><label for="mix-b">Second colour</label><select id="mix-b"></select></div>
-						<div class="tk-field"><label for="mix-amount">How much of the second, as a percentage</label><input id="mix-amount" type="range" min="0" max="100" step="1" value="50" /></div>
-						<output id="mixed"></output>
-						<p id="target" class="tk-field_help"></p>
-					</div>
-				</details>
-			</div>
-		</div>
-	</form>
-
-	<section class="docs_section">
-		<h2>All colours</h2>
-		<div class="docs_row">
-			<div class="tk-field"><label for="matrix-search">Filter by name</label><input id="matrix-search" /></div>
-			<div class="tk-field"><label for="matrix-scope">Show</label><select id="matrix-scope"><option value="one">This flavour</option><option value="all">Every flavour</option></select></div>
-			<div class="tk-check"><input id="matrix-problems" type="checkbox" /><label for="matrix-problems">Only below AAA</label></div>
-		</div>
-		<p id="matrix-status" role="status"></p>
-		<div class="tk-table" id="matrix" tabindex="0" role="region" aria-label="All colours"></div>
-	</section>
-	<script src="../scripts/editor.ts"></script>
+<Layout title="Flavour editor" wide>
+	<Editor client:only="svelte" />
 </Layout>

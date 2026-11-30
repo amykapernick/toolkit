@@ -3,6 +3,7 @@
 		--notice_bg: var(--info_bg);
 		--notice_ink: var(--info_ink);
 
+		display: block;
 		padding: 0.8em 1em;
 		border: 1px solid var(--notice_ink);
 		border-radius: var(--radius);

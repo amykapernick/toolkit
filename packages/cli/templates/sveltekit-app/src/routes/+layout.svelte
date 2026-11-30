@@ -1,6 +1,5 @@
 <script lang="ts">
-	import '@fontsource/montserrat/400.css';
-	import '@fontsource/montserrat/700.css';
+	import '@amykapernick/tokens/fonts/{{flavour}}.css';
 	import '@amykapernick/tokens/flavours/{{flavour}}.css';
 	import '@amykapernick/styles/index.css';
 

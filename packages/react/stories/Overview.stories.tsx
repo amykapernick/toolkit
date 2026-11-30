@@ -10,7 +10,7 @@ export const EveryFlavour: StoryObj = {
 	render: () => (
 		<div style={{ display: `grid`, gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, 20rem), 1fr))`, gap: `1rem` }}>
 			{Object.entries(flavours).flatMap(([name, { label }]) => THEMES.map((theme) => (
-				<section key={`${name}-${theme}`} data-flavour={name} data-theme={theme} aria-label={`${label}, ${theme}`} style={{ padding: `1rem` }}>
+				<section key={`${name}-${theme}`} data-flavour={name} data-theme={theme} style={{ padding: `1rem` }}>
 					<h2>{label}</h2>
 					<Card>
 						<p><Button>Save</Button> <Button variant="secondary">Cancel</Button></p>

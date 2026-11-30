@@ -14,5 +14,5 @@
 	<label for={id}>{label}</label>
 	{@render children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? 'true' : undefined })}
 	{#if help}<span class="tk-field_help" id="{id}-help">{help}</span>{/if}
-	{#if error}<span class="tk-field_error" id="{id}-error" role="alert">{error}</span>{/if}
+	{#if error}<span class="tk-field_error" id="{id}-error">{error}</span>{/if}
 </div>

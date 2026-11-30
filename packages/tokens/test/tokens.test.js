@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrast, contrastPairs, distance, flavourCss, flavours, hues, inherit, mixOklab, nearest, resolveAccent, resolveFlavour, TARGET, textOn, THEMES, validateFlavours } from '../src/index.js';
+import { components, resolveValue, families, familiesOf, fontsCss, contrast, contrastPairs, distance, flavourCss, flavours, hues, inherit, mixOklab, nearest, resolveAccent, resolveFlavour, TARGET, textOn, THEMES, validateFlavours } from '../src/index.js';
 
 describe(`contrast`, () => {
 	it(`matches the WCAG extremes`, () => {
@@ -51,6 +51,39 @@ describe.each(Object.keys(flavours))(`%s`, (name) => {
 		for (const [, used] of css.matchAll(/var\(--(\w+)\)/g)) expect(css).toContain(`--${used}:`);
 		expect(css).not.toMatch(/undefined|NaN/);
 	});
+});
+
+describe(`fonts`, () => {
+	it.each(Object.keys(flavours))(`%s only uses fonts that are here`, (name) => {
+		expect(familiesOf(resolveFlavour(name)).filter((family) => !families[family])).toEqual([]);
+	});
+
+	it(`imports each weight`, () => {
+		expect(fontsCss([`Caveat`, `Not here`])).toContain(`@import '@fontsource/caveat/700.css';`);
+	});
+});
+
+describe(`overrides`, () => {
+	const using = (overrides) => ({ ...flavours, joey: { ...flavours.joey, overrides } });
+
+	it(`replace a token in one theme`, () => {
+		const joey = resolveFlavour(`joey`, using({ dark: { link: `navy/dark` } }));
+		expect(joey.dark.link).toBe(`#7294fa`);
+		expect(joey.light.link).toBe(resolveFlavour(`joey`).light.link);
+	});
+
+	it.each([[`#FFFFFF`, `#ffffff`], [`navy/base`, `#364c93`], [`mix(#000000, #ffffff, 50%)`, `#636363`]])(`%s`, (value, expected) => {
+		expect(resolveValue(value, resolveFlavour(`joey`) && inherit(`joey`).palette)).toBe(expected);
+	});
+
+	it.each([[{ light: { nope: `#ffffff` } }], [{ light: { link: `red` } }], [{ light: { link: `mix(#000000, #ffffff, 900%)` } }], [{ sepia: {} }]])(`rejects %j`, (overrides) => {
+		expect(validateFlavours(using(overrides))).not.toEqual([]);
+	});
+});
+
+it(`components only use tokens that exist`, () => {
+	const tokens = resolveFlavour(`amyskapers`).light;
+	for (const variants of Object.values(components)) for (const { slots } of variants) for (const token of Object.values(slots)) expect(tokens).toHaveProperty(token);
 });
 
 describe(`accents`, () => {

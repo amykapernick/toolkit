@@ -1,7 +1,7 @@
-// The PostCSS setup every site uses: Sass-like variables and mixins, rgba($hex, alpha) and nesting.
+// The PostCSS setup every site uses: Sass-like variables and mixins, and nesting.
+// For a see-through colour use rgb(from $colour r g b / 50%), which browsers do themselves.
 // Write CSS Modules next to components, and shared mixins in src/styles/mixins.
 import advancedVariables from 'postcss-advanced-variables';
-import hexrgba from 'postcss-hexrgba';
 import nesting from 'postcss-nesting';
 
 /**
@@ -26,7 +26,6 @@ export default ({ variables = {} } = {}) => ({
 	plugins: [
 		// Vite inlines @import before this runs, so aliases and packages work in imports
 		advancedVariables({ disable: `@import`, variables: formatVariables(variables) }),
-		hexrgba(),
 		nesting({ noIsPseudoSelector: true }),
 	],
 });

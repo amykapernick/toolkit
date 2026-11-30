@@ -1,28 +1,38 @@
 #!/usr/bin/env node
+import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { addSnippet, createProject, diffSnippet, flavourNames, listSnippets, listTemplates } from './commands.js';
 import { setUpVscode } from './vscode.js';
 
 const help = `Usage:
   toolkit list
-  toolkit new <template> <folder> [--flavour amyskapers]
+  toolkit new <template> <folder> [--flavour amyskapers] [--level AA]
   toolkit add <snippet> <folder>     copy a snippet in, to edit as you like
   toolkit diff <snippet> <file>      compare your copy with the toolkit's
   toolkit vscode [folder]            add VS Code tasks for a project's scripts
 
 --force overwrites an existing snippet file, or a tasks.json with comments`;
 
+/** Every project chooses, but it's usually AA */
+const askLevel = async () => {
+	if (!process.stdin.isTTY) return `AA`;
+	const prompt = createInterface({ input: process.stdin, output: process.stdout });
+	const answer = await prompt.question(`Accessibility level that has to pass, AA or AAA? (AA) `);
+	prompt.close();
+	return answer.trim().toUpperCase() || `AA`;
+};
+
 try {
 	const { values, positionals: [command, ...args] } = parseArgs({
 		allowPositionals: true,
-		options: { flavour: { type: `string`, default: `amyskapers` }, force: { type: `boolean`, default: false } },
+		options: { flavour: { type: `string`, default: `amyskapers` }, level: { type: `string` }, force: { type: `boolean`, default: false } },
 	});
 
 	if (command === `list`) {
 		console.log(`Templates: ${listTemplates().join(`, `)}\nFlavours:  ${flavourNames.join(`, `)}\nSnippets:  ${listSnippets().join(`, `)}`);
 	}
 	else if (command === `new` && args.length === 2) {
-		console.log(`Created ${createProject(args[0], args[1], { flavour: values.flavour })}`);
+		console.log(`Created ${createProject(args[0], args[1], { flavour: values.flavour, level: values.level ?? await askLevel() })}`);
 	}
 	else if (command === `add` && args.length === 2) {
 		console.log(`Added ${addSnippet(args[0], args[1], { force: values.force })}`);

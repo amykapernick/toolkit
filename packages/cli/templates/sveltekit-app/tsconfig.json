@@ -1,1 +1,1 @@
-{ "extends": "./.svelte-kit/tsconfig.json", "compilerOptions": { "strict": true, "allowJs": true, "types": ["node"] } }
+{ "extends": "$app/tsconfig", "compilerOptions": { "strict": true, "types": ["$app/types"] }, "include": ["src"] }

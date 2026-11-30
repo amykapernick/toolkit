@@ -37,13 +37,13 @@ import SvelteDemo from '../components/SvelteDemo.svelte';
 	<section class="docs_section">
 		<h2>Table, skeleton and empty state</h2>
 		<div class="docs_columns">
-			<div class="tk-table" tabindex="0" role="region" aria-label="Filament costs">
+			<div class="tk-table">
 				<table>
 					<thead><tr><th scope="col">Filament</th><th scope="col" data-numeric>Cost</th></tr></thead>
 					<tbody><tr><td>PLA</td><td data-numeric>$24.00</td></tr><tr><td>PETG</td><td data-numeric>$31.50</td></tr></tbody>
 				</table>
 			</div>
-			<div class="tk-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+			<div class="tk-skeleton"><span></span><span></span><span></span></div>
 			<EmptyState title="No gifts yet" message="Add the first one." />
 		</div>
 	</section>

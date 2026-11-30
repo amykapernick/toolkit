@@ -35,12 +35,13 @@ describe(`manual checks`, () => {
 });
 
 describe(`options`, () => {
-	it(`defaults to AAA and adds to pa11y's ignore list`, () => {
+	it(`defaults to AA and adds to pa11y's ignore list`, () => {
 		const options = normalise({ pa11y: { ignore: [`mine`] } });
-		expect(options.level).toBe(`AAA`);
+		expect(options.level).toBe(`AA`);
 		expect(options.pa11y.ignore).toContain(`mine`);
 		expect(options.pa11y.ignore.length).toBeGreaterThan(1);
-		expect(normalise({ level: `AA` }).pa11y.standard).toBe(`WCAG2AA`);
+		expect(normalise({ level: `AAA` }).pa11y.standard).toBe(`WCAG2AAA`);
+		expect(options.pa11y.standard).toBe(`WCAG2AA`);
 	});
 
 	it(`has a different cache key for different pages`, () => {

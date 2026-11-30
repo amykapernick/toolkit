@@ -32,7 +32,7 @@ export const Field = ({ label, help, error, children }: { label: string; help?: 
 			<label htmlFor={id}>{label}</label>
 			{children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
 			{help && <span className="tk-field_help" id={`${id}-help`}>{help}</span>}
-			{error && <span className="tk-field_error" id={`${id}-error`} role="alert">{error}</span>}
+			{error && <span className="tk-field_error" id={`${id}-error`}>{error}</span>}
 		</div>
 	);
 };
@@ -87,8 +87,11 @@ export const Modal = ({ id: ownId, open, onOpenChange, title, children, actions 
 	);
 };
 
-export const Notice = ({ tone = `info`, children }: { tone?: `info` | `success` | `warning` | `error`; children: ReactNode }) =>
-	<div className="tk-notice" data-tone={tone} role={tone === `error` ? `alert` : `status`}>{children}</div>;
+/** `live` is for one that appears after something happens, so screen readers announce it */
+export const Notice = ({ tone = `info`, live = false, children }: { tone?: `info` | `success` | `warning` | `error`; live?: boolean; children: ReactNode }) => {
+	const Tag = live ? `output` : `div`;
+	return <Tag className="tk-notice" data-tone={tone}>{children}</Tag>;
+};
 
 /** colour is any token name, e.g. "green" or "navy" */
 export const Pill = ({ colour = `primary`, outline = false, children }: { colour?: string; outline?: boolean; children: ReactNode }) =>
@@ -171,9 +174,10 @@ export const Tooltip = ({ label, children }: { label: string; children: (id: str
 		setOpen(false);
 	};
 	return (
+		// Only follows what the pointer and focus do
+		// eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
 		<span
 			className="tk-tooltip"
-			role="presentation"
 			data-open={open}
 			data-dismissed={dismissed}
 			onMouseEnter={() => setDismissed(false)}
@@ -189,7 +193,7 @@ export const Tooltip = ({ label, children }: { label: string; children: (id: str
 };
 
 export const Skeleton = ({ rows = 3 }: { rows?: number }) =>
-	<div className="tk-skeleton" aria-hidden="true">{Array.from({ length: rows }, (_, i) => <span key={i} />)}</div>;
+	<div className="tk-skeleton">{Array.from({ length: rows }, (_, i) => <span key={i} />)}</div>;
 
 export const EmptyState = ({ title, level = 2, message, children }: { title: string; level?: 2 | 3 | 4; message?: string; children?: ReactNode }) => {
 	const Heading = `h${level}` as const;
@@ -216,7 +220,7 @@ export const Pagination = ({ label = `Pagination`, page, total, onChange }: { la
 					<li key={item ?? `gap-${index}`}>
 						{item === null
 							? `…`
-							: <Button variant={item === page ? `primary` : `secondary`} aria-label={`Page ${item}`} aria-current={item === page ? `page` : undefined} onClick={() => onChange(item)}>{item}</Button>}
+							: <Button variant={item === page ? `primary` : `secondary`} aria-current={item === page ? `page` : undefined} onClick={() => onChange(item)}><span className="sr-only">Page </span>{item}</Button>}
 					</li>
 				))}
 				<li><Button variant="secondary" disabled={page >= total} onClick={() => onChange(page + 1)}>Next</Button></li>

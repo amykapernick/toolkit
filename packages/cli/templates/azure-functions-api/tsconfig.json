@@ -1,1 +1,1 @@
-{ "extends": "@amykapernick/config/tsconfig/node.json", "compilerOptions": { "outDir": "dist", "rootDir": "src", "types": ["node"] }, "include": ["src"] }
+{ "extends": "@amykapernick/config/tsconfig.node.json", "compilerOptions": { "outDir": "dist", "rootDir": "src", "types": ["node"] }, "include": ["src"] }

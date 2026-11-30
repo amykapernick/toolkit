@@ -3,13 +3,14 @@ import stylelint from 'stylelint';
 import { ESLint } from 'eslint';
 import { HtmlValidate } from 'html-validate';
 import { describe, expect, it } from 'vitest';
-import astro from '../eslint/astro.mjs';
-import base from '../eslint/index.mjs';
-import react from '../eslint/react.mjs';
-import svelte from '../eslint/svelte.mjs';
-import htmlConfig from '../html-validate.json' with { type: 'json' };
+import astro from '../eslint.astro.mjs';
+import base from '../eslint.mjs';
+import react from '../eslint.react.mjs';
+import svelte from '../eslint.svelte.mjs';
+import htmlConfig from '../html-validate.mjs';
 import postcssConfig, { formatVariables } from '../postcss.mjs';
-import stylelintConfig from '../stylelint/index.mjs';
+import stylelintAstro from '../stylelint.astro.mjs';
+import stylelintConfig from '../stylelint.mjs';
 
 const lint = async (config, filePath, code) => {
 	const [result] = await new ESLint({ overrideConfigFile: true, overrideConfig: config }).lintText(code, { filePath });
@@ -29,7 +30,7 @@ describe(`eslint`, () => {
 		[`astro`, astro, `a.astro`, `---\n---\n\n<img src="a.png" />\n`, /alt-text/],
 		[`svelte`, svelte, `a.svelte`, `<img src="a.png" />\n`, /valid-compile/],
 	])(`%s has accessibility rules`, async (_, config, file, code, rule) => {
-		expect((await lint(config, file, code)).join()).toMatch(rule);
+		expect((await lint([...base, ...config], file, code)).join()).toMatch(rule);
 	});
 });
 
@@ -45,12 +46,27 @@ describe(`stylelint`, () => {
 	])(`%s`, async (rule, code) => expect(await style(code)).toContain(rule));
 });
 
+describe(`use-nesting`, () => {
+	it.each([`.a {\n\tcolor: #ffffff;\n}\n\n.a:hover {\n\tcolor: #000000;\n}\n`, `.a {\n\tcolor: #ffffff;\n}\n\n.a .b {\n\tcolor: #000000;\n}\n`])(`catches %j`, async (code) => {
+		expect(await style(code)).toContain(`toolkit/use-nesting`);
+	});
+
+	it.each([`.a {\n\tcolor: #ffffff;\n}\n\n.ab {\n\tcolor: #000000;\n}\n`, `.a,\n.c {\n\tcolor: #ffffff;\n}\n\n.a:hover {\n\tcolor: #000000;\n}\n`])(`allows %j`, async (code) => {
+		expect(await style(code)).not.toContain(`toolkit/use-nesting`);
+	});
+});
+
+it(`stylelint reads Astro files when combined`, async () => {
+	const { results } = await stylelint.lint({ code: `<p>Hi</p>\n<style>\n\tp {\n\t\tcolor: red;\n\t}\n</style>\n`, codeFilename: `a.astro`, config: { extends: [stylelintConfig, stylelintAstro] } });
+	expect(results[0].warnings.map(({ rule }) => rule)).toContain(`color-named`);
+});
+
 describe(`postcss`, () => {
-	it(`handles variables, mixins, rgba and nesting together`, async () => {
+	it(`handles variables, mixins and nesting together`, async () => {
 		const { plugins } = postcssConfig({ variables: { navy: `#364c93`, brand: `@navy` } });
-		const { css } = await postcss(plugins).process(`@mixin a($c: $brand) { color: $c; }\n.b { @include a; &:hover { background: rgba($brand, 0.5); } }`, { from: undefined });
+		const { css } = await postcss(plugins).process(`@mixin a($c: $brand) { color: $c; }\n.b { @include a; &:hover { background: rgb(from $brand r g b / 50%); } }`, { from: undefined });
 		expect(css).toMatch(/\.b \{[^}]*color: #364c93/);
-		expect(css).toMatch(/\.b:hover[^}]*rgba\(54, ?76, ?147, ?0\.5\)/);
+		expect(css).toMatch(/\.b:hover[^}]*rgb\(from #364c93 r g b \/ 50%\)/);
 	});
 
 	it(`follows chains, and reports missing names and loops`, () => {

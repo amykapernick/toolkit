@@ -67,52 +67,36 @@ test(`a tooltip shown by hover stays while the pointer is on it, and Escape hide
 	}
 });
 
-test(`flavour editor previews changes and refuses bad values`, async ({ page }) => {
-	await page.goto(`/editor/#joey`);
-	const light = page.getByRole(`region`, { name: `Joey, light` });
-	const primary = () => light.getByRole(`button`, { name: `Save` }).evaluate((node) => getComputedStyle(node).borderTopColor);
-	const before = await primary();
-	await page.getByLabel(`primary`, { exact: true }).selectOption(`teal`);
-	expect(await primary()).not.toBe(before);
-	await page.getByLabel(`radius`, { exact: true }).fill(`0; } body { display: none`);
-	await expect(page.getByRole(`alert`)).toContainText(`isn't a CSS value`);
-	await expect(page.getByRole(`button`, { name: `Save flavours` })).toBeDisabled();
+test(`flavour editor edits, undoes and refuses bad values`, async ({ page }) => {
+	await page.goto(`/editor/#components-button`);
+	await page.getByLabel(`Flavour`, { exact: true }).first().selectOption(`joey`);
+	const text = page.getByRole(`row`, { name: /^text primary_text/ }).first().getByRole(`button`).first();
+	const before = await text.innerText();
+	await text.click();
+	const picker = page.getByRole(`dialog`);
+	await picker.getByLabel(`Value`).fill(`nope`);
+	await expect(picker.getByRole(`button`, { name: `Apply`, exact: true })).toBeDisabled();
+	await picker.getByLabel(`Value`).fill(`yellow/base`);
+	await picker.getByRole(`button`, { name: `Apply`, exact: true }).click();
+	await expect(picker).toBeHidden();
+	await expect(text).toContainText(`yellow/base`);
+	await page.getByRole(`button`, { name: `Undo` }).click();
+	await expect(text).toHaveText(before);
 });
 
-test(`flavour editor undoes, reverts, finds, mixes and filters`, async ({ page }) => {
-	await page.goto(`/editor/#joey`);
-	const radius = page.getByLabel(`radius`, { exact: true });
-	const before = await radius.inputValue();
-	await radius.fill(`2rem`);
-	await page.getByText(/^Changes/).click();
-	await expect(page.locator(`#changes li`)).toHaveText(/joey shape radius: .* to 2rem/);
-	await page.getByRole(`button`, { name: `Undo` }).click();
-	await expect(radius).toHaveValue(before);
-	await expect(page.locator(`#changes li`)).toHaveCount(0);
-	await radius.fill(`3rem`);
-	await page.getByRole(`button`, { name: `Revert joey shape radius` }).click();
-	await expect(radius).toHaveValue(before);
-
-	await page.getByText(`Find or mix a colour`).click();
-	await page.getByLabel(`Colour to find`).fill(`#374d94`);
-	await expect(page.locator(`#nearest li`).first()).toContainText(`navy`);
-	const use = page.locator(`#nearest li`).first().getByRole(`button`);
-	await expect(use).toBeDisabled();
-	const pageColour = page.locator(`#roles-light-page`);
-	await pageColour.focus();
-	await use.click();
-	await expect(pageColour).toHaveValue(`#364c93`);
-	await page.getByRole(`button`, { name: `Undo` }).click();
-
-	await page.getByLabel(`First colour`).selectOption(`#000000`);
-	await page.getByLabel(`Second colour`).selectOption(`#ffffff`);
-	await expect(page.locator(`#mixed`)).toContainText(`#636363`);
-
-	await page.getByLabel(`Filter by name`).fill(`error ink`);
-	await expect(page.locator(`#matrix tbody tr`)).toHaveCount(1);
-	await page.getByLabel(`Filter by name`).fill(``);
-	await page.getByLabel(`Only below AAA`).check();
-	await expect(page.locator(`#matrix-status`)).toHaveText(`0 colours`);
+test(`flavour editor's tabs and filters work`, async ({ page }) => {
+	await page.goto(`/editor/`);
+	await page.getByRole(`searchbox`, { name: `Find a component` }).fill(`dang`);
+	await expect(page.getByRole(`link`, { name: `button`, exact: true })).toBeVisible();
+	await expect(page.getByRole(`link`, { name: `tabs`, exact: true })).toBeHidden();
+	await page.getByRole(`link`, { name: `All colours` }).click();
+	await page.getByRole(`searchbox`, { name: `Filter` }).fill(`error ink`);
+	await expect(page.locator(`tbody tr`)).toHaveCount(1);
+	await page.getByRole(`link`, { name: `Palette` }).click();
+	await page.getByLabel(`Find a colour`).fill(`#374d94`);
+	await expect(page.getByRole(`listitem`).filter({ hasText: `navy/base` }).first()).toBeVisible();
+	await page.getByRole(`link`, { name: `Settings` }).click();
+	await expect(page.getByRole(`heading`, { name: /^Settings/ })).toBeVisible();
 });
 
 for (const framework of [`Svelte`, `React`]) {

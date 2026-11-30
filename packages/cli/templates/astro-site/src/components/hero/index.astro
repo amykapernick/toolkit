@@ -1,11 +1,11 @@
 ---
-import { Card, PageTitle } from '@amykapernick/astro';
+import { PageTitle } from '@amykapernick/astro';
 import styles from './styles.module.css';
 
 const { title } = Astro.props;
 ---
 
-<div class={styles.hero}>
+<section class={styles.hero}>
 	<PageTitle title={title} />
-	<Card tag="section"><h2>Getting started</h2><p>Start here.</p></Card>
-</div>
+	<p>Start here.</p>
+</section>

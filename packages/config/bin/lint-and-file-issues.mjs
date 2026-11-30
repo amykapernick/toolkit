@@ -14,7 +14,7 @@
 //
 // stylelint findings are reported and filed as issues but mostly don't fail
 // this step / block deploy - most of the full config's non-auto-fixable
-// rules (selector-nested-pattern, house/no-repeated-value, ...) flag
+// rules (selector-nested-pattern, toolkit/no-repeated-value, ...) flag
 // pre-existing debt or judgment calls rather than a broken change. ESLint
 // errors are a hard gate, and so is stylelint's declaration-no-important -
 // there's no legitimate use of !important in this codebase.

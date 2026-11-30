@@ -13,7 +13,7 @@
 			{#each pageNumbers(page, total) as item, index (index)}
 				<li>
 					{#if item === null}…
-					{:else}<Button variant={item === page ? 'primary' : 'secondary'} aria-label="Page {item}" aria-current={item === page ? 'page' : undefined} onclick={() => onchange(item)}>{item}</Button>{/if}
+					{:else}<Button variant={item === page ? 'primary' : 'secondary'} aria-current={item === page ? 'page' : undefined} onclick={() => onchange(item)}><span class="sr-only">Page </span>{item}</Button>{/if}
 				</li>
 			{/each}
 			<li><Button variant="secondary" disabled={page >= total} onclick={() => onchange(page + 1)}>Next</Button></li>

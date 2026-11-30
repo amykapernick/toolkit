@@ -13,7 +13,7 @@ const lowest = (flavour, theme) => Math.min(...contrastPairs(flavour[theme]).map
 
 	<section class="docs_section docs_flavours">
 		{resolved.flatMap((flavour) => THEMES.map((theme) => (
-			<section data-flavour={flavour.name} data-theme={theme} aria-label={`${flavour.label}, ${theme}`}>
+			<section data-flavour={flavour.name} data-theme={theme}>
 				<h2>{flavour.label}</h2>
 				<p class="docs_display">Quokkas</p>
 				<Card>

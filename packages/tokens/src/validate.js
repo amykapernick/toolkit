@@ -5,7 +5,7 @@ export const ROLES = [`primary`, `accent`, `heading`, `subheading`, `link`, `suc
 export const SHAPES = [`radius`, `button_radius`, `border_width`, `shadow`, `shadow_popover`, `heading_transform`, `heading_weight`, `button_transform`, `button_fill`];
 const SURFACES = [`page`, `surface`, `text`, `muted`, `border`];
 const FONTS = [`main`, `heading`, `display`, `code`];
-const FIELDS = [`label`, `extends`, `contrast`, `palette`, `roles`, `accents`, `fonts`, `shape`];
+const FIELDS = [`label`, `extends`, `contrast`, `palette`, `roles`, `accents`, `fonts`, `shape`, `overrides`];
 const NAME = /^[a-z][a-z0-9_]*$/;
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -41,6 +41,7 @@ export const validateFlavours = (all) => {
 			for (const value of Object.values(shades ?? {})) if (!HEX.test(value)) fail(`${hue} must use hex colours`);
 			if (!hues[hue] && Object.keys(shades ?? {}).length < 3 && !all[flavour.extends]?.palette?.[hue]) fail(`new colour ${hue} needs base, light and dark`);
 		}
+		keys(flavour.overrides, [`light`, `dark`], `override theme`);
 		keys(flavour.fonts, FONTS, `font`);
 		keys(flavour.shape, SHAPES, `shape`);
 		for (const value of [...Object.values(flavour.fonts ?? {}), ...Object.values(flavour.shape ?? {})]) {

@@ -19,9 +19,9 @@
 <!-- On the document, as a tooltip shown by hover doesn't have focus -->
 <svelte:document onkeydown={(event) => { if (event.key === 'Escape') dismissed = true; }} />
 
+<!-- svelte-ignore a11y_no_static_element_interactions (only follows what the pointer and focus do) -->
 <span
 	class="tk-tooltip"
-	role="presentation"
 	data-open={open}
 	data-dismissed={dismissed}
 	onmouseenter={() => (dismissed = false)}

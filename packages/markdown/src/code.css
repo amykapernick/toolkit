@@ -1,0 +1,46 @@
+/* Prism, in the flavour's colours. Each is readable at AAA on the code block's background */
+
+@layer toolkit.components {
+	pre[class*='language-'] {
+		position: relative;
+		padding: 2.5em 1em 1em;
+		overflow: auto;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+		color: var(--text_primary);
+		font-family: var(--font_code);
+		tab-size: 2;
+
+		&::before {
+			content: attr(data-language);
+			position: absolute;
+			top: 0.5em;
+			left: 1em;
+			color: var(--text_secondary);
+			font-size: 0.875em;
+		}
+	}
+
+	.token {
+		&:is(.comment, .punctuation) {
+			color: var(--text_secondary);
+		}
+
+		&:is(.keyword, .tag, .selector, .important) {
+			color: var(--primary_ink);
+		}
+
+		&:is(.string, .attr-value, .inserted) {
+			color: var(--success_ink);
+		}
+
+		&:is(.number, .boolean, .constant, .property, .deleted) {
+			color: var(--error_ink);
+		}
+
+		&:is(.function, .class-name, .attr-name, .atrule) {
+			color: var(--info_ink);
+		}
+	}
+}
