@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/styles",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Base and component CSS, themed by @amykapernick/tokens",
 	"license": "MIT",
 	"type": "module",

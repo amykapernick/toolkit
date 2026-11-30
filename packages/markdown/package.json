@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/markdown",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Markdown the same way everywhere, on Satteri: Astro's processor, or HTML from anywhere else",
 	"license": "MIT",
 	"type": "module",

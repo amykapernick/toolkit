@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/toolkit",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Start projects from templates and copy in snippets",
 	"license": "MIT",
 	"type": "module",

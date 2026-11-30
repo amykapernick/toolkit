@@ -1,6 +1,6 @@
 {
 	"name": "@amykapernick/svelte",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Svelte 5 components on @amykapernick/styles",
 	"license": "MIT",
 	"type": "module",
