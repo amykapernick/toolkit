@@ -1,3 +1,5 @@
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { runPa11y } from '@amykapernick/a11y';
 import { problems, smallTargets } from './axe';
@@ -9,13 +11,20 @@ test(`5:1 text fails AAA, and small buttons are caught`, async ({ page }) => {
 	expect(await smallTargets(page)).toHaveLength(1);
 });
 
-test(`pa11y fails a broken component, and only looks inside it`, async () => {
-	const target = (html: string) => ({ component: `Test`, name: `Story`, look: ``, root: `#storybook-root`, url: `data:text/html,${encodeURIComponent(`<html lang="en"><title>x</title><img src="outside.png"><div id="storybook-root">${html}</div></html>`)}` });
-	const [broken, fine] = await runPa11y([target(`<img src="a.png"><p style="color:#999;background:#fff">Grey</p>`), target(`<p style="color:#000;background:#fff">Black</p>`)], { level: `AAA` });
+test(`pa11y fails a broken component, and only looks inside it`, async ({}, testInfo) => {
+	const target = (name: string, html: string) => {
+		const file = testInfo.outputPath(`${name}.html`);
+		writeFileSync(file, `<!doctype html><html lang="en"><title>x</title><img src="outside.png"><div id="storybook-root">${html}</div></html>`);
+		return { component: `Test`, name, look: ``, root: `#storybook-root`, url: pathToFileURL(file).href };
+	};
+	const [broken, fine] = await runPa11y([
+		target(`broken`, `<img src="a.png"><p style="color:#999;background:#fff">Grey</p>`),
+		target(`fine`, `<p style="color:#000;background:#fff">Black</p>`),
+	], { level: `AAA` });
+	expect([broken.failed, fine.failed]).toEqual([null, null]);
 	const codes = broken.issues.filter(({ type }) => type === `error`).map(({ code }) => code).join();
 	expect(codes).toContain(`image-alt`);
 	expect(codes).toContain(`color-contrast`);
 	expect(codes).toContain(`Guideline1_1`);
-	expect(fine.failed).toBeNull();
 	expect(fine.issues.filter(({ type }) => type === `error`)).toEqual([]);
 });
