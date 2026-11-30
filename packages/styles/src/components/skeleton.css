@@ -1,3 +1,5 @@
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
 @layer toolkit.components {
 	.tk-skeleton {
 		display: grid;

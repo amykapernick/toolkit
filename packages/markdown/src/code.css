@@ -1,5 +1,7 @@
 /* Prism, in the flavour's colours. Each is readable at AAA on the code block's background */
 
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
 @layer toolkit.components {
 	pre[class*='language-'] {
 		position: relative;
