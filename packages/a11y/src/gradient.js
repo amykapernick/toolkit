@@ -1,4 +1,3 @@
-// From aimhigher's tests/a11y
 // Contrast of a foreground colour against every point of a CSS gradient background.
 // axe can't check text on gradients (it reports them as "incomplete"), so this walks the gradient's
 // colour line, works out the contrast at each point and finds the weakest one.

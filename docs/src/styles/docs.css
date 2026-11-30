@@ -261,3 +261,7 @@ summary {
 	font-weight: 700;
 	cursor: pointer;
 }
+
+.tk-modal h3 {
+	margin-top: 1rem;
+}

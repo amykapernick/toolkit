@@ -1,8 +1,7 @@
-/** From house's currency.ts */
 export const formatCurrency = (value: number, { locale = `en-AU`, currency = `AUD` } = {}) =>
 	value.toLocaleString(locale, { style: `currency`, currency });
 
-/** date-fns format strings, from house's dateFormats.ts */
+/** date-fns format strings */
 export const DATE_FORMATS = {
 	/** 3 Jul */
 	short: `d MMM`,
@@ -20,7 +19,7 @@ export const DATE_FORMATS = {
 	dayMonth: `d MMMM`,
 } as const;
 
-/** 75 → "1m 15s", 3900 → "1h 05m". From scavenger-hunt's kit.tsx */
+/** 75 → "1m 15s", 3900 → "1h 05m". */
 export const formatDuration = (seconds: number) => {
 	const h = Math.floor(seconds / 3600);
 	const m = Math.floor(seconds / 60) % 60;
@@ -28,7 +27,7 @@ export const formatDuration = (seconds: number) => {
 	return h ? `${h}h ${String(m).padStart(2, `0`)}m` : `${m}m ${String(s).padStart(2, `0`)}s`;
 };
 
-/** A message worth showing someone. From scavenger-hunt's kit.tsx */
+/** A message worth showing someone. */
 export const errorText = (error: unknown) => {
 	const message = error instanceof Error ? error.message : String((error as { message?: string } | null)?.message ?? error);
 	return /fetch|network/i.test(message) ? `Couldn’t reach the server. Check your connection and try again.` : message;

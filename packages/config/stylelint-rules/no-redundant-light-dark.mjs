@@ -6,7 +6,7 @@ import hwbPlugin from 'colord/plugins/hwb';
 import labPlugin from 'colord/plugins/lab';
 import lchPlugin from 'colord/plugins/lch';
 
-// From house. Parses colours, so `light-dark(white, #ffffff)` is caught too
+// Parses colours, so `light-dark(white, #ffffff)` is caught too
 extend([namesPlugin, hwbPlugin, labPlugin, lchPlugin]);
 
 const ruleName = `toolkit/no-redundant-light-dark`;
@@ -55,52 +55,50 @@ const splitArgs = (fnNode) => {
 		}));
 };
 
-const ruleFunction = (enabled) => {
-	return (root, result) => {
-		const validOptions = stylelint.utils.validateOptions(result, ruleName, {
-			actual: enabled,
-			possible: [true, false],
-		});
+const ruleFunction = (enabled) => (root, result) => {
+	const validOptions = stylelint.utils.validateOptions(result, ruleName, {
+		actual: enabled,
+		possible: [true, false],
+	});
 
-		if (!validOptions || !enabled) return;
+	if (!validOptions || !enabled) return;
 
-		root.walkDecls((decl) => {
-			const parsed = valueParser(decl.value);
-			const edits = [];
+	root.walkDecls((decl) => {
+		const parsed = valueParser(decl.value);
+		const edits = [];
 
-			parsed.walk((node) => {
-				if (node.type !== `function` || node.value.toLowerCase() !== `light-dark`) return;
+		parsed.walk((node) => {
+			if (node.type !== `function` || node.value.toLowerCase() !== `light-dark`) return;
 
-				const args = splitArgs(node);
-				if (args.length !== 2) return; // malformed - let stylelint's own value validation handle it
+			const args = splitArgs(node);
+			if (args.length !== 2) return; // malformed - let stylelint's own value validation handle it
 
-				const [light, dark] = args;
-				const lightRaw = decl.value.slice(light.start, light.end);
-				const darkRaw = decl.value.slice(dark.start, dark.end);
+			const [light, dark] = args;
+			const lightRaw = decl.value.slice(light.start, light.end);
+			const darkRaw = decl.value.slice(dark.start, dark.end);
 
-				const textMatch = normalizeText(lightRaw) === normalizeText(darkRaw);
-				const lightColour = normalizeColour(lightRaw);
-				const colourMatch = lightColour !== null && lightColour === normalizeColour(darkRaw);
+			const textMatch = normalizeText(lightRaw) === normalizeText(darkRaw);
+			const lightColour = normalizeColour(lightRaw);
+			const colourMatch = lightColour !== null && lightColour === normalizeColour(darkRaw);
 
-				if (!textMatch && !colourMatch) return;
+			if (!textMatch && !colourMatch) return;
 
-				stylelint.utils.report({
-					message: messages.rejected(normalizeText(lightRaw)),
-					node: decl,
-					result,
-					ruleName,
-					fix: () => edits.push({ start: node.sourceIndex, end: node.sourceEndIndex, replacement: normalizeText(lightRaw) }),
-				});
+			stylelint.utils.report({
+				message: messages.rejected(normalizeText(lightRaw)),
+				node: decl,
+				result,
+				ruleName,
+				fix: () => edits.push({ start: node.sourceIndex, end: node.sourceEndIndex, replacement: normalizeText(lightRaw) }),
 			});
-
-			if (!edits.length) return;
-
-			edits.sort((a, b) => b.start - a.start);
-			for (const { start, end, replacement } of edits) {
-				decl.value = decl.value.slice(0, start) + replacement + decl.value.slice(end);
-			}
 		});
-	};
+
+		if (!edits.length) return;
+
+		edits.sort((a, b) => b.start - a.start);
+		for (const { start, end, replacement } of edits) {
+			decl.value = decl.value.slice(0, start) + replacement + decl.value.slice(end);
+		}
+	});
 };
 
 ruleFunction.ruleName = ruleName;

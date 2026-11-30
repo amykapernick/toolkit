@@ -1,0 +1,22 @@
+# Runs npm run lint, which fixes what it can, and commits the result to the branch. Call it on
+# pull_request. Commits made this way don't start other workflows.
+name: Autofix
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+      # What can't be fixed is reported by the checks workflow
+      - run: npm run lint || true
+      - uses: amykapernick/toolkit/.github/actions/commit-changes@prod
+        with:
+          paths: .
+          message: Fix lint

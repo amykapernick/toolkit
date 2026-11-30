@@ -1,7 +1,7 @@
 // Which tokens each component uses, for the flavour editor. Slot names say what the colour is for
 const button = (name, colour, text, ink) => ({
 	name,
-	slots: { 'background': colour, 'text': text, 'border': colour, 'hover background': `surface_bg`, 'hover text': ink },
+	slots: { 'background': colour, text, 'border': colour, 'hover background': `surface_bg`, 'hover text': ink },
 });
 const notice = (name) => ({ name, slots: { background: `${name}_bg`, border: `${name}_ink`, text: `text_primary`, strong: `${name}_ink` } });
 

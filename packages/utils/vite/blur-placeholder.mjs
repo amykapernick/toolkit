@@ -1,4 +1,4 @@
-// From wedding-template. Needs sharp in the project.
+// Needs sharp in the project.
 // Build-time blurred image placeholders (like next/image's placeholder="blur").
 //
 //   import placeholder from '@img/photo.jpg?blur'
@@ -30,7 +30,7 @@ export default function blurPlaceholder({ size = 16, blur = 1 } = {}) {
 		// order: 'pre' so this runs before other plugins try to read the virtual ID from disk
 		load: {
 			order: `pre`,
-			handler: async function (id) {
+			async handler (id) {
 				if (!id.startsWith(PREFIX)) return null;
 
 				const file = id.slice(PREFIX.length);

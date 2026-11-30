@@ -1,7 +1,4 @@
-// From wedding-template
-// The fonts in wedding.config.json come from Google Fonts. They're downloaded when the site is built,
-// then served from the site itself (Astro's Fonts API). Shared by config/astro.config.mjs, which
-// registers them, and utils/fonts.ts, which uses them.
+// Google Fonts, downloaded when the site is built and served from the site itself (Astro's Fonts API)
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -26,7 +23,7 @@ export const usedFontWeights = (srcDir) => {
 
 /**
  * Astro's font settings for each family.
- * @param {string[]} families from wedding.config.json
+ * @param {string[]} families
  * @param {string[]} weights from usedFontWeights
  * @param {() => any} provider fontProviders.google
  * @returns {NonNullable<import('astro').AstroUserConfig['fonts']>}

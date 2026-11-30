@@ -8,7 +8,7 @@ AA is the minimum; items marked AAA are the aim.
 - [ ] Do the main tasks without a mouse, including fixing form errors (2.1.1, AAA 2.1.3)
 - [ ] Focus order follows reading order, and is somewhere sensible after something opens, closes or is deleted (2.4.3)
 - [ ] Dialogs: focus starts inside, stays inside, Escape closes, focus returns to what opened it (2.1.2, 2.4.3)
-- [ ] Menus, tabs and other widgets work with the keys people expect: https://www.w3.org/WAI/ARIA/apg/patterns
+- [ ] Menus, tabs and other widgets work with the keys people expect: <https://www.w3.org/WAI/ARIA/apg/patterns>
 - [ ] Single-key shortcuts can be turned off or only work while focused (2.1.4)
 - [ ] Nothing happens just from receiving focus (3.2.1)
 

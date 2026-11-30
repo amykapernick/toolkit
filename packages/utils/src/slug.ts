@@ -6,7 +6,7 @@ export const slugify = (text: string) =>
 		.replace(/[^a-z0-9]+/g, `-`)
 		.replace(/^-+|-+$/g, ``);
 
-/** Slugs that stay unique within a document: repeats get -2, -3. From house's markdown.ts */
+/** Slugs that stay unique within a document: repeats get -2, -3. */
 export const createSlugger = () => {
 	const used = new Set<string>();
 	return (text: string) => {
@@ -18,6 +18,6 @@ export const createSlugger = () => {
 	};
 };
 
-/** Fills {{name}} placeholders, leaving unknown ones alone. From wedding-template's placeholders.mjs */
+/** Fills {{name}} placeholders, leaving unknown ones alone. */
 export const fillPlaceholders = (text: string, values: Record<string, string>, escape = (value: string) => value) =>
 	text.replace(/\{\{(\w+)\}\}/g, (match, name: string) => (Object.hasOwn(values, name) ? escape(values[name]) : match));

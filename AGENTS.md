@@ -9,7 +9,7 @@
 - Modals are native `<dialog>`. Use browser features (`closedby`, `command`/`commandfor`) before JavaScript.
 - A new or changed component needs its Svelte and React versions and a story in each. Static ones get an Astro version too.
 - Nothing copied from work or client repos (`~/makerx`, `~/web`). Ideas are fine, code isn't.
-- Say in a comment which project shared code came from.
+- Comments don't say which project code came from.
 - Run a second dev server with `astro dev --ignore-lock --port <n>`. `astro dev stop` stops whichever is running, including the user's.
 - **Ask before running Playwright** (`test:browser`, `test:site`): it overpowers the user's computer. Say how many tests first, and use one worker.
 - Keep it simple: the least code and fewest containers that do the job.

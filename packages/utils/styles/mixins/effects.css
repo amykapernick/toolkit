@@ -1,4 +1,4 @@
-/* The blog's block of colour behind a card. The element needs position: relative. Set --shadow_colour
+/* A block of colour behind a card. The element needs position: relative. Set --shadow_colour
    to change it: a var() can't be a mixin's default value */
 
 @mixin offset_shadow($x: 10px, $y: 10px) {

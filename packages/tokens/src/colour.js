@@ -1,6 +1,3 @@
-// Colour maths, from wedding-template's utils/colours.cjs. Replaces the separate copies of
-// luminance/contrast in house (contrast.ts), scavenger-hunt (theme.ts) and wedding.
-
 const toRgb = (hex) => {
 	let digits = hex.replace(/^#/, ``);
 	if (digits.length === 3) digits = [...digits].map((c) => c + c).join(``);

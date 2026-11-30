@@ -1,5 +1,3 @@
-/* Merged from house, wishlist and wedding */
-
 @mixin sr_only {
 	position: absolute;
 	width: 1px;

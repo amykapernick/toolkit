@@ -16,8 +16,8 @@
 		background:
 			linear-gradient(
 				155deg,
-				color-mix(in oklch, var(--button_colour), oklch(from var(--button_text) calc(1 - l) 0 0deg) var(--button_sheen)) 0%,
-				var(--button_colour) 45%
+				var(--button_colour) 55%,
+				color-mix(in oklch, var(--button_colour), oklch(from var(--button_text) calc(1 - l) 0 0deg) var(--button_sheen)) 100%
 			);
 		color: var(--button_text);
 		font: inherit;

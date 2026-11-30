@@ -1,16 +1,27 @@
 {
 	"name": "@amykapernick/config",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "Shared ESLint, Stylelint, Prettier, PostCSS, html-validate and TypeScript config",
 	"license": "MIT",
 	"type": "module",
 	"exports": {
 		"./*.json": "./*.json",
-		"./postcss": { "types": "./postcss.d.mts", "default": "./postcss.mjs" },
+		"./postcss": {
+			"types": "./postcss.d.mts",
+			"default": "./postcss.mjs"
+		},
 		"./*": "./*.mjs"
 	},
-	"bin": { "lint-and-file-issues": "./bin/lint-and-file-issues.mjs" },
-	"files": ["*.mjs", "*.d.mts", "tsconfig.*.json", "stylelint-rules", "bin"],
+	"bin": {
+		"lint-and-file-issues": "./bin/lint-and-file-issues.mjs"
+	},
+	"files": [
+		"*.mjs",
+		"*.d.mts",
+		"tsconfig.*.json",
+		"stylelint-rules",
+		"bin"
+	],
 	"dependencies": {
 		"@eslint/js": "^10.0.1",
 		"@stylistic/eslint-plugin": "^6.0.1",
@@ -18,6 +29,7 @@
 		"@typescript-eslint/parser": "^8.74.0",
 		"colord": "^2.9.3",
 		"eslint-plugin-import-x": "^4.18.1",
+		"eslint-plugin-unused-imports": "^4.4.1",
 		"globals": "^17.14.0",
 		"postcss-advanced-variables": "^5.0.0",
 		"postcss-nesting": "^14.0.3",
@@ -26,6 +38,16 @@
 		"stylelint-config-standard": "^41.1.0",
 		"stylelint-order": "^9.0.0"
 	},
-	"peerDependencies": { "eslint": "^10.0.0", "stylelint": "^18.0.0" },
-	"peerDependenciesMeta": { "eslint": { "optional": true }, "stylelint": { "optional": true } }
+	"peerDependencies": {
+		"eslint": "^10.0.0",
+		"stylelint": "^18.0.0"
+	},
+	"peerDependenciesMeta": {
+		"eslint": {
+			"optional": true
+		},
+		"stylelint": {
+			"optional": true
+		}
+	}
 }

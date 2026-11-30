@@ -1,5 +1,5 @@
 // Which pages to test: the sitemap, plus anything linked from it or the home page.
-// PAGES=/,/contact/ tests just those; ALL_PAGES=1 turns sampling off. From aimhigher's tests/a11y
+// PAGES=/,/contact/ tests just those; ALL_PAGES=1 turns sampling off.
 
 const maxPages = 500;
 const concurrency = 6;
@@ -13,21 +13,21 @@ const withSlash = (path) => (path.endsWith(`/`) ? path : `${path}/`);
 
 /** Content a page can contain, each needing at least one tested page from a sampled group (a regex or a test function) */
 const features = {
-	image: /<(img|picture)\b/,
+	"image": /<(img|picture)\b/,
 	'figure caption': /<figcaption\b/,
-	table: /<table\b/,
+	"table": /<table\b/,
 	'code block': /<pre\b/,
 	// More <code> than <pre> means some code is inline
 	'inline code': (body) => (body.match(/<code\b/g)?.length ?? 0) > (body.match(/<pre\b/g)?.length ?? 0),
-	blockquote: /<blockquote\b/,
+	"blockquote": /<blockquote\b/,
 	'bulleted list': /<ul\b/,
 	'numbered list': /<ol\b/,
 	'subheading (h3+)': /<h[3-6]\b/,
 	'embed (iframe/video/audio)': /<(iframe|video|audio)\b/,
-	disclosure: /<details\b/,
+	"disclosure": /<details\b/,
 	'external link': /target="_blank"/,
 	'definition list': /<dl\b/,
-	abbreviation: /<abbr\b/,
+	"abbreviation": /<abbr\b/,
 };
 
 /** Only the page body, so the header and footer don't count as post content */

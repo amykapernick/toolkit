@@ -1,4 +1,3 @@
-// From aimhigher's tests/a11y
 // Text contrast measured from pixels, so it works over gradients, images and SVG shapes, where axe
 // and HTML_CodeSniffer can only say "couldn't tell".
 //

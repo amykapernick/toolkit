@@ -191,6 +191,22 @@
 			"script": "test:site",
 			"group": "test",
 			"problemMatcher": []
+		},
+		{
+			"label": "lint:md",
+			"detail": "markdownlint-cli2 --config config/.markdownlint-cli2.mjs \"**/*.md\"",
+			"type": "npm",
+			"script": "lint:md",
+			"problemMatcher": []
+		},
+		{
+			"label": "lint:js",
+			"detail": "eslint -c config/eslint.config.mjs .",
+			"type": "npm",
+			"script": "lint:js",
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
 		}
 	]
 }

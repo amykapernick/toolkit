@@ -1,5 +1,3 @@
-/* From wedding and house */
-
 @mixin container_spacing($max: 70em) {
 	padding: 20px;
 

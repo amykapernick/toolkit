@@ -40,7 +40,7 @@ describe(`stylelint`, () => {
 	});
 
 	it.each([
-		[`color-named`, `.a {\n\tcolor: red;\n}\n`],
+		[`toolkit/no-named-colours`, `.a {\n\tcolor: red;\n}\n`],
 		[`declaration-no-important`, `.a {\n\tcolor: #ffffff !important;\n}\n`],
 		[`toolkit/no-redundant-light-dark`, `.a {\n\tcolor: light-dark(#ffffff, #ffffff);\n}\n`],
 	])(`%s`, async (rule, code) => expect(await style(code)).toContain(rule));
@@ -56,9 +56,36 @@ describe(`use-nesting`, () => {
 	});
 });
 
+describe(`fixes`, () => {
+	const fixed = async (code) => (await stylelint.lint({ code, config: stylelintConfig, fix: true })).code;
+
+	it.each([
+		[`.a {\n\tcolor: red;\n}\n`, /color: #ff0000;/],
+		[`.a {\n\tbackground: linear-gradient(White, transparent);\n}\n`, /linear-gradient\(#ffffff, transparent\)/],
+		[`.a {\n\twidth: 33.33333%;\n}\n`, /width: 33\.333%;/],
+		[`.a {\n\tcolor: #ffffff;\n}\n\n.a:hover {\n\tcolor: #000000;\n}\n`, /^\.a \{[^}]*&:hover \{/],
+		[`.a {\n\tcolor: #ffffff;\n}\n\n.a .b,\n.a > .c {\n\tcolor: #000000;\n}\n`, /& \.b,\s*& > \.c \{/],
+		[`.a {\n\tcolor: #ffffff;\n\n\t.b {\n\t\tcolor: #000000;\n\t}\n}\n`, /& \.b \{/],
+		[`.a {\n\tcolor: #ffffff;\n\tdisplay: block;\n}\n`, /display: block;\s*color/],
+	])(`%j`, async (code, expected) => {
+		const result = await fixed(code);
+		expect(result).toMatch(expected);
+		expect(await fixed(result)).toBe(result);
+	});
+
+	it.each([`.a {\n\tanimation-name: red;\n}\n`, `.a {\n\tbackground: url("red.png");\n}\n`, `.a {\n\tcolor: currentcolor;\n}\n`])(`leaves %j`, async (code) => {
+		expect(await style(code)).not.toContain(`toolkit/no-named-colours`);
+	});
+
+	it(`tidies JavaScript`, async () => {
+		const [result] = await new ESLint({ overrideConfigFile: true, overrideConfig: base, fix: true }).lintText(`import { a } from 'b';\nlet c = 'd' + e\nfoo(function () { return { c: c } })\n`, { filePath: `a.js` });
+		expect(result.output).toBe(`const c = \`d\${e}\`;\nfoo(() => ({ c }));\n`);
+	});
+});
+
 it(`stylelint reads Astro files when combined`, async () => {
 	const { results } = await stylelint.lint({ code: `<p>Hi</p>\n<style>\n\tp {\n\t\tcolor: red;\n\t}\n</style>\n`, codeFilename: `a.astro`, config: { extends: [stylelintConfig, stylelintAstro] } });
-	expect(results[0].warnings.map(({ rule }) => rule)).toContain(`color-named`);
+	expect(results[0].warnings.map(({ rule }) => rule)).toContain(`toolkit/no-named-colours`);
 });
 
 describe(`postcss`, () => {

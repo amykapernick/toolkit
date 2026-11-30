@@ -1,5 +1,4 @@
 <script lang="ts">
-	// From family-wishlist
 	import type { Snippet } from 'svelte';
 
 	const { href, children }: { href: string; children: Snippet } = $props();

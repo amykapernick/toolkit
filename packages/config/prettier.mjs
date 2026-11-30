@@ -1,4 +1,3 @@
-// The same in house, wedding, wedding-template and aimhigher
 export default {
 	tabWidth: 4,
 	useTabs: true,

@@ -1,9 +1,9 @@
-// House's rules, on aimhigher's plugins: ESLint 10, with import-x in place of the unmaintained import
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import eslintTs from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import importX from 'eslint-plugin-import-x';
+import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 
 export const parser = tsParser;
@@ -12,6 +12,7 @@ export const plugins = {
 	'import-x': importX,
 	'@typescript-eslint': eslintTs,
 	'@stylistic': stylistic,
+	'unused-imports': unusedImports,
 };
 
 export const rules = {
@@ -26,6 +27,27 @@ export const rules = {
 	}],
 	'@stylistic/quotes': [`error`, `backtick`],
 	'@stylistic/brace-style': [`error`, `stroustrup`, { allowSingleLine: true }],
+	'@stylistic/semi': [`error`, `always`],
+	'@stylistic/quote-props': [`error`, `consistent`],
+	'@stylistic/jsx-quotes': [`error`, `prefer-double`],
+	'@stylistic/comma-spacing': `error`,
+	'@stylistic/keyword-spacing': `error`,
+	'@stylistic/space-infix-ops': `error`,
+	'@stylistic/template-curly-spacing': `error`,
+	'@stylistic/eol-last': `error`,
+	'@stylistic/no-trailing-spaces': `error`,
+	'@stylistic/no-multiple-empty-lines': [`error`, { max: 1, maxBOF: 0, maxEOF: 0 }],
+	'unused-imports/no-unused-imports': `error`,
+	'prefer-const': `error`,
+	'prefer-arrow-callback': `error`,
+	'prefer-template': `error`,
+	'object-shorthand': `error`,
+	'arrow-body-style': `error`,
+	'dot-notation': `error`,
+	'no-useless-rename': `error`,
+	'no-else-return': [`error`, { allowElseIf: false }],
+	'no-lonely-if': `error`,
+	'no-extra-boolean-cast': `error`,
 	'no-var': `error`,
 	'one-var': [`error`, `never`],
 	'no-unused-vars': `off`,

@@ -1,12 +1,14 @@
-// wedding-template's rules, the most recent copy, plus house's Svelte support and light-dark() rule
 import { createRequire } from 'node:module';
 import noRedundantLightDark from './stylelint-rules/no-redundant-light-dark.mjs';
+import nestingAmpersand from './stylelint-rules/nesting-ampersand.mjs';
+import noNamedColours from './stylelint-rules/no-named-colours.mjs';
+import numberPrecision from './stylelint-rules/number-precision.mjs';
 import useNesting from './stylelint-rules/use-nesting.mjs';
 
 const { resolve } = createRequire(import.meta.url);
 
 export default {
-	plugins: [resolve(`stylelint-order`), noRedundantLightDark, useNesting],
+	plugins: [resolve(`stylelint-order`), nestingAmpersand, noNamedColours, noRedundantLightDark, numberPrecision, useNesting],
 	extends: [resolve(`stylelint-config-property-sort-order-smacss`), resolve(`stylelint-config-standard`)],
 	ignoreFiles: [`**/*.{js,jsx,ts,tsx,cjs,mjs,json}`, `**/dist/**`, `**/build/**`, `**/*.generated.css`],
 	rules: {
@@ -19,10 +21,12 @@ export default {
 		],
 		'at-rule-prelude-no-invalid': [true, { ignoreAtRules: [`include`, `mixin`] }],
 		'color-hex-length': `long`,
-		'color-named': `never`,
 		'color-no-invalid-hex': true,
 		'comment-empty-line-before': `always`,
 		'custom-property-pattern': null,
+		'toolkit/nesting-ampersand': true,
+		'toolkit/no-named-colours': true,
+		'toolkit/number-precision': true,
 		'toolkit/use-nesting': true,
 		'toolkit/no-redundant-light-dark': true,
 		'declaration-block-no-duplicate-properties': [
@@ -55,7 +59,6 @@ export default {
 			true,
 			{ ignoreAtRules: [`mixin`] },
 		],
-		'number-max-precision': 3,
 		'order/order': [`custom-properties`, `declarations`],
 		'property-no-unknown': [
 			true,
@@ -71,7 +74,6 @@ export default {
 		],
 		'selector-class-pattern': null,
 		'selector-max-attribute': 3,
-		'selector-nested-pattern': `^&`,
 		'selector-pseudo-class-no-unknown': [
 			true,
 			{

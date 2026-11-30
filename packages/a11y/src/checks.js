@@ -1,4 +1,3 @@
-// From aimhigher's tests/a11y
 import AxeBuilder from '@axe-core/playwright';
 import axe from 'axe-core';
 import { expect } from '@playwright/test';

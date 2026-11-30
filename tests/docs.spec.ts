@@ -69,7 +69,8 @@ test(`a tooltip shown by hover stays while the pointer is on it, and Escape hide
 
 test(`flavour editor edits, undoes and refuses bad values`, async ({ page }) => {
 	await page.goto(`/editor/#components-button`);
-	await page.getByLabel(`Flavour`, { exact: true }).first().selectOption(`joey`);
+	await page.getByRole(`combobox`, { name: `Flavour` }).selectOption(`joey`);
+	await expect(page.getByRole(`columnheader`, { name: `Joey light` }).first()).toBeVisible();
 	const text = page.getByRole(`row`, { name: /^text primary_text/ }).first().getByRole(`button`).first();
 	const before = await text.innerText();
 	await text.click();

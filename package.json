@@ -21,11 +21,13 @@
 		"storybook:svelte": "cd packages/svelte && storybook dev -c config/storybook -p 6007 --no-open",
 		"build-storybook": "npm run build:packages && storybook build -c packages/react/config/storybook -o storybook-static && cd packages/svelte && storybook build -c config/storybook -o ../../storybook-static/svelte",
 		"check": "svelte-check --workspace packages/svelte --tsconfig ./tsconfig.json && tsc --noEmit -p packages/react && tsc --noEmit -p packages/utils",
-		"lint": "eslint -c config/eslint.config.mjs . --fix && npm run lint:styles -- --fix",
-		"lint:ci": "eslint -c config/eslint.config.mjs . && npm run lint:styles",
+		"lint": "run-s -c \"lint:js -- --fix\" \"lint:styles -- --fix\" \"lint:md -- --fix\"",
+		"lint:ci": "run-s -c lint:js lint:styles lint:md",
 		"lint:styles": "stylelint --config config/stylelint.config.mjs \"packages/**/*.css\" \"docs/src/**/*.{css,svelte}\" --ignore-pattern \"packages/cli/templates/**\" --ignore-pattern \"**/dist/**\"",
 		"catalogue": "node scripts/catalogue.mjs",
-		"test:site": "playwright test -c docs/config/a11y.config.mjs"
+		"test:site": "playwright test -c docs/config/a11y.config.mjs",
+		"lint:md": "markdownlint-cli2 --config config/.markdownlint-cli2.mjs \"**/*.md\"",
+		"lint:js": "eslint -c config/eslint.config.mjs ."
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
@@ -45,6 +47,7 @@
 		"eslint-plugin-react-hooks": "^7.1.1",
 		"eslint-plugin-svelte": "^3.24.1",
 		"html-validate": "^11.24.0",
+		"markdownlint-cli2": "^0.24.2",
 		"npm-run-all2": "^9.1.0",
 		"pa11y": "^10.0.0",
 		"pngjs": "^7.0.0",

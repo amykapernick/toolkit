@@ -7,7 +7,7 @@ export const nextIndex = (key: string, index: number, length: number): number | 
 	return null;
 };
 
-/** Page numbers to show, with null for each gap. From house's Pagination */
+/** Page numbers to show, with null for each gap. */
 export const pageNumbers = (current: number, total: number): (number | null)[] => {
 	if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
 	const pages = new Set([1, total, current - 1, current, current + 1]);

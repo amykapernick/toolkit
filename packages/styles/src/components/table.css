@@ -12,7 +12,6 @@
 		& thead {
 			background: var(--navy);
 			color: var(--navy_text);
-			text-align: left;
 		}
 
 		& tbody tr:nth-child(2n) {
@@ -21,6 +20,7 @@
 
 		& :is(td, th) {
 			padding: 0.5em 0.8em;
+			text-align: left;
 		}
 
 		& [data-numeric] {

@@ -1,4 +1,4 @@
-// Every result of a Notion database query, across pages. From workshop_api and kaperscrewe_api.
+// Every result of a Notion database query, across pages.
 // Works with any client that has a query function, so it isn't tied to an SDK version:
 //   const pages = await queryAll((cursor) => notion.databases.query({ database_id, start_cursor: cursor }));
 type Page<T> = { results: T[]; has_more: boolean; next_cursor: string | null };

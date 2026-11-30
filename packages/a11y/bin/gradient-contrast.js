@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// From aimhigher's scripts
 // Check text contrast against every point of a gradient background, and find its weakest point.
 //
 // usage: gradient-contrast <gradient> <foreground> [--level AA|AAA] [--large] [--backdrop <colour>] [--variables <file>] [--json]

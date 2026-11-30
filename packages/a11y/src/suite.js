@@ -1,5 +1,4 @@
-// Registers every check as a Playwright test. From aimhigher's tests/a11y, with the parts that were
-// specific to that site made into options
+// Registers every check as a Playwright test
 import { chromium, expect, test } from '@playwright/test';
 import pa11y from 'pa11y';
 import install from './browser.js';

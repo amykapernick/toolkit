@@ -1,25 +1,18 @@
-// Says when a rule could be nested in the one before it. In place of stylelint-use-nesting, whose only
-// release for Stylelint 18 says it needs 19
-import stylelint from 'stylelint';
-
-const ruleName = `toolkit/use-nesting`;
-const messages = stylelint.utils.ruleMessages(ruleName, {
-	expected: (selector, parent) => `Nest "${selector}" inside "${parent}"`,
-});
+// Nests a rule in the one before it, when it's for the same element or something inside it
+import { fixable } from './helpers.mjs';
 
 /** What's left of a selector once it starts with another: ":hover", " .child", ".is_open" */
-const nested = (selector, parent) => (selector.startsWith(parent) ? selector.slice(parent.length).match(/^(?:[\s>+~:[.#].*)$/)?.[0] : undefined);
+const nested = (selector, parent) => (selector.startsWith(parent) ? selector.slice(parent.length).match(/^[\s>+~:[.#].*$/)?.[0] : undefined);
 
-const rule = (enabled) => (root, result) => {
-	if (!enabled) return;
+export default fixable(`use-nesting`, (selector, parent) => `Nest "${selector}" inside "${parent}"`, (root, report) => {
 	root.walkRules((node) => {
 		const previous = node.prev();
-		if (previous?.type !== `rule` || node.selector === previous.selector) return;
-		const canNest = node.selectors.every((selector) => previous.selectors.length === 1 && nested(selector, previous.selector));
-		if (canNest) stylelint.utils.report({ ruleName, result, node, message: messages.expected(node.selector, previous.selector) });
+		if (previous?.type !== `rule` || previous.selectors.length !== 1 || node.selector === previous.selector) return;
+		const inside = node.selectors.map((selector) => nested(selector, previous.selector));
+		if (!inside.every(Boolean)) return;
+		report(node, [node.selector, previous.selector], () => {
+			node.selectors = inside.map((selector) => `&${selector}`);
+			previous.append(node);
+		});
 	});
-};
-
-rule.ruleName = ruleName;
-rule.messages = messages;
-export default stylelint.createPlugin(ruleName, rule);
+});

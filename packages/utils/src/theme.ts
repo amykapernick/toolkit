@@ -1,4 +1,3 @@
-// Framework-free version of house's theme.ts
 export type Theme = `light` | `dark`;
 
 const KEY = `theme`;

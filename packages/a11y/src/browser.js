@@ -1,4 +1,3 @@
-// From aimhigher's tests/a11y
 // Checks that run inside the page. `install` puts them on `window.__a11y`; call them with
 // `page.evaluate(() => window.__a11y.check())`. Everything here runs in the browser, so this
 // function can't use anything from the surrounding module.

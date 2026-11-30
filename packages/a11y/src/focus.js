@@ -1,4 +1,3 @@
-// From aimhigher's tests/a11y
 // 2.4.13 Focus Appearance (AAA), measured from pixels rather than CSS:
 // the focus indicator must change an area at least as big as a 2 CSS px thick perimeter of the
 // component, and those pixels must have at least 3:1 contrast between the focused and unfocused states.

@@ -228,7 +228,6 @@ export const Pagination = ({ label = `Pagination`, page, total, onChange }: { la
 		</nav>
 	));
 
-/** From family-wishlist */
 export const ExternalLink = ({ href, children }: { href: string; children: ReactNode }) => (
 	<a className="tk-external" href={href} target="_blank" rel="noopener noreferrer external">
 		{children}
@@ -237,7 +236,7 @@ export const ExternalLink = ({ href, children }: { href: string; children: React
 	</a>
 );
 
-/** Runs an async action with busy and error state. From scavenger-hunt's kit.tsx */
+/** Runs an async action with busy and error state. */
 export const useAction = () => {
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);

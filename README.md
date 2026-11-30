@@ -3,7 +3,7 @@
 Shared config, styles, components, workflows and templates for my projects.
 
 | Where | What |
-|---|---|
+| --- | --- |
 | `packages/tokens` | Palette, flavours, light/dark themes and the fonts they use |
 | `packages/styles` | Base and component CSS |
 | `packages/svelte`, `react`, `astro` | Components on top of the CSS |
@@ -30,7 +30,7 @@ npm run catalogue         # what my GitHub repos have that could move here
 A **flavour** is one look. Every flavour has a light and dark **theme**.
 
 | Flavour | For |
-|---|---|
+| --- | --- |
 | `amyskapers` | The base: my site |
 | `blog`, `talks` | Writing and slides |
 | `family` | House and other family apps |
@@ -55,7 +55,7 @@ Use the flavour editor (`npm run dev`, then Flavour editor), which saves as you 
 A flavour lists only what differs from its parent (`extends`, or `amyskapers`):
 
 | Field | What it is |
-|---|---|
+| --- | --- |
 | `palette` | Colours that differ from `palette.json`: `base`, and `light`/`dark` for use in each theme |
 | `roles` | Which colour does which job (`neutral` is the text colour), and surface colours per theme |
 | `accents` | Colours the flavour can be switched to |
@@ -71,7 +71,7 @@ WCAG 2.2 AA is the minimum and AAA is the aim. Use the native HTML element first
 
 `@amykapernick/a11y` tests a whole site at four screen sizes: axe, pa11y, keyboard and focus, target size,
 link text, headings, reflow, text spacing, motion, forms, consistency across pages, and contrast measured
-from pixels. It came from aimhigher.
+from pixels.
 
 ```js
 // config/a11y.options.mjs: what to test
@@ -101,7 +101,7 @@ export default [...base, ...astro];
 ```
 
 | File | Combine with |
-|---|---|
+| --- | --- |
 | `eslint` | `[...base, ...astro]` |
 | `stylelint` | `{ extends: [base, astro] }` |
 | `prettier` | `{ ...base, ...astro }` |
