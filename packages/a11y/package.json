@@ -10,7 +10,9 @@
 	},
 	"bin": {
 		"a11y-manual-checks": "./bin/manual-checks.js",
-		"gradient-contrast": "./bin/gradient-contrast.js"
+		"gradient-contrast": "./bin/gradient-contrast.js",
+		"a11y-dashboard": "./bin/a11y-dashboard.js",
+		"pa11y-components": "./bin/pa11y-components.js"
 	},
 	"files": [
 		"src",
@@ -21,7 +23,8 @@
 		"@axe-core/playwright": "^4.14.0",
 		"axe-core": "^4.14.0",
 		"pa11y": "^10.0.0",
-		"pngjs": "^7.0.0"
+		"pngjs": "^7.0.0",
+		"puppeteer": "^25.0.0"
 	},
 	"peerDependencies": {
 		"@playwright/test": "^1.60.0"

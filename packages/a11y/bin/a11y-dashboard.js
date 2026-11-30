@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+// Opens the dashboard the pa11y workflow keeps on the a11y-dashboard branch.
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const git = (...args) => execFileSync(`git`, args, { encoding: `utf8`, maxBuffer: 64 * 1024 * 1024 });
+git(`fetch`, `--quiet`, `origin`, `a11y-dashboard`);
+const file = join(mkdtempSync(join(tmpdir(), `a11y-dashboard-`)), `index.html`);
+writeFileSync(file, git(`show`, `FETCH_HEAD:index.html`));
+console.log(file);
+const [command, ...args] = { darwin: [`open`], win32: [`cmd`, `/c`, `start`, ``] }[process.platform] ?? [`xdg-open`];
+spawn(command, [...args, file], { detached: true, stdio: `ignore` }).on(`error`, () => console.log(`Open it in a browser`)).unref();

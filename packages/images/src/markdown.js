@@ -4,13 +4,13 @@ import { pictureAttributes } from './picture.js';
 import { createImages } from './process.js';
 
 /**
- * For the `images` option of @amykapernick/markdown. Files go in public/images unless `out` and
+ * For the `images` option of @amykapernick/markdown. Files go in public/_images unless `out` and
  * `base` say otherwise; add that folder to .gitignore.
  * @param {Partial<import('./process.js').defaults> & { root?: string, remote?: string[], sizes?: string }} [options]
  *   root is where addresses starting with / are, remote lists other sites' hosts to get images from
  */
 export const markdownImages = ({ root = `public`, remote = [], sizes, ...options } = {}) => {
-	const make = createImages({ out: join(root, `images`), ...options });
+	const make = createImages({ out: join(root, `_images`), base: `/_images`, ...options });
 	return async (src, { alt, fileURL }) => {
 		let image;
 		if (/^https?:/.test(src)) {

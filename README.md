@@ -23,6 +23,8 @@ npm run storybook         # React on 6006, with Svelte (6007) in its sidebar
 npm test                  # unit tests, including contrast for every flavour and theme
 npm run test:browser      # every story in every look, and the docs (build and build-storybook first). Heavy
 npm run test:site         # the accessibility suite on the docs site. Heavy
+npm run test:pa11y        # pa11y on each component (build-storybook first). Heavy
+npm run a11y:dashboard    # open the dashboard of component issues
 npm run catalogue         # what my GitHub repos have that could move here
 ```
 
@@ -85,6 +87,25 @@ await a11ySuite(options);
 
 `level` is AA unless set, which still reports AAA. Each project chooses; `toolkit new` asks. `BASE_URL` tests a deployed site, `PAGES=/,/about/` just
 those pages. Run one group with `--project desktop -g contrast`.
+
+### Components
+
+`pa11y-components` runs pa11y (axe and HTML_CodeSniffer) on each Storybook story by itself, in each look, and pages too if they're listed:
+
+```js
+// config/pa11y.config.mjs
+export default {
+	level: `AA`,
+	command: `npx vite preview storybook-static --outDir . --port 4396`,
+	storybooks: [{ url: `http://localhost:4396/`, looks: [{ theme: `light` }, { theme: `dark` }] }],
+};
+```
+
+The `pa11y` workflow keeps a dashboard on the `a11y-dashboard` branch: what's wrong with each component, when it
+was first seen, and whether it's been fixed or come back. `npx a11y-dashboard` opens it. `--only button` tests part of it,
+without changing the dashboard.
+
+### By hand
 
 Some things need a person: see `packages/a11y/CHECKLIST.md`. The `a11y-manual` workflow comments the ones a
 pull request needs, as boxes to tick.

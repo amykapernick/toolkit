@@ -4,3 +4,18 @@ export { expectNoAxeViolations, expectNoIssues, formatViolations, gotoPage, note
 export { install } from './browser.js';
 export { measureContrast, hideText } from './contrast.js';
 export { measureIndicator, clipFor } from './focus.js';
+export { renderDashboard } from './dashboard.js';
+export { addRun, emptyHistory } from './history.js';
+export { pageTargets, runPa11y, storybookTargets } from './pa11y.js';
+
+/**
+ * @typedef {object} Pa11yConfig
+ * @property {{ url: string, name?: string, looks?: Record<string, string>[] }[]} [storybooks] tests each story, in each look
+ * @property {{ url: string, name?: string, paths: string[] }[]} [pages] tests whole pages
+ * @property {string} [command] what serves them, if they aren't already running
+ * @property {'AA' | 'AAA'} [level]
+ * @property {string[]} [ignore] codes to leave out
+ * @property {string} [title] of the dashboard
+ * @property {string} [repository] like amykapernick/toolkit, to link commits
+ * @property {string} [out] the dashboard's folder
+ */

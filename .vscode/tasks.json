@@ -221,6 +221,21 @@
 			"type": "npm",
 			"script": "release",
 			"problemMatcher": []
+		},
+		{
+			"label": "test:pa11y",
+			"detail": "pa11y-components --config config/pa11y.config.mjs",
+			"type": "npm",
+			"script": "test:pa11y",
+			"group": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "a11y:dashboard",
+			"detail": "a11y-dashboard",
+			"type": "npm",
+			"script": "a11y:dashboard",
+			"problemMatcher": []
 		}
 	]
 }

@@ -1,0 +1,16 @@
+# This repo's own component accessibility tests
+name: Component accessibility
+on:
+  push:
+    branches: [prod]
+  pull_request:
+  schedule:
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pa11y:
+    uses: ./.github/workflows/pa11y.yml
+    with:
+      build: npm run build-storybook

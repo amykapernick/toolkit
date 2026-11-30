@@ -14,3 +14,4 @@ storybook-static/
 **/tests/report/
 **/tests/results/
 release/
+a11y-dashboard/

@@ -108,8 +108,8 @@ describe(`picture`, () => {
 it(`finds markdown's images, and only listed sites'`, async () => {
 	const find = markdownImages({ out: join(dir, `public/images`), cache: join(dir, `cache2`), root: dir });
 	const fileURL = new URL(`post.md`, `file://${dir}/`);
-	expect((await find(`./My Photo.jpg`, { alt: ``, fileURL })).img.src).toMatch(/^\/images\/my-photo-/);
-	expect((await find(`/My Photo.jpg`, { alt: `` })).img.src).toMatch(/^\/images\/my-photo-/);
+	expect((await find(`./My Photo.jpg`, { alt: ``, fileURL })).img.src).toMatch(/^\/_images\/my-photo-/);
+	expect((await find(`/My Photo.jpg`, { alt: `` })).img.src).toMatch(/^\/_images\/my-photo-/);
 	expect(await find(`https://example.com/a.jpg`, { alt: `` })).toBeNull();
 	expect(await find(`/../secret.jpg`, { alt: `` })).toBeNull();
 });

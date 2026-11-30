@@ -28,6 +28,8 @@
 		"release": "node scripts/release.mjs",
 		"catalogue": "node scripts/catalogue.mjs",
 		"test:site": "playwright test -c docs/config/playwright.config.mjs",
+		"test:pa11y": "pa11y-components --config config/pa11y.config.mjs",
+		"a11y:dashboard": "a11y-dashboard",
 		"lint:md": "markdownlint-cli2 --config config/markdownlint.config.mjs \"**/*.md\"",
 		"lint:js": "eslint -c config/eslint.config.mjs ."
 	},

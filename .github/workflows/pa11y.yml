@@ -1,0 +1,50 @@
+# Tests components with pa11y (npm run test:pa11y, from @amykapernick/a11y), and keeps a dashboard of issues on the a11y-dashboard branch
+name: pa11y
+on:
+  workflow_call:
+    inputs:
+      build:
+        description: Builds what's tested, like npm run build-storybook
+        type: string
+        default: npm run build --if-present
+      node-version: { type: string, default: "24" }
+permissions:
+  contents: write
+concurrency:
+  # The dashboard is updated by one run at a time
+  group: pa11y-${{ github.repository }}-${{ github.ref }}
+jobs:
+  pa11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: amykapernick/toolkit/.github/actions/setup@prod
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Get the dashboard so far
+        run: |
+          if git fetch --depth 1 origin a11y-dashboard; then
+            git worktree add -B a11y-dashboard a11y-dashboard FETCH_HEAD
+          else
+            git worktree add --orphan -b a11y-dashboard a11y-dashboard
+          fi
+      - run: ${{ inputs.build }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:pa11y
+      - name: Save the dashboard
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        working-directory: a11y-dashboard
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Accessibility results for $GITHUB_SHA"
+          git push origin a11y-dashboard
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-dashboard
+          path: a11y-dashboard/*.*
+          retention-days: 14
