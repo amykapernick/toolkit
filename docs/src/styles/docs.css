@@ -66,6 +66,14 @@
 	font-size: 2rem;
 }
 
+/* So what has focus isn't under the editor's bar, which can be two lines */
+
+@media (width >= 60rem) {
+	html:has(.editor_bar) {
+		scroll-padding-top: 6rem;
+	}
+}
+
 .editor_bar {
 	display: flex;
 	position: sticky;

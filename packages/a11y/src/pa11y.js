@@ -74,28 +74,33 @@ export const runPa11y = async (targets, { level = `AA`, ignore = [], timeout = 3
 	try {
 		for (const target of targets) {
 			const result = { ...target, issues: [], failed: null };
-			const page = await newPage(browser);
-			try {
-				const { issues } = await pa11y(target.url, {
-					browser,
-					page,
-					standard: `WCAG2${level}`,
-					runners: [`axe`, `htmlcs`],
-					includeWarnings: true,
-					timeout,
-					ignore: [...pa11yDefaults.ignore, ...ignore],
-					...(target.root && {
-						rootElement: target.root,
-						actions: [`wait for element ${target.root} > * to be added`],
-					}),
-				});
-				result.issues = issues.map(toIssue);
-			}
-			catch (error) {
-				result.failed = error.message;
-			}
-			finally {
-				await page.close();
+			// Again if it couldn't be loaded, as a deployed site sometimes can't. Issues found are never retried
+			for (let attempt = 0; attempt < 2; attempt++) {
+				result.failed = null;
+				const page = await newPage(browser);
+				try {
+					const { issues } = await pa11y(target.url, {
+						browser,
+						page,
+						standard: `WCAG2${level}`,
+						runners: [`axe`, `htmlcs`],
+						includeWarnings: true,
+						timeout,
+						ignore: [...pa11yDefaults.ignore, ...ignore],
+						...(target.root && {
+							rootElement: target.root,
+							actions: [`wait for element ${target.root} > * to be added`],
+						}),
+					});
+					result.issues = issues.map(toIssue);
+				}
+				catch (error) {
+					result.failed = error.message;
+				}
+				finally {
+					await page.close();
+				}
+				if (!result.failed) break;
 			}
 			results.push(result);
 			onResult(result);

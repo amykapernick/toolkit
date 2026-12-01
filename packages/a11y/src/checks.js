@@ -20,6 +20,9 @@ export const gotoPage = async (page, path) => {
 
 	if (!isErrorPage(path)) expect(res?.ok(), `${path} returned ${res?.status()}`).toBe(true);
 
+	// Until Astro's islands have hydrated, what they show can be missing. Others wait to be scrolled to
+	await page.waitForFunction(() => !document.querySelector(`astro-island[ssr]:is([client="load"], [client="only"])`));
+
 	// Dev-server extras that aren't part of the site: Astro's toolbar and the breakpoint badge.
 	// The toolbar can be added after load, so it's also hidden with CSS, which catches it whenever it arrives.
 	await page.evaluate(() => document.querySelectorAll(`astro-dev-toolbar, [data-dev-styles]`).forEach((el) => el.remove()));
