@@ -6,7 +6,7 @@ import '../styles/docs.css';
 import { flavours } from '@amykapernick/tokens';
 import { ThemeScript } from '@amykapernick/astro';
 
-const { title, wide = false, content = false } = Astro.props;
+const { title, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, ``) || `/`;
 const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Flavour editor`], [`/content`, `Content`], [`/accessibility`, `Accessibility`], [`/reference`, `Reference`]];
 ---
@@ -45,7 +45,7 @@ const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Fl
 				</div>
 			)}
 		</header>
-		<main class:list={{ 'docs_main': !wide, 'tk-content': content }}><slot /></main>
+		<main class:list={{ 'docs_main': !wide }}><slot /></main>
 		<script>
 			import { setTheme } from '@amykapernick/utils';
 

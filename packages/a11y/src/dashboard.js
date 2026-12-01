@@ -8,7 +8,6 @@ const css = `
 * { box-sizing: border-box; }
 body { max-width: 70rem; margin: 0 auto; padding: 1rem; background: var(--bg); color: var(--text); font: 1.125rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
 a { color: var(--link); }
-td a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 h2 { margin-top: 2.5rem; }
 table { width: 100%; border-collapse: collapse; }
