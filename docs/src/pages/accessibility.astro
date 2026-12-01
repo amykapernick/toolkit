@@ -1,26 +1,29 @@
 ---
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { dashboardContent } from '@amykapernick/a11y/dashboard';
+import { content, newest } from '../dashboard.js';
 import Layout from '../layouts/Layout.astro';
 
 // A run's own results, or the newest that were saved. Astro runs from docs/
 const file = join(process.cwd(), `../a11y-dashboard/history.json`);
-const newest = async () => {
-	const response = await fetch(`https://raw.githubusercontent.com/amykapernick/toolkit/a11y-dashboard/history.json?${Date.now()}`, { signal: AbortSignal.timeout(10_000) });
-	if (!response.ok) throw new Error(`GitHub gave ${response.status}`);
-	return response.json();
-};
-let content;
+let html;
 try {
-	const history = existsSync(file) ? JSON.parse(readFileSync(file, `utf8`)) : await newest();
-	content = dashboardContent(history, { title: `Accessibility`, repository: `amykapernick/toolkit`, level: `AAA` });
+	html = content(existsSync(file) ? JSON.parse(readFileSync(file, `utf8`)) : await newest());
 }
 catch (error) {
 	console.warn(`Couldn't get the accessibility results: ${error.message}`);
 }
 ---
 
-<Layout title="Accessibility" content>
-	{content ? <Fragment set:html={content} /> : <><h1>Accessibility</h1><p>The results couldn’t be loaded when this was built.</p></>}
+<Layout title="Accessibility">
+	{html ? <Fragment set:html={html} /> : <><h1>Accessibility</h1><p>The results couldn’t be loaded when this was built.</p></>}
 </Layout>
+
+<script>
+	import { content, newest } from '../dashboard.js';
+
+	// Newer results than when the site was built, so it doesn't need rebuilding for them
+	const main = document.querySelector(`main`);
+	const history = await newest().catch(() => null);
+	if (main && history?.runs.at(-1)?.date > (main.querySelector(`time`)?.dateTime ?? ``)) main.innerHTML = content(history);
+</script>

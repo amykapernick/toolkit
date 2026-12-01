@@ -29,13 +29,17 @@
 	h3,
 	h4,
 	h5 {
-		margin: 0 0 0.5em;
+		margin: 1.5em 0 0.5em;
 		color: var(--subheading);
 		font-family: var(--font_heading);
 		font-weight: var(--heading_weight);
 		line-height: 1.2;
 		text-transform: var(--heading_transform);
 		text-wrap: balance;
+
+		&:where(:first-child) {
+			margin-top: 0;
+		}
 	}
 
 	h1,

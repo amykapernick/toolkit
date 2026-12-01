@@ -282,6 +282,7 @@ summary {
 	display: block;
 	width: 100%;
 	height: 6rem;
+	margin-bottom: 1rem;
 	fill: var(--error_ink);
 }
 
@@ -323,12 +324,5 @@ summary {
 		border-bottom: 1px solid var(--border);
 		text-align: left;
 		vertical-align: top;
-	}
-
-	& td a {
-		display: inline-flex;
-		align-items: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
 	}
 }

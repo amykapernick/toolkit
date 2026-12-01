@@ -221,7 +221,7 @@ const helpers = () => {
 	return {
 		refresh,
 
-		/** 2.5.5 Target Size (Enhanced): targets are at least 44 × 44 CSS px, unless inline in text */
+		/** 2.5.5 Target Size (Enhanced): targets are at least 44 × 44 CSS px, unless they're links in text */
 		targetSize() {
 			refresh();
 			const issues = [];
@@ -249,6 +249,9 @@ const helpers = () => {
 
 					// "Inline" exception: a link within a sentence or block of text
 					if (block && block.innerText.trim().length > target.innerText.trim().length) continue;
+
+					// Or all of it, like a paragraph or table cell that's only a link
+					if (style.display === `inline` && el.matches(`a[href]`) && target.innerText.trim() && block?.matches(`p, td, th, dd, blockquote, figcaption`)) continue;
 				}
 
 				// Pressing a checkbox or radio's label presses it, so the label is part of the target

@@ -105,7 +105,7 @@ export default {
 
 The `pa11y` workflow keeps a dashboard on the `a11y-dashboard` branch: what's wrong with each component, when it
 was first seen, and whether it's been fixed or come back. The reference site's Accessibility page
-shows this repo's (set a `DEPLOY_HOOK` secret to rebuild a site after each run), and `npx a11y-dashboard` opens any
+shows this repo's, and `npx a11y-dashboard` opens any
 repo's. `--only button` tests part of it,
 without changing the dashboard.
 
@@ -164,7 +164,7 @@ const { html, headings, frontmatter } = await renderMarkdown(source, options);
 | `values` | Fills in `{{name}}` |
 | `images` | `markdownImages()` from `@amykapernick/images`, for responsive images |
 
-`@amykapernick/markdown/code.css` styles code blocks, and `class="tk-content"` around it all spaces it out. From Notion:
+`@amykapernick/markdown/code.css` styles code blocks. From Notion:
 
 ```js
 import { notionBlocks, notionToMarkdown } from '@amykapernick/markdown/notion';
@@ -208,6 +208,11 @@ Open one with state, or with no JavaScript:
 <Button command="show-modal" commandfor="delete">Delete</Button>
 <Modal id="delete" title="Delete gift">…</Modal>
 ```
+
+## Hosting the site
+
+`netlify.toml` builds it on Netlify, where `netlify/edge-functions/password.js` asks for a password. Set it as
+`SITE_PASSWORD` in the project's environment variables; nothing is shown until it is.
 
 ## Installing
 

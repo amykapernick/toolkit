@@ -23,5 +23,3 @@ jobs:
     uses: ./.github/workflows/pa11y.yml
     with:
       build: npm run build && npm run build-storybook
-    secrets:
-      DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}

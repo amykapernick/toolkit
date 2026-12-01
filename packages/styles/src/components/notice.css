@@ -13,6 +13,10 @@
 		color: var(--text_primary);
 		overflow-wrap: anywhere;
 
+		& + :is(p, .tk-notice, .tk-table) {
+			margin-top: 1em;
+		}
+
 		& > :first-child {
 			margin-top: 0;
 		}

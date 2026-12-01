@@ -6,6 +6,10 @@
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 
+		& + :is(p, .tk-notice, .tk-table) {
+			margin-top: 1em;
+		}
+
 		& table {
 			width: 100%;
 			border-collapse: collapse;
