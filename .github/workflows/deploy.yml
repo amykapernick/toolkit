@@ -1,9 +1,9 @@
-# This repo's own: deploys the reference site, with previews of pull requests
+# This repo's own: deploys the reference site. CI makes the previews of pull requests
 name: Deploy site
 on:
   push:
     branches: [prod]
-    paths: &paths
+    paths:
       - "packages/**"
       - "!packages/cli/**"
       - "!packages/config/**"
@@ -11,18 +11,15 @@ on:
       - "package-lock.json"
       - ".github/workflows/deploy.yml"
       - ".github/workflows/deploy-netlify.yml"
-  pull_request:
-    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: deploy-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   deploy:
-    # Once there's a site to deploy to. Forks don't get the token
-    if: vars.NETLIFY_SITE_ID && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'))
+    # Once there's a site to deploy to
+    if: vars.NETLIFY_SITE_ID
     uses: ./.github/workflows/deploy-netlify.yml
     with:
       directory: docs/dist

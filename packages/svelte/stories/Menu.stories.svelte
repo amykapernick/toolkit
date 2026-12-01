@@ -5,7 +5,7 @@
 	const { Story } = defineMeta({
 		title: 'Components/Menu',
 		component: Menu,
-		args: { label: 'More', items: [{ label: 'Edit' }, { label: 'See history', href: '#history' }] },
+		args: { label: 'More', items: [{ label: 'Edit' }, { label: 'See history', href: '/history' }] },
 		argTypes: {},
 	});
 </script>

@@ -9,6 +9,14 @@ on:
         type: string
         default: ""
       production: { type: boolean, default: false }
+      build:
+        description: Builds the site
+        type: string
+        default: npm run build
+      message:
+        description: Names the deploy in Netlify, which delete-netlify finds it by
+        type: string
+        default: ""
     secrets:
       NETLIFY_AUTH_TOKEN: { required: true }
       NETLIFY_SITE_ID: { required: true }
@@ -32,11 +40,12 @@ jobs:
       - name: Build
         env:
           BUILD_ENV: ${{ secrets.BUILD_ENV }}
+          BUILD: ${{ inputs.build }}
         run: |
           while IFS='=' read -r key value; do
             if [ -n "$key" ]; then export "$key=$value"; fi
           done <<< "$BUILD_ENV"
-          npm run build
+          eval "$BUILD"
       - name: Deploy
         id: deploy
         env:
@@ -45,9 +54,11 @@ jobs:
           DIRECTORY: ${{ inputs.directory }}
           FILTER: ${{ inputs.filter }}
           PRODUCTION: ${{ inputs.production }}
+          MESSAGE: ${{ inputs.message }}
         run: |
           args=(deploy --no-build --json --dir "$DIRECTORY")
           if [ -n "$FILTER" ]; then args+=(--filter "$FILTER"); fi
+          if [ -n "$MESSAGE" ]; then args+=(--message "$MESSAGE"); fi
           if [ "$PRODUCTION" = true ]; then args+=(--prod); fi
           npx --yes netlify-cli@27 "${args[@]}" > deploy.json
           url="$(jq -r '.url // .deploy_url' deploy.json)"

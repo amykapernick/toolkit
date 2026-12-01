@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { siteFetch } from '../src/auth.js';
 import { renderDashboard } from '../src/dashboard.js';
 import { addRun, emptyHistory } from '../src/history.js';
 import { exampleTargets, pageTargets, runPa11y, storybookTargets } from '../src/pa11y.js';
@@ -18,7 +19,7 @@ const { values } = parseArgs({ options: { config: { type: `string`, default: `co
 const { storybooks = [], examples = [], pages = [], command, level, ignore, title, repository, out = `a11y-dashboard` } = (await import(pathToFileURL(resolve(values.config)))).default;
 
 const urls = [...storybooks, ...examples, ...pages].map(({ url }) => url);
-const answers = (url) => fetch(url).then(({ ok }) => ok, () => false);
+const answers = (url) => siteFetch(url).then(({ ok }) => ok, () => false);
 const allAnswer = async () => (await Promise.all(urls.map(answers))).every(Boolean);
 
 let server;

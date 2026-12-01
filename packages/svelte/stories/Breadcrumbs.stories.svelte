@@ -5,7 +5,7 @@
 	const { Story } = defineMeta({
 		title: 'Components/Breadcrumbs',
 		component: Breadcrumbs,
-		args: { items: [{ href: '#gifts', label: 'Gifts' }, { href: '#guests', label: 'Guests' }, { href: '#day', label: 'The day' }] },
+		args: { items: [{ href: '/gifts', label: 'Gifts' }, { href: '/guests', label: 'Guests' }, { href: '/day', label: 'The day' }] },
 		argTypes: {},
 	});
 </script>

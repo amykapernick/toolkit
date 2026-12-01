@@ -85,7 +85,7 @@ export default a11yConfig(options);
 await a11ySuite(options);
 ```
 
-`level` is AA unless set, which still reports AAA. Each project chooses; `toolkit new` asks. `BASE_URL` tests a deployed site, `PAGES=/,/about/` just
+`level` is AA unless set, which still reports AAA. Each project chooses; `toolkit new` asks. `BASE_URL` tests a deployed site (with `SITE_PASSWORD`, if it asks for one), `PAGES=/,/about/` just
 those pages. Run one group with `--project desktop -g contrast`.
 
 ### Components
@@ -212,11 +212,12 @@ Open one with state, or with no JavaScript:
 ## Hosting the site
 
 The `deploy` workflow builds the site and sends it to Netlify, where `docs/netlify/edge-functions/password.js` asks
-for a password. Pull requests get a preview. To set it up, make a Netlify project that isn't linked to the repo, then:
+for a password. The `CI` workflow gives each pull request a preview, with Storybook in `/storybook/`, runs the
+browser tests on it, and deletes it once the pull request is merged or closed. To set it up, make a Netlify project that isn't linked to the repo, then:
 
 - In Netlify's environment variables, `SITE_PASSWORD`. Nothing is shown until it's set
 - In GitHub's Actions variables, `NETLIFY_SITE_ID`. Nothing is deployed until it's set
-- In GitHub's Actions secrets, `NETLIFY_AUTH_TOKEN`
+- In GitHub's Actions secrets, `NETLIFY_AUTH_TOKEN`, and the same `SITE_PASSWORD`, so the tests can get in
 
 ## Installing
 

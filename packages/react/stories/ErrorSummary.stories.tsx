@@ -10,4 +10,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof Component>;
 
-export const Default: Story = {};
+export const Default: Story = {
+	render: (args) => <><Component {...args} /><div className="tk-field"><label htmlFor="name">Name</label><input id="name" /></div></>,
+};

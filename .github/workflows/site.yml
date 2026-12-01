@@ -1,17 +1,23 @@
-# This repo's own accessibility suite on the reference site, when something that could change it does
+# This repo's own accessibility suite on the reference site. CI calls it for a pull request, with its preview
 name: Site accessibility
 on:
   push:
     branches: [prod]
-    paths: &paths
+    paths:
       - "packages/**"
       - "!packages/cli/**"
       - "!packages/config/**"
       - "docs/**"
       - "package-lock.json"
       - ".github/workflows/site.yml"
-  pull_request:
-    paths: *paths
+  workflow_call:
+    inputs:
+      url:
+        description: A deployed preview to test. Leave out to test a local build
+        type: string
+        default: ""
+    secrets:
+      SITE_PASSWORD: { required: false }
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,9 +28,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: npm run build
+      - if: ${{ !inputs.url }}
+        run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:site
+        env:
+          BASE_URL: ${{ inputs.url }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

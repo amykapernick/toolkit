@@ -507,7 +507,8 @@ const helpers = () => {
 			const target = visibleTarget(el) ?? el;
 			const rect = target.getBoundingClientRect();
 			const { innerWidth, innerHeight } = window;
-			const inset = 2;
+			// Past rounded corners, where what's behind shows
+			const inset = 2 + (cornerRadius(target, rect) * (1 - Math.SQRT1_2));
 			const points = [
 				[rect.left + rect.width / 2, rect.top + rect.height / 2],
 				[rect.left + inset, rect.top + inset],

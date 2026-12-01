@@ -79,6 +79,9 @@
 				width: auto;
 				margin: 0;
 				padding: 0;
+
+				/* A popover's is auto, which cuts off the links' focus outlines */
+				overflow: visible;
 				border: 0;
 				background: none;
 				box-shadow: none;

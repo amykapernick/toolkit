@@ -1,3 +1,4 @@
+export { credentials, siteFetch } from './auth.js';
 export { a11yConfig, screens } from './config.js';
 export { a11ySuite } from './suite.js';
 export { expectNoAxeViolations, expectNoIssues, formatViolations, gotoPage, note, runAxe, wcagTags } from './checks.js';

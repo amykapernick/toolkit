@@ -32,6 +32,11 @@
 			background: var(--error_bg);
 		}
 
+		/* The ghost button's own colour isn't AAA on these backgrounds */
+		& .tk-button {
+			color: inherit;
+		}
+
 		&[data-toast] {
 			position: fixed;
 			z-index: 5;

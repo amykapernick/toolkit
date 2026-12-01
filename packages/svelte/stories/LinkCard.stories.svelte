@@ -5,7 +5,7 @@
 	const { Story } = defineMeta({
 		title: 'Components/LinkCard',
 		component: LinkCard,
-		args: { href: '#gifts', title: 'Gift list', level: 2 },
+		args: { href: '/gifts', title: 'Gift list', level: 2 },
 		argTypes: {},
 	});
 </script>

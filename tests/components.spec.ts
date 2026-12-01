@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { components } from '@amykapernick/tokens';
 import { problems, smallTargets } from './axe';
+import { storybook } from './site';
 
-const story = (framework: string, name: string) => `http://localhost:4398/${framework === `Svelte` ? `svelte/` : ``}iframe.html?id=components-${name}&globals=a11y.manual:!true`;
+const story = (framework: string, name: string) => `${storybook(framework)}iframe.html?id=components-${name}&globals=a11y.manual:!true`;
 
 for (const part of Object.keys(components)) {
 	test(`editor: ${part} passes axe and fits a phone`, async ({ page }) => {

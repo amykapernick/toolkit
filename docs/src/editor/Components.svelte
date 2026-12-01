@@ -19,7 +19,7 @@
 		<label>Find a component <input type="search" bind:value={search} /></label>
 		<ul>
 			{#each listed as [name, variants] (name)}
-				<li><a href="#components-{name}" aria-current={current === name ? 'page' : undefined}>{name}{hasProblem(variants) ? ' (below AAA)' : ''}</a></li>
+				<li><a href="#components-{name}" aria-current={current === name ? 'page' : undefined}>{name}<span class="sr-only"> component</span>{hasProblem(variants) ? ' (below AAA)' : ''}</a></li>
 			{/each}
 		</ul>
 	</div>

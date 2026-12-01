@@ -10,4 +10,4 @@
 	});
 </script>
 
-<Story name="Default" />
+<Story name="Default">{#snippet template(args)}<ErrorSummary {...args} /><div class="tk-field"><label for="name">Name</label><input id="name" /></div>{/snippet}</Story>

@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
+import { credentials } from './auth.js';
 import { normalise } from './options.js';
 
 /** Screen sizes every page is tested at */
@@ -45,7 +46,9 @@ export const a11yConfig = (given = {}) => {
 			baseURL: options.baseURL,
 			// So axe can be added to pages with a Content-Security-Policy
 			bypassCSP: true,
-			trace: `retain-on-failure`,
+			httpCredentials: credentials(),
+			// A trace has the requests' headers, so the password too, and reports can be public
+			trace: credentials() ? `off` : `retain-on-failure`,
 			screenshot: `only-on-failure`,
 		},
 		projects: Object.entries(screens).map(([name, use]) => ({

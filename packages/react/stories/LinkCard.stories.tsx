@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 const meta = {
 	title: 'Components/LinkCard',
 	component: Component,
-	args: { href: '#gifts', title: 'Gift list', level: 2, children: <p>Three things left.</p> },
+	args: { href: '/gifts', title: 'Gift list', level: 2, children: <p>Three things left.</p> },
 } as Meta<typeof Component>;
 
 export default meta;

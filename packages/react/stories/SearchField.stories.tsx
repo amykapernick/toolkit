@@ -11,4 +11,4 @@ export default meta;
 type Story = StoryObj<typeof Component>;
 
 export const Default: Story = {};
-export const Results: Story = { args: { shortcut: 'k', results: [{ href: '#gifts', label: 'Gift list', detail: 'Page' }] } };
+export const Results: Story = { args: { shortcut: 'k', results: [{ href: '/gifts', label: 'Gift list', detail: 'Page' }] } };

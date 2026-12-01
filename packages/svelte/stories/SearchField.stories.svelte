@@ -11,4 +11,4 @@
 </script>
 
 <Story name="Default" />
-<Story name="Results" args={{ shortcut: 'k', results: [{ href: '#gifts', label: 'Gift list', detail: 'Page' }] }} />
+<Story name="Results" args={{ shortcut: 'k', results: [{ href: '/gifts', label: 'Gift list', detail: 'Page' }] }} />

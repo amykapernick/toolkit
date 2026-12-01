@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 const meta = {
 	title: 'Components/Breadcrumbs',
 	component: Component,
-	args: { items: [{ href: '#gifts', label: 'Gifts' }, { href: '#guests', label: 'Guests' }, { href: '#day', label: 'The day' }] },
+	args: { items: [{ href: '/gifts', label: 'Gifts' }, { href: '/guests', label: 'Guests' }, { href: '/day', label: 'The day' }] },
 } as Meta<typeof Component>;
 
 export default meta;

@@ -1,6 +1,8 @@
 // Registers every check as a Playwright test
 import { chromium, expect, test } from '@playwright/test';
 import pa11y from 'pa11y';
+import puppeteer from 'puppeteer';
+import { newPage } from './auth.js';
 import install from './browser.js';
 import { expectNoAxeViolations, expectNoIssues, gotoPage, isErrorPage, note } from './checks.js';
 import { hideText, measureContrast, thresholds } from './contrast.js';
@@ -65,18 +67,24 @@ const pa11yChecks = (pages, options) => {
 
 			test.setTimeout(pa11yOptions.timeout + 30_000);
 
-			const results = await pa11y(new URL(path, baseURL).href, {
-				...pa11yOptions,
-				viewport: { ...viewport, deviceScaleFactor, isMobile },
-				// The dev toolbar isn't part of the site
-				hideElements: [`head`, `astro-dev-toolbar`, ...exclude].join(`, `),
-				chromeLaunchConfig: {
-					// Playwright's Chromium, so pa11y needs no browser of its own. --no-sandbox matches how
-					// Playwright launches it (Ubuntu's AppArmor blocks Chrome's sandbox for unregistered binaries).
-					executablePath: chromium.executablePath(),
-					args: [`--no-sandbox`],
-				},
-			});
+			// Playwright's Chromium, so pa11y needs no browser of its own. --no-sandbox matches how
+			// Playwright launches it (Ubuntu's AppArmor blocks Chrome's sandbox for unregistered binaries).
+			const browser = await puppeteer.launch({ executablePath: chromium.executablePath(), args: [`--no-sandbox`] });
+			let results;
+
+			try {
+				results = await pa11y(new URL(path, baseURL).href, {
+					...pa11yOptions,
+					browser,
+					page: await newPage(browser),
+					viewport: { ...viewport, deviceScaleFactor, isMobile },
+					// The dev toolbar isn't part of the site
+					hideElements: [`head`, `astro-dev-toolbar`, ...exclude].join(`, `),
+				});
+			}
+			finally {
+				await browser.close();
+			}
 
 			await testInfo.attach(`pa11y.json`, { body: JSON.stringify(results.issues, null, `\t`), contentType: `application/json` });
 

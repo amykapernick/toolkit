@@ -5,7 +5,7 @@
 	const { Story } = defineMeta({
 		title: 'Components/SiteFooter',
 		component: SiteFooter,
-		args: { links: [{ href: '#gifts', label: 'Gifts' }, { href: '#guests', label: 'Guests' }, { href: '#day', label: 'The day' }] },
+		args: { links: [{ href: '/gifts', label: 'Gifts' }, { href: '/guests', label: 'Guests' }, { href: '/day', label: 'The day' }] },
 		argTypes: {},
 	});
 </script>
