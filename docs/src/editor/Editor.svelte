@@ -11,6 +11,8 @@
 
 	const views = { components: ['By component', Components], palette: ['Palette', Palette], colours: ['All colours', Colours], options: ['Settings', Settings] };
 
+	const { content = {}, picture = null } = $props();
+
 	let hash = $state('components');
 	let diff = $state('');
 	let logOpen = $state(false);
@@ -25,6 +27,7 @@
 	};
 
 	onMount(() => {
+		Object.assign(editor, { content, picture });
 		readHash();
 		editor.load();
 	});

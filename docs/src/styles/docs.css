@@ -125,7 +125,7 @@
 }
 
 .editor_bar a,
-.editor_split li > a {
+.editor_list li > a {
 	display: flex;
 	align-items: center;
 	min-height: 2.75rem;
@@ -138,7 +138,7 @@
 
 /* Plain controls, which Field styles for itself */
 .editor_bar select,
-.editor_split input[type='search'],
+.editor_list input,
 .docs_row input[type='search'] {
 	min-height: 2.75rem;
 	padding: 0.25rem 0.75rem;
@@ -170,7 +170,9 @@
 	@media (width < 50rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
 
+.editor_list {
 	& input {
 		width: 100%;
 	}
@@ -194,6 +196,16 @@
 	& > div {
 		padding: 1rem;
 		border: 1px solid var(--border);
+	}
+}
+
+/* Shown without hovering, with room for it */
+.editor_samples .tk-tooltip {
+	margin: 2.5rem 3rem 0;
+
+	& [role='tooltip'] {
+		visibility: visible;
+		opacity: 1;
 	}
 }
 
