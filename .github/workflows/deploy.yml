@@ -1,0 +1,43 @@
+# This repo's own: deploys the reference site, with previews of pull requests
+name: Deploy site
+on:
+  push:
+    branches: [prod]
+    paths: &paths
+      - "packages/**"
+      - "!packages/cli/**"
+      - "!packages/config/**"
+      - "docs/**"
+      - "package-lock.json"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/deploy-netlify.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  deploy:
+    # Once there's a site to deploy to. Forks don't get the token
+    if: vars.NETLIFY_SITE_ID && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'))
+    uses: ./.github/workflows/deploy-netlify.yml
+    with:
+      directory: docs/dist
+      filter: docs
+      production: ${{ github.ref == 'refs/heads/prod' }}
+    secrets:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+  password:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check it asks for the password
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' "$URL/")"
+          if [ "$status" != 401 ]; then echo "::error::$URL gave $status, not 401"; exit 1; fi

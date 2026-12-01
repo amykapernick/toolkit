@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import password from '../../netlify/edge-functions/password.js';
+import password from '../netlify/edge-functions/password.js';
 
 const ask = (header, saved = `pâss:word`) => {
 	vi.stubGlobal(`Netlify`, { env: { get: () => saved } });

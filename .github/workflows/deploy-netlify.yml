@@ -1,8 +1,13 @@
+# Builds here and only sends Netlify the result, so it uses none of Netlify's build minutes
 name: Deploy to Netlify
 on:
   workflow_call:
     inputs:
       directory: { type: string, default: dist }
+      filter:
+        description: Which workspace is the site, in a repo with several. Its netlify folder has to be in there too
+        type: string
+        default: ""
       production: { type: boolean, default: false }
     secrets:
       NETLIFY_AUTH_TOKEN: { required: true }
@@ -38,9 +43,13 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           DIRECTORY: ${{ inputs.directory }}
+          FILTER: ${{ inputs.filter }}
           PRODUCTION: ${{ inputs.production }}
         run: |
           args=(deploy --no-build --json --dir "$DIRECTORY")
+          if [ -n "$FILTER" ]; then args+=(--filter "$FILTER"); fi
           if [ "$PRODUCTION" = true ]; then args+=(--prod); fi
-          npx --yes netlify-cli "${args[@]}" > deploy.json
-          echo "url=$(jq -r .deploy_url deploy.json)" >> "$GITHUB_OUTPUT"
+          npx --yes netlify-cli@27 "${args[@]}" > deploy.json
+          url="$(jq -r '.url // .deploy_url' deploy.json)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
