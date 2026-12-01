@@ -211,8 +211,12 @@ Open one with state, or with no JavaScript:
 
 ## Hosting the site
 
-`netlify.toml` builds it on Netlify, where `netlify/edge-functions/password.js` asks for a password. Set it as
-`SITE_PASSWORD` in the project's environment variables; nothing is shown until it is.
+The `deploy` workflow builds the site and sends it to Netlify, where `docs/netlify/edge-functions/password.js` asks
+for a password. Pull requests get a preview. To set it up, make a Netlify project that isn't linked to the repo, then:
+
+- In Netlify's environment variables, `SITE_PASSWORD`. Nothing is shown until it's set
+- In GitHub's Actions variables, `NETLIFY_SITE_ID`. Nothing is deployed until it's set
+- In GitHub's Actions secrets, `NETLIFY_AUTH_TOKEN`
 
 ## Installing
 
