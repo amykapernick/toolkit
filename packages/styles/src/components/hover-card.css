@@ -1,0 +1,15 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-tooltip .tk-hover_card {
+		padding: 1em;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+		box-shadow: var(--shadow_popover);
+		color: var(--text_primary);
+		font-size: 1em;
+	}
+}

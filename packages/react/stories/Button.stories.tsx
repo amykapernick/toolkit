@@ -17,5 +17,6 @@ export const Text: Story = { args: { variant: `text` } };
 export const Success: Story = { args: { tone: `success` } };
 export const Warning: Story = { args: { tone: `warning` } };
 export const Danger: Story = { args: { tone: `danger` } };
+export const Busy: Story = { args: { busy: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Link: Story = { args: { href: `#`, children: `Read more` } };

@@ -1,0 +1,38 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-progress {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 0.25em 1em;
+
+		& label {
+			font-weight: 700;
+		}
+
+		& progress {
+			grid-column: 1 / -1;
+			width: 100%;
+		}
+
+		&[data-variant='circle'] {
+			grid-template-columns: auto 1fr;
+
+			& > span {
+				display: grid;
+				place-items: center;
+				width: 4rem;
+				height: 4rem;
+				border-radius: 50%;
+				background:
+					radial-gradient(closest-side, var(--surface_bg) 78%, transparent 80%),
+					conic-gradient(var(--primary_ink) var(--progress), var(--border) 0);
+				font-weight: 700;
+				font-variant-numeric: tabular-nums;
+			}
+		}
+	}
+}

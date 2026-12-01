@@ -4,11 +4,18 @@ import '@amykapernick/tokens/css';
 import '@amykapernick/styles/index.css';
 import '../styles/docs.css';
 import { flavours } from '@amykapernick/tokens';
-import { ThemeScript } from '@amykapernick/astro';
+import { SiteHeader, SkipLink, ThemeScript } from '@amykapernick/astro';
 
 const { title, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, ``) || `/`;
-const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Flavour editor`], [`/content`, `Content`], [`/accessibility`, `Accessibility`], [`/reference`, `Reference`]];
+const links = [
+	{ href: `/`, label: `Flavours` },
+	{ href: `/components`, label: `Components` },
+	{ href: `/editor`, label: `Flavour editor` },
+	{ href: `/content`, label: `Content` },
+	{ href: `/accessibility`, label: `Accessibility` },
+	{ href: `/reference`, label: `Reference` },
+];
 ---
 
 <!doctype html>
@@ -27,10 +34,8 @@ const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Fl
 	</script>
 	</head>
 	<body>
-		<header class="docs_header">
-			<nav>
-				{links.map(([href, label]) => <a href={href} aria-current={path === href ? `page` : undefined}>{label}</a>)}
-			</nav>
+		<SkipLink />
+		<SiteHeader name="Toolkit" links={links} current={path}>
 			{/* The editor has its own, and two would make it easy to edit the wrong flavour */}
 			{!wide && (
 				<div class="docs_controls">
@@ -44,8 +49,8 @@ const links = [[`/`, `Flavours`], [`/components`, `Components`], [`/editor`, `Fl
 					</div>
 				</div>
 			)}
-		</header>
-		<main class:list={{ 'docs_main': !wide }}><slot /></main>
+		</SiteHeader>
+		<main id="main" class:list={{ 'docs_main': !wide }}><slot /></main>
 		<script>
 			import { setTheme } from '@amykapernick/utils';
 

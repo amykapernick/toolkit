@@ -45,7 +45,7 @@
 		</select>
 	</label>
 	<SegmentedToggle legend="Theme" options={[...THEMES, 'all'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} bind:value={editor.theme} />
-	<ul>
+	<ul class="tk-segmented_options">
 		{#each Object.entries(views) as [id, [label]] (id)}
 			<li><a href="#{id}" aria-current={view === id ? 'page' : undefined}>{label}</a></li>
 		{/each}

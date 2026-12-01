@@ -13,17 +13,22 @@
 		flex-wrap: wrap;
 		width: max-content;
 		max-width: 100%;
+		margin: 0;
+		padding: 0;
 		overflow: hidden;
 		border: 1px solid var(--primary_ink);
 		border-radius: var(--radius);
 		background: var(--surface_bg);
+		list-style: none;
 
-		& label {
+		/* Links, for switching between views that have an address */
+		& :is(label, a) {
 			display: flex;
 			align-items: center;
 			min-height: 2.75rem;
 			padding: 0.5em 1em;
 			color: var(--primary_ink);
+			text-decoration: none;
 			cursor: pointer;
 
 			&:hover {
@@ -31,17 +36,17 @@
 			}
 		}
 
-		& input:checked + label {
+		& :is(input:checked + label, a[aria-current]) {
 			background: var(--primary);
 			color: var(--primary_text);
 		}
 
-		& input:focus-visible + label {
+		& :is(input:focus-visible + label, a:focus-visible) {
 			outline: 3px solid var(--focus);
 			outline-offset: -5px;
 		}
 
-		& input:checked:focus-visible + label {
+		& :is(input:checked:focus-visible + label, a[aria-current]:focus-visible) {
 			outline-color: var(--primary_text);
 		}
 	}
@@ -49,7 +54,7 @@
 	/* Forced colours drop backgrounds, which is all that marks the chosen option */
 
 	@media (forced-colors: active) {
-		.tk-segmented_options input:checked + label {
+		.tk-segmented_options :is(input:checked + label, a[aria-current]) {
 			forced-color-adjust: none;
 			background: Highlight;
 			color: HighlightText;

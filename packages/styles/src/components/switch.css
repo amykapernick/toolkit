@@ -1,0 +1,47 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-switch input {
+		appearance: none;
+		position: relative;
+		width: 2.75rem;
+		height: 1.5rem;
+		border: 2px solid var(--input_border);
+		border-radius: 1rem;
+		background: var(--surface_bg);
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			position: absolute;
+			width: 1rem;
+			height: 1rem;
+			transition: transform 0.15s ease;
+			border-radius: 50%;
+			background: var(--input_border);
+			inset: 0.125rem auto auto 0.125rem;
+		}
+
+		&:checked {
+			border-color: var(--primary_ink);
+			background: var(--primary_ink);
+
+			&::before {
+				transform: translateX(1.25rem);
+				background: var(--surface_bg);
+			}
+		}
+
+		/* Backgrounds are dropped, so use the browser's own */
+
+		@media (forced-colors: active) {
+			appearance: auto;
+
+			&::before {
+				content: none;
+			}
+		}
+	}
+}

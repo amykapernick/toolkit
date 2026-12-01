@@ -1,0 +1,48 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-steps {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0 0 1em;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+		gap: 0.5em 1.5em;
+
+		& li {
+			display: flex;
+			align-items: center;
+			color: var(--text_secondary);
+			counter-increment: step;
+			gap: 0.5em;
+
+			&::before {
+				content: counter(step);
+				display: grid;
+				place-items: center;
+				width: 2em;
+				height: 2em;
+				border: 2px solid var(--input_border);
+				border-radius: 50%;
+			}
+		}
+
+		& [data-done]::before {
+			content: '✓' / '';
+		}
+
+		& [aria-current] {
+			color: var(--text_primary);
+			font-weight: 700;
+
+			&::before {
+				border-color: var(--primary);
+				background: var(--primary);
+				color: var(--primary_text);
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-tree {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		& .tk-tree {
+			margin-left: 0.5em;
+			padding-left: 1em;
+			border-left: 1px solid var(--border);
+		}
+
+		& details {
+			margin: 0;
+		}
+
+		& li > :is(a, span) {
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+	}
+}

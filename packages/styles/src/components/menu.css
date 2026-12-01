@@ -1,0 +1,44 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-menu {
+		min-width: 10rem;
+		padding: 0.25em;
+		border: var(--border_width) solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+		box-shadow: var(--shadow_popover);
+		color: var(--text_primary);
+		list-style: none;
+
+		& :is(a, button) {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			min-height: 2.75rem;
+			padding: 0.25em 0.75em;
+			border: 0;
+			background: none;
+			color: inherit;
+			font: inherit;
+			text-align: left;
+			text-decoration: none;
+			cursor: pointer;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+
+		/* Next to its button. Otherwise in the middle of the screen, where browsers put popovers */
+
+		@supports (position-area: block-end span-inline-end) {
+			margin: 0.25em 0;
+			inset: auto;
+			position-area: block-end span-inline-end;
+			position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+		}
+	}
+}

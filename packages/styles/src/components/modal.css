@@ -11,6 +11,24 @@
 		box-shadow: var(--shadow_popover);
 		color: var(--text_primary);
 
+		/* TODO: review the drawer's styles */
+		&[data-side] {
+			width: min(24rem, 100% - 3rem);
+			max-width: none;
+			height: 100dvh;
+			max-height: none;
+			margin-block: 0;
+			border-radius: 0;
+		}
+
+		&[data-side='left'] {
+			margin-left: 0;
+		}
+
+		&[data-side='right'] {
+			margin-right: 0;
+		}
+
 		&::backdrop {
 			background: rgb(0 0 0 / 60%);
 		}

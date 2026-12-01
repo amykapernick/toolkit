@@ -1,0 +1,52 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-choices {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		& legend {
+			padding: 0;
+			font-weight: 700;
+		}
+
+		& label {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			margin: 0.25em 0.25em 0 0;
+			padding: 0.25em 1em;
+			border: 1px solid var(--input_border);
+			border-radius: 2em;
+			background: var(--surface_bg);
+			color: var(--text_primary);
+			font-weight: 600;
+			cursor: pointer;
+			gap: 0.4em;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+
+		& input:checked + label {
+			border-color: var(--primary);
+			background: var(--primary);
+			color: var(--primary_text);
+
+			/* Not by colour alone */
+			&::before {
+				content: '✓' / '';
+			}
+		}
+
+		& input:focus-visible + label {
+			outline: 3px solid var(--focus);
+			outline-offset: 2px;
+		}
+	}
+}

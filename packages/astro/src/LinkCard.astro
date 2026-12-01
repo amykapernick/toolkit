@@ -1,0 +1,12 @@
+---
+// All of it can be pressed, but only the title is the link
+import Card from './Card.astro';
+
+const { href, title, level = 3, tag = `div`, current = false } = Astro.props;
+const Heading = `h${level}`;
+---
+
+<Card tag={tag} class="tk-link_card">
+	<Heading><a href={href} aria-current={current ? `true` : undefined}>{title}</a></Heading>
+	<slot />
+</Card>

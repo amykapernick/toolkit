@@ -6,9 +6,11 @@
 	import Button from './Button.svelte';
 
 	const uid = $props.id();
-	let { id = uid, open = $bindable(false), title, children, actions }: {
+	let { id = uid, open = $bindable(false), side, title, children, actions }: {
 		id?: string;
 		open?: boolean;
+		/** Makes it a drawer */
+		side?: 'left' | 'right';
 		title: string;
 		children: Snippet;
 		actions?: Snippet;
@@ -27,6 +29,7 @@
 	bind:this={dialog}
 	{id}
 	class="tk-modal"
+	data-side={side}
 	closedby="any"
 	aria-labelledby="{id}-title"
 	ontoggle={(event) => {

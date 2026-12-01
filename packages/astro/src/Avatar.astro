@@ -1,0 +1,10 @@
+---
+import { initials } from '@amykapernick/utils';
+
+// `decorative` is for when the name is next to it
+const { name, src, decorative = false } = Astro.props;
+---
+
+<span class="tk-avatar">
+	{src ? <img src={src} alt={decorative ? `` : name} /> : <><span aria-hidden="true">{initials(name)}</span>{!decorative && <span class="sr-only">{name}</span>}</>}
+</span>

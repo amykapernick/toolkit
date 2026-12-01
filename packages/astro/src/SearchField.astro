@@ -1,0 +1,16 @@
+---
+// Sends the search to `action`
+import Button from './Button.astro';
+
+const { id = `search`, label = `Search`, name = `q`, value, action } = Astro.props;
+---
+
+<search class="tk-search">
+	<form action={action}>
+		<div class="tk-field">
+			<label for={id}>{label}</label>
+			<input id={id} type="search" name={name} value={value} />
+		</div>
+		<Button type="submit">Search</Button>
+	</form>
+</search>

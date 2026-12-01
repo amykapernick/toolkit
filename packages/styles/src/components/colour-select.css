@@ -1,0 +1,19 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-colour_select {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 0.5em;
+
+		& > span {
+			width: 2.75rem;
+			height: 2.75rem;
+			border: 1px solid var(--input_border);
+			border-radius: var(--radius);
+		}
+	}
+}

@@ -1,0 +1,31 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-site_footer {
+		padding: 2em 1em;
+		border-top: 1px solid var(--border);
+		background: var(--raised_bg);
+		color: var(--text_primary);
+
+		& ul {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			gap: 0 1.5em;
+		}
+
+		& li a {
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+
+		& > :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

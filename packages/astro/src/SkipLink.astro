@@ -1,0 +1,6 @@
+---
+// First on the page. `href` is the id of `<main>`
+const { href = `#main`, label = `Skip to content` } = Astro.props;
+---
+
+<a class="tk-skip" href={href}>{label}</a>

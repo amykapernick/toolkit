@@ -1,0 +1,10 @@
+---
+// `current` is a position, from 0
+const { label = `Progress`, steps, current } = Astro.props;
+---
+
+<ol class="tk-steps" aria-label={label}>
+	{steps.map((step, index) => (
+		<li data-done={index < current ? `` : undefined} aria-current={index === current ? `step` : undefined}><span>{index < current && <span class="sr-only">Done: </span>}{step}</span></li>
+	))}
+</ol>

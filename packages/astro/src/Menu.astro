@@ -1,0 +1,9 @@
+---
+// Links only, as there's no JavaScript. The browser does Escape, pressing outside and focus
+import Button from './Button.astro';
+
+const { id, label, items } = Astro.props;
+---
+
+<Button variant="secondary" popovertarget={id}>{label}</Button>
+<ul id={id} class="tk-menu" popover="auto">{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>

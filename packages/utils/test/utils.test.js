@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { createSlugger, errorText, fillPlaceholders, formatCurrency, formatDuration, getTheme, nextIndex, pageNumbers, slugify } from '../src/index.ts';
+import { createSlugger, errorText, fillPlaceholders, formatCurrency, formatDuration, getTheme, initials, nextIndex, nextSort, pageNumbers, percent, slugify, sortRows } from '../src/index.ts';
 
 describe(`format`, () => {
 	it(`formats money and durations`, () => {
@@ -47,3 +47,26 @@ describe(`theme`, () => {
 	afterEach(() => { delete globalThis.window; });
 	it(`falls back to light on the server`, () => expect(getTheme()).toBe(`light`));
 });
+
+describe(`tables`, () => {
+	const rows = [{ name: `b`, cost: `$10` }, { name: `a`, cost: `$9` }];
+
+	it(`sorts without changing the original`, () => {
+		expect(sortRows(rows, { key: `name`, direction: `ascending` }).map(({ name }) => name)).toEqual([`a`, `b`]);
+		expect(sortRows(rows, { key: `cost`, direction: `descending` }).map(({ cost }) => cost)).toEqual([`$10`, `$9`]);
+		expect(sortRows([{ n: 10 }, { n: -2 }, { n: 1.5 }], { key: `n`, direction: `ascending` }).map(({ n }) => n)).toEqual([-2, 1.5, 10]);
+		expect(rows[0].name).toBe(`b`);
+		expect(sortRows(rows, null)).toBe(rows);
+	});
+
+	it(`goes ascending, then descending`, () => {
+		const first = nextSort(`name`);
+		expect(first.direction).toBe(`ascending`);
+		expect(nextSort(`name`, first).direction).toBe(`descending`);
+		expect(nextSort(`cost`, first).direction).toBe(`ascending`);
+	});
+});
+
+it.each([[`Alex Lee`, `AL`], [`alex`, `A`], [`Alex de la Lee`, `AL`], [` `, ``]])(`initials of "%s"`, (name, expected) => expect(initials(name)).toBe(expected));
+
+it.each([[3, 5, 60], [9, 5, 100], [-1, 5, 0], [1, 0, 0]])(`%d of %d is %d%%`, (value, max, expected) => expect(percent(value, max)).toBe(expected));

@@ -1,0 +1,8 @@
+---
+// The last one is the current page
+const { label = `Breadcrumbs`, items } = Astro.props;
+---
+
+<nav class="tk-breadcrumbs" aria-label={label}>
+	<ol>{items.map((item, index) => <li><a href={item.href} aria-current={index === items.length - 1 ? `page` : undefined}>{item.label}</a></li>)}</ol>
+</nav>

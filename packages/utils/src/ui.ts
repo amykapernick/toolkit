@@ -16,3 +16,31 @@ export const pageNumbers = (current: number, total: number): (number | null)[] =
 	const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
 	return sorted.flatMap((page, i) => (i > 0 && page - sorted[i - 1] > 1 ? [null, page] : [page]));
 };
+
+export type Sort = { key: string; direction: `ascending` | `descending` };
+
+/** A sorted copy, with numbers in strings in number order. The same list if there's no sort */
+export const sortRows = <Row extends Record<string, unknown>>(rows: Row[], sort?: Sort | null): Row[] => {
+	if (!sort) return rows;
+	const order = sort.direction === `ascending` ? 1 : -1;
+	const value = (row: Row) => row[sort.key];
+	return rows.toSorted((a, b) => {
+		const [first, second] = [value(a), value(b)];
+		if (typeof first === `number` && typeof second === `number`) return (first - second) * order;
+		return String(first ?? ``).localeCompare(String(second ?? ``), undefined, { numeric: true }) * order;
+	});
+};
+
+/** The sort after pressing a column's heading: ascending, then the other way */
+export const nextSort = (key: string, sort?: Sort | null): Sort =>
+	({ key, direction: sort?.key === key && sort.direction === `ascending` ? `descending` : `ascending` });
+
+/** "Alex Lee" is AL, "Alex" is A */
+export const initials = (name: string): string => {
+	const words = name.trim().split(/\s+/);
+	const letters = words.length > 1 ? [words[0], words.at(-1) ?? ``] : words;
+	return letters.map((word) => [...word][0] ?? ``).join(``).toUpperCase();
+};
+
+/** A whole percentage, from 0 to 100 */
+export const percent = (value: number, max = 100): number => (max > 0 ? Math.round(Math.min(1, Math.max(0, value / max)) * 100) : 0);
