@@ -88,6 +88,75 @@
 		font-family: var(--font_code);
 	}
 
+	/* TODO: review these styles for written content. Filled in without a design to follow, up to the images */
+	blockquote {
+		margin: 0 0 1em;
+		padding-left: 1em;
+		border-left: 0.25em solid var(--primary_ink);
+
+		& > :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	dl {
+		margin: 0 0 1em;
+	}
+
+	dt {
+		font-weight: 700;
+	}
+
+	dd {
+		margin: 0 0 0.5em;
+	}
+
+	figure {
+		margin: 0 0 1em;
+	}
+
+	figcaption {
+		margin-top: 0.25em;
+		color: var(--text_secondary);
+		font-size: 0.875em;
+	}
+
+	hr {
+		margin: 2em 0;
+		border: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	kbd {
+		padding: 0.1em 0.4em;
+		border: 1px solid var(--input_border);
+		border-radius: 0.3em;
+		background: var(--surface_bg);
+		color: var(--text_primary);
+		font-family: var(--font_code);
+		font-size: 0.875em;
+	}
+
+	mark {
+		background: var(--accent_fill);
+		color: var(--accent_text);
+	}
+
+	details {
+		margin: 0 0 1em;
+	}
+
+	summary {
+		align-content: center;
+		min-height: 2.75rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	progress {
+		accent-color: var(--primary);
+	}
+
 	img {
 		max-width: 100%;
 		height: auto;

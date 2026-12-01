@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import pa11y from 'pa11y';
 import puppeteer from 'puppeteer';
+import { newPage, siteFetch } from './auth.js';
 import { pa11yDefaults } from './options.js';
 
 /**
@@ -17,7 +18,7 @@ const lookName = (look) => Object.values(look).join(` `);
  */
 export const storybookTargets = async ({ url, name = `Storybook`, looks = [{}] }) => {
 	const base = url.endsWith(`/`) ? url : `${url}/`;
-	const response = await fetch(new URL(`index.json`, base));
+	const response = await siteFetch(new URL(`index.json`, base));
 	if (!response.ok) throw new Error(`${base}index.json gave ${response.status}`);
 	const { entries } = await response.json();
 	return Object.values(entries).filter(({ type }) => type === `story`).flatMap((story) => looks.map((look) => {
@@ -39,7 +40,7 @@ export const storybookTargets = async ({ url, name = `Storybook`, looks = [{}] }
  * @returns {Promise<Target[]>}
  */
 export const exampleTargets = async ({ url, list, name = `Examples`, looks = [{}] }) => {
-	const response = await fetch(new URL(list, url));
+	const response = await siteFetch(new URL(list, url));
 	if (!response.ok) throw new Error(`${new URL(list, url)} gave ${response.status}`);
 	return (await response.json()).flatMap((example) => looks.map((look) => {
 		const address = new URL(example.path, url);
@@ -73,23 +74,33 @@ export const runPa11y = async (targets, { level = `AA`, ignore = [], timeout = 3
 	try {
 		for (const target of targets) {
 			const result = { ...target, issues: [], failed: null };
-			try {
-				const { issues } = await pa11y(target.url, {
-					browser,
-					standard: `WCAG2${level}`,
-					runners: [`axe`, `htmlcs`],
-					includeWarnings: true,
-					timeout,
-					ignore: [...pa11yDefaults.ignore, ...ignore],
-					...(target.root && {
-						rootElement: target.root,
-						actions: [`wait for element ${target.root} > * to be added`],
-					}),
-				});
-				result.issues = issues.map(toIssue);
-			}
-			catch (error) {
-				result.failed = error.message;
+			// Again if it couldn't be loaded, as a deployed site sometimes can't. Issues found are never retried
+			for (let attempt = 0; attempt < 2; attempt++) {
+				result.failed = null;
+				const page = await newPage(browser);
+				try {
+					const { issues } = await pa11y(target.url, {
+						browser,
+						page,
+						standard: `WCAG2${level}`,
+						runners: [`axe`, `htmlcs`],
+						includeWarnings: true,
+						timeout,
+						ignore: [...pa11yDefaults.ignore, ...ignore],
+						...(target.root && {
+							rootElement: target.root,
+							actions: [`wait for element ${target.root} > * to be added`],
+						}),
+					});
+					result.issues = issues.map(toIssue);
+				}
+				catch (error) {
+					result.failed = error.message;
+				}
+				finally {
+					await page.close();
+				}
+				if (!result.failed) break;
 			}
 			results.push(result);
 			onResult(result);

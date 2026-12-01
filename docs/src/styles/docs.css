@@ -1,28 +1,5 @@
-.docs_header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: end;
-	justify-content: space-between;
-	padding: 1rem max(1rem, calc(50vw - 36rem));
-	border-bottom: 1px solid var(--border);
-	gap: 1rem 2rem;
-
-	& nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-
-		& a {
-			display: flex;
-			align-items: center;
-			min-height: 2.75rem;
-
-			&[aria-current='page'] {
-				font-weight: 700;
-				text-decoration: none;
-			}
-		}
-	}
+.tk-site_header:has(+ main) {
+	padding-inline: max(1rem, calc(50vw - 36rem));
 }
 
 .docs_controls {
@@ -89,6 +66,14 @@
 	font-size: 2rem;
 }
 
+/* So what has focus isn't under the editor's bar, which can be two lines */
+
+@media (width >= 60rem) {
+	html:has(.editor_bar) {
+		scroll-padding-top: 6rem;
+	}
+}
+
 .editor_bar {
 	display: flex;
 	position: sticky;
@@ -113,19 +98,11 @@
 	}
 
 	& ul {
-		display: flex;
-		flex: 1;
-		flex-wrap: wrap;
-		justify-content: center;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		gap: 1rem;
+		margin-inline: auto;
 	}
 }
 
-.editor_bar a,
-.editor_split li > a {
+.editor_list li > a {
 	display: flex;
 	align-items: center;
 	min-height: 2.75rem;
@@ -138,7 +115,7 @@
 
 /* Plain controls, which Field styles for itself */
 .editor_bar select,
-.editor_split input[type='search'],
+.editor_list input,
 .docs_row input[type='search'] {
 	min-height: 2.75rem;
 	padding: 0.25rem 0.75rem;
@@ -170,7 +147,9 @@
 	@media (width < 50rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
 
+.editor_list {
 	& input {
 		width: 100%;
 	}
@@ -194,6 +173,32 @@
 	& > div {
 		padding: 1rem;
 		border: 1px solid var(--border);
+	}
+}
+
+/* Shown without focus */
+.editor_samples .tk-skip {
+	position: static;
+	transform: none;
+	opacity: 1;
+}
+
+.editor_samples .tk-status[data-toast] {
+	position: static;
+	width: auto;
+}
+
+/* Shown without hovering, with room for it */
+.editor_samples .tk-tooltip {
+	margin: 2.5rem 3rem 0;
+
+	&:has(.tk-hover_card) {
+		margin-top: 7rem;
+	}
+
+	& :is([role='tooltip'], .tk-hover_card) {
+		visibility: visible;
+		opacity: 1;
 	}
 }
 
@@ -256,13 +261,6 @@
 		width: 100%;
 		height: 2.75rem;
 	}
-}
-
-summary {
-	align-content: center;
-	min-height: 2.75rem;
-	font-weight: 700;
-	cursor: pointer;
 }
 
 .tk-modal h3 {

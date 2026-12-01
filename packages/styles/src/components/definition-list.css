@@ -1,0 +1,48 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-list {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		margin: 0 0 1em;
+		gap: 0.25em 1em;
+
+		& > div {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+
+		& dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		&[data-variant='stats'] {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			gap: 1em;
+
+			& > div {
+				display: flex;
+				grid-column: auto;
+				flex-direction: column;
+				padding: 1em;
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				background: var(--surface_bg);
+			}
+
+			& dt {
+				color: var(--text_secondary);
+				font-weight: 400;
+			}
+
+			& dd {
+				font-size: 1.5em;
+				font-weight: 700;
+			}
+		}
+	}
+}

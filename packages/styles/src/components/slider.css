@@ -1,0 +1,24 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-slider {
+		display: flex;
+		align-items: center;
+		gap: 0.75em;
+
+		& input[type='range'] {
+			flex: 1;
+			width: auto;
+			min-width: 0;
+			padding: 0;
+			border: 0;
+			background: none;
+		}
+
+		& input[type='number'] {
+			width: 6rem;
+		}
+	}
+}

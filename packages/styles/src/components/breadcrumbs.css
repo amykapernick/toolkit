@@ -1,0 +1,36 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-breadcrumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0 0 1em;
+		padding: 0;
+		list-style: none;
+		gap: 0 0.5em;
+
+		& li {
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
+
+		& + li::before {
+			content: '/' / '';
+			color: var(--text_secondary);
+		}
+		}
+
+		& a {
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+
+		& [aria-current] {
+			color: var(--text_primary);
+			text-decoration: none;
+		}
+	}
+}

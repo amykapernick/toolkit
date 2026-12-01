@@ -4,9 +4,10 @@
 	import type { Snippet } from 'svelte';
 
 	type Control = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: 'true' };
-	const { label, help, error, children }: { label: string; help?: string; error?: string | null; children: Snippet<[Control]> } = $props();
+	const { id: ownId, label, help, error, children }: { id?: string; label: string; help?: string; error?: string | null; children: Snippet<[Control]> } = $props();
 
-	const id = $props.id();
+	const uid = $props.id();
+	const id = $derived(ownId ?? uid);
 	const describedBy = $derived([help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ') || undefined);
 </script>
 

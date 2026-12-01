@@ -1,0 +1,49 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+
+	/* Always on the page, so screen readers announce what's put in it. Only looks like anything with a message */
+	.tk-status[data-tone] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5em 1em;
+		border: 1px solid var(--info_ink);
+		border-radius: var(--radius);
+		background: var(--info_bg);
+		color: var(--text_primary);
+		gap: 0.5em 1em;
+
+		&[data-tone='success'] {
+			border-color: var(--success_ink);
+			background: var(--success_bg);
+		}
+
+		&[data-tone='warning'] {
+			border-color: var(--warning_ink);
+			background: var(--warning_bg);
+		}
+
+		&[data-tone='error'] {
+			border-color: var(--error_ink);
+			background: var(--error_bg);
+		}
+
+		/* The ghost button's own colour isn't AAA on these backgrounds */
+		& .tk-button {
+			color: inherit;
+		}
+
+		&[data-toast] {
+			position: fixed;
+			z-index: 5;
+			right: 1rem;
+			bottom: 1rem;
+			width: min(24rem, 100% - 2rem);
+			box-shadow: var(--shadow_popover);
+		}
+	}
+}

@@ -1,0 +1,12 @@
+---
+// Nested lists that open and close, with each item in the normal tab order
+const { items } = Astro.props;
+---
+
+<ul class="tk-tree">
+	{items.map((item) => (
+		<li>
+			{item.children ? <details open={item.open}><summary>{item.label}</summary><Astro.self items={item.children} /></details> : item.href === undefined ? <span>{item.label}</span> : <a href={item.href}>{item.label}</a>}
+		</li>
+	))}
+</ul>

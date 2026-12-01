@@ -88,8 +88,8 @@ test(`flavour editor edits, undoes and refuses bad values`, async ({ page }) => 
 test(`flavour editor's tabs and filters work`, async ({ page }) => {
 	await page.goto(`/editor/`);
 	await page.getByRole(`searchbox`, { name: `Find a component` }).fill(`dang`);
-	await expect(page.getByRole(`link`, { name: `button`, exact: true })).toBeVisible();
-	await expect(page.getByRole(`link`, { name: `tabs`, exact: true })).toBeHidden();
+	await expect(page.getByRole(`link`, { name: `button component`, exact: true })).toBeVisible();
+	await expect(page.getByRole(`link`, { name: `tabs component`, exact: true })).toBeHidden();
 	await page.getByRole(`link`, { name: `All colours` }).click();
 	await page.getByRole(`searchbox`, { name: `Filter` }).fill(`error ink`);
 	await expect(page.locator(`tbody tr`)).toHaveCount(1);

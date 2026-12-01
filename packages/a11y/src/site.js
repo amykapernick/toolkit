@@ -1,5 +1,6 @@
 // Which pages to test: the sitemap, plus anything linked from it or the home page.
 // PAGES=/,/contact/ tests just those; ALL_PAGES=1 turns sampling off.
+import { siteFetch } from './auth.js';
 
 const maxPages = 500;
 const concurrency = 6;
@@ -49,7 +50,7 @@ const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) =>
  */
 export const sitemap = async (base) => {
 	const get = async (url) => {
-		const res = await fetch(new URL(url, base)).catch(() => null);
+		const res = await siteFetch(new URL(url, base)).catch(() => null);
 
 		return res?.ok && /xml/.test(res.headers.get(`content-type`) ?? ``) ? res.text() : ``;
 	};
@@ -71,12 +72,13 @@ export const crawl = async (base) => {
 		let res;
 
 		try {
-			res = await fetch(new URL(path, base), { redirect: `follow` });
+			res = await siteFetch(new URL(path, base), { redirect: `follow` });
 		}
 		catch (error) {
 			throw new Error(`[a11y] Couldn't reach ${base}: start the dev server or set BASE_URL`, { cause: error });
 		}
 
+		if (res.status === 401) throw new Error(`[a11y] ${base} asks for a password: set SITE_PASSWORD, or check it's right`);
 		if (!res.ok || !res.headers.get(`content-type`)?.includes(`text/html`)) return;
 		// Redirected somewhere else entirely
 		if (new URL(res.url).origin !== origin) return;

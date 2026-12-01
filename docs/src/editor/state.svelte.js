@@ -13,6 +13,9 @@ class Editor {
 	history = $state([]);
 	/** The token being edited: { token, name, theme } */
 	picking = $state(null);
+	/** For the samples: content.md as HTML, by heading, and a picture */
+	content = $state.raw({});
+	picture = $state.raw(null);
 	#saved = built;
 	#queue = Promise.resolve();
 

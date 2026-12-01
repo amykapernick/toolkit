@@ -30,12 +30,12 @@
 		cursor: pointer;
 		gap: 0.5em;
 
-		&:hover:not(:disabled) {
+		&:hover:not(:disabled, [aria-disabled='true']) {
 			background: var(--surface_bg);
 			color: var(--button_ink);
 		}
 
-		&:disabled {
+		&:is(:disabled, [aria-disabled='true']) {
 			opacity: 0.55;
 			cursor: not-allowed;
 		}

@@ -1,0 +1,9 @@
+---
+// Ones with the same `name` open one at a time
+const { summary, name, open = false } = Astro.props;
+---
+
+<details class="tk-details" name={name} open={open}>
+	<summary>{summary}</summary>
+	<slot />
+</details>

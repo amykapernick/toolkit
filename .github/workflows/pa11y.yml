@@ -7,7 +7,15 @@ on:
         description: Builds what's tested, like npm run build-storybook
         type: string
         default: npm run build --if-present
+      url:
+        description: A deployed site to test, as BASE_URL. Leave out to build and test a local one
+        type: string
+        default: ""
       node-version: { type: string, default: "24" }
+    secrets:
+      SITE_PASSWORD:
+        description: If the deployed site asks for one
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -29,9 +37,13 @@ jobs:
           else
             git worktree add --orphan -b a11y-dashboard a11y-dashboard
           fi
-      - run: ${{ inputs.build }}
+      - if: inputs.url == ''
+        run: ${{ inputs.build }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:pa11y
+        env:
+          BASE_URL: ${{ inputs.url }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
       - name: Save the dashboard
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         working-directory: a11y-dashboard

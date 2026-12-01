@@ -1,0 +1,25 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-details {
+		margin: 0;
+		padding: 0 1em;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface_bg);
+
+		& + .tk-details {
+			margin-top: 0.5em;
+		}
+
+		&[open] {
+			padding-bottom: 1em;
+		}
+
+		& > :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

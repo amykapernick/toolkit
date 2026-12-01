@@ -8,6 +8,7 @@
 - WCAG 2.2 AA is the minimum, AAA wherever possible. Don't lower a test to make it pass.
 - Modals are native `<dialog>`. Use browser features (`closedby`, `command`/`commandfor`) before JavaScript.
 - A new or changed component needs its Svelte and React versions and a story in each. Static ones get an Astro version too, with examples in `docs/src/examples`.
+- Every component, and everything markdown can write, is in the flavour editor: list it in `packages/tokens/src/components.js` and add it to `docs/src/editor/Sample.svelte` (or `content.md`). Tests check.
 - Nothing copied from work or client repos (`~/makerx`, `~/web`). Ideas are fine, code isn't.
 - Comments don't say which project code came from.
 - Run a second dev server with `astro dev --ignore-lock --port <n>`. `astro dev stop` stops whichever is running, including the user's.

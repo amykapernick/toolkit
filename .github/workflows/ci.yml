@@ -1,4 +1,5 @@
-# This repo's own checks
+# This repo's own checks. A pull request is deployed as a preview first, and the browser tests use that.
+# Without one (prod, forks and Dependabot, which don't get the token) they use a local build
 name: CI
 on:
   push:
@@ -6,8 +7,32 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
-  ci:
+  preview:
+    if: vars.NETLIFY_SITE_ID && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    uses: ./.github/workflows/deploy-netlify.yml
+    with:
+      directory: docs/dist
+      filter: docs
+      build: npm run build && npm run build-storybook && cp -r storybook-static docs/dist/storybook
+      message: "PR #${{ github.event.pull_request.number }}"
+    secrets:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+  password:
+    needs: preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check it asks for the password
+        env:
+          URL: ${{ needs.preview.outputs.url }}
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' "$URL/")"
+          if [ "$status" != 401 ]; then echo "::error::$URL gave $status, not 401"; exit 1; fi
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -17,5 +42,49 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook
+  browser:
+    needs: preview
+    if: ${{ !cancelled() && (needs.preview.result == 'success' || needs.preview.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - if: needs.preview.outputs.url == ''
+        run: npm run build && npm run build-storybook
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+        env:
+          BASE_URL: ${{ needs.preview.outputs.url }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+  site:
+    needs: preview
+    if: ${{ github.event_name == 'pull_request' && !cancelled() && (needs.preview.result == 'success' || needs.preview.result == 'skipped') }}
+    uses: ./.github/workflows/site.yml
+    with:
+      url: ${{ needs.preview.outputs.url }}
+    secrets:
+      SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+  components:
+    needs: preview
+    if: ${{ github.event_name == 'pull_request' && !cancelled() && (needs.preview.result == 'success' || needs.preview.result == 'skipped') }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/components.yml
+    with:
+      url: ${{ needs.preview.outputs.url }}
+    secrets:
+      SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+  # What prod's protection asks for. Always runs, as a skipped check counts as passing
+  ci:
+    needs: [preview, checks, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the others passed
+        env:
+          PREVIEW: ${{ needs.preview.result }}
+          CHECKS: ${{ needs.checks.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "preview $PREVIEW, checks $CHECKS, browser $BROWSER"
+          [ "$CHECKS" = success ] && [ "$BROWSER" = success ] && { [ "$PREVIEW" = success ] || [ "$PREVIEW" = skipped ]; }

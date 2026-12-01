@@ -1,9 +1,9 @@
-# This repo's own component accessibility tests, when something that could change them does
+# This repo's own component accessibility tests. CI calls it for a pull request, with its preview
 name: Component accessibility
 on:
   push:
     branches: [prod]
-    paths: &paths
+    paths:
       - "packages/**"
       - "!packages/cli/**"
       - "!packages/config/**"
@@ -13,8 +13,14 @@ on:
       - "package-lock.json"
       - ".github/workflows/components.yml"
       - ".github/workflows/pa11y.yml"
-  pull_request:
-    paths: *paths
+  workflow_call:
+    inputs:
+      url:
+        description: A deployed preview to test. Leave out to test a local build
+        type: string
+        default: ""
+    secrets:
+      SITE_PASSWORD: { required: false }
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,3 +29,6 @@ jobs:
     uses: ./.github/workflows/pa11y.yml
     with:
       build: npm run build && npm run build-storybook
+      url: ${{ inputs.url }}
+    secrets:
+      SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}

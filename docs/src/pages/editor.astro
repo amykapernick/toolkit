@@ -1,8 +1,13 @@
 ---
+import '@amykapernick/markdown/code.css';
+import picture from '../assets/hills.jpg?picture';
 import Layout from '../layouts/Layout.astro';
+import { contentSamples } from '../editor/content.js';
 import Editor from '../editor/Editor.svelte';
+
+const content = await contentSamples();
 ---
 
 <Layout title="Flavour editor" wide>
-	<Editor client:only="svelte" />
+	<Editor client:only="svelte" {content} {picture} />
 </Layout>

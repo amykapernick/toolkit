@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { credentials } from '@amykapernick/a11y';
 import { defineConfig } from '@playwright/test';
 
 const root = fileURLToPath(new URL(`..`, import.meta.url));
@@ -17,6 +18,7 @@ export default defineConfig({
 	fullyParallel: true,
 	// One at a time locally, so it doesn't overpower the computer
 	workers: process.env.CI ? 2 : 1,
-	use: { baseURL: `http://localhost:4399` },
-	webServer: [serve(`docs`, 4399), serve(`storybook-static`, 4398)],
+	// BASE_URL is a deployed preview, with Storybook in /storybook/
+	use: { baseURL: process.env.BASE_URL || `http://localhost:4399`, httpCredentials: credentials() },
+	webServer: process.env.BASE_URL ? undefined : [serve(`docs`, 4399), serve(`storybook-static`, 4398)],
 });

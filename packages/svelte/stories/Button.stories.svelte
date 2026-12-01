@@ -17,3 +17,4 @@
 <Story name="Warning" args={{ tone: 'warning' }}>{#snippet template(args)}<Button {...args}>Save</Button>{/snippet}</Story>
 <Story name="Danger" args={{ tone: 'danger' }}>{#snippet template(args)}<Button {...args}>Save</Button>{/snippet}</Story>
 <Story name="Disabled" args={{ disabled: true }}>{#snippet template(args)}<Button {...args}>Save</Button>{/snippet}</Story>
+<Story name="Busy" args={{ busy: true }}>{#snippet template(args)}<Button {...args}>Save</Button>{/snippet}</Story>

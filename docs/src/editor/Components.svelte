@@ -15,11 +15,11 @@
 </script>
 
 <div class="editor_split">
-	<div>
+	<div class="editor_list">
 		<label>Find a component <input type="search" bind:value={search} /></label>
 		<ul>
 			{#each listed as [name, variants] (name)}
-				<li><a href="#components-{name}" aria-current={current === name ? 'page' : undefined}>{name}{hasProblem(variants) ? ' (below AAA)' : ''}</a></li>
+				<li><a href="#components-{name}" aria-current={current === name ? 'page' : undefined}>{name}<span class="sr-only"> component</span>{hasProblem(variants) ? ' (below AAA)' : ''}</a></li>
 			{/each}
 		</ul>
 	</div>
@@ -36,20 +36,22 @@
 					{#each editor.columns as { name, theme, flavour } (name + theme)}
 						<div data-flavour={name} data-theme={theme} style={declarations(flavour).join('')}>
 							<p>{flavour.label} {theme}</p>
-							<Sample component={current} variant={variant.name} />
+							<Sample component={current} variant={variant.name} label="{flavour.label} {theme}" />
 						</div>
 					{/each}
 				</div>
-				<div class="tk-table">
-					<table>
-						<thead><tr><th scope="col">Part</th><th scope="col">Token</th>{#each editor.columns as { name, theme, flavour } (name + theme)}<th scope="col">{flavour.label} {theme}</th>{/each}</tr></thead>
-						<tbody>
-							{#each Object.entries(variant.slots) as [slot, token] (slot)}
-								<tr><th scope="row">{slot}</th><td>{token}</td>{#each editor.columns as column (column.name + column.theme)}<td><Cell {column} {token} /></td>{/each}</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
+				{#if Object.keys(variant.slots).length}
+					<div class="tk-table">
+						<table>
+							<thead><tr><th scope="col">Part</th><th scope="col">Token</th>{#each editor.columns as { name, theme, flavour } (name + theme)}<th scope="col">{flavour.label} {theme}</th>{/each}</tr></thead>
+							<tbody>
+								{#each Object.entries(variant.slots) as [slot, token] (slot)}
+									<tr><th scope="row">{slot}</th><td>{token}</td>{#each editor.columns as column (column.name + column.theme)}<td><Cell {column} {token} /></td>{/each}</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+				{/if}
 			</section>
 		{/each}
 	</div>

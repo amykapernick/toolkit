@@ -1,0 +1,30 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-spinner {
+		display: inline-block;
+		position: relative;
+		width: 1em;
+		height: 1em;
+		vertical-align: -0.125em;
+
+		/* Can keep turning past 5 seconds, as it only shows while something loads (2.2.2) */
+		&::before {
+			content: '';
+			position: absolute;
+			animation: tk-spin 0.9s linear infinite;
+			border: 0.15em solid currentcolor;
+			border-radius: 50%;
+			border-right-color: transparent;
+			inset: 0;
+		}
+	}
+
+	@keyframes tk-spin {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+}

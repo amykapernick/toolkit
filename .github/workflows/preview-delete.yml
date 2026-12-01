@@ -1,0 +1,19 @@
+# This repo's own: deletes a pull request's previews once it's merged or closed
+name: Delete previews
+on:
+  pull_request:
+    types: [closed]
+permissions: {}
+# The same as CI's, so a run that's still going can't make another preview afterwards
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  delete:
+    if: vars.NETLIFY_SITE_ID && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    uses: ./.github/workflows/delete-netlify.yml
+    with:
+      message: "PR #${{ github.event.pull_request.number }}"
+    secrets:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}

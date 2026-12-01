@@ -5,7 +5,7 @@
 		display: inline-block;
 		position: relative;
 
-		& [role='tooltip'] {
+		& :is([role='tooltip'], .tk-hover_card) {
 			visibility: hidden;
 			position: absolute;
 			z-index: 1;
@@ -25,13 +25,13 @@
 		}
 
 		/* Covers the gap, so the pointer can reach the tooltip without it closing */
-		& [role='tooltip']::after {
+		& :is([role='tooltip'], .tk-hover_card)::after {
 			content: '';
 			position: absolute;
 			inset: 100% 0 -0.4em;
 		}
 
-		&:is(:hover, :focus-within, [data-open='true']):not([data-dismissed='true']) [role='tooltip'] {
+		&:is(:hover, :focus-within, [data-open='true']):not([data-dismissed='true']) :is([role='tooltip'], .tk-hover_card) {
 			visibility: visible;
 			opacity: 1;
 		}

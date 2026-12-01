@@ -1,0 +1,18 @@
+/* TODO: review these styles. Filled in without a design to follow */
+
+@layer toolkit.base, toolkit.components, toolkit.preferences;
+
+@layer toolkit.components {
+	.tk-card_grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		gap: 1rem;
+
+		& > li {
+			max-width: none;
+		}
+	}
+}

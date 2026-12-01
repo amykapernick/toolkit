@@ -3,7 +3,8 @@
 	// (WCAG 1.4.13). Give a focusable element the id passed to the snippet as aria-describedby.
 	import { onDestroy, type Snippet } from 'svelte';
 
-	const { label, children }: { label: string; children: Snippet<[string]> } = $props();
+	/** `card` is for HoverCard, instead of a label */
+	const { label, card, children }: { label?: string; card?: Snippet; children: Snippet<[string]> } = $props();
 	const id = $props.id();
 	let open = $state(false);
 	let dismissed = $state(false);
@@ -31,5 +32,5 @@
 	ontouchcancel={end}
 >
 	{@render children(id)}
-	<span role="tooltip" {id}>{label}</span>
+	{#if card}<span class="tk-hover_card">{@render card()}</span>{:else}<span role="tooltip" {id}>{label}</span>{/if}
 </span>
