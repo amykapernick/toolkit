@@ -1,4 +1,5 @@
-# Tests components with pa11y (npm run test:pa11y, from @amykapernick/a11y), and keeps a dashboard of issues on the a11y-dashboard branch
+# Tests components with pa11y (npm run test:pa11y, from @amykapernick/a11y), and adds the results to the dashboard in
+# a11y-dashboard/. They're uploaded as an artifact: this repo's CI commits them to the pull request
 name: pa11y
 on:
   workflow_call:
@@ -17,10 +18,7 @@ on:
         description: If the deployed site asks for one
         required: false
 permissions:
-  contents: write
-concurrency:
-  # The dashboard is updated by one run at a time
-  group: pa11y-${{ github.repository }}-${{ github.ref }}
+  contents: read
 jobs:
   pa11y:
     runs-on: ubuntu-latest
@@ -30,30 +28,23 @@ jobs:
       - uses: amykapernick/toolkit/.github/actions/setup@prod
         with:
           node-version: ${{ inputs.node-version }}
-      - name: Get the dashboard so far
+      # So a pull request adds one run, however many times it's tested
+      - name: Start from the results in the branch it merges into
+        if: github.base_ref
+        env:
+          BASE: ${{ github.base_ref }}
         run: |
-          if git fetch --depth 1 origin a11y-dashboard; then
-            git worktree add -B a11y-dashboard a11y-dashboard FETCH_HEAD
-          else
-            git worktree add --orphan -b a11y-dashboard a11y-dashboard
-          fi
+          git fetch --depth 1 origin "$BASE"
+          if git cat-file -e FETCH_HEAD:a11y-dashboard; then git checkout FETCH_HEAD -- a11y-dashboard; fi
       - if: inputs.url == ''
         run: ${{ inputs.build }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:pa11y
         env:
           BASE_URL: ${{ inputs.url }}
+          # GITHUB_SHA is a temporary merge commit in a pull request
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-      - name: Save the dashboard
-        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
-        working-directory: a11y-dashboard
-        run: |
-          git add -A
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Accessibility results for $GITHUB_SHA"
-          git push origin a11y-dashboard
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

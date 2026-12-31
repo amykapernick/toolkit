@@ -105,10 +105,10 @@ export default {
 };
 ```
 
-The `pa11y` workflow keeps a dashboard on the `a11y-dashboard` branch: what's wrong with each component, when it
-was first seen, and whether it's been fixed or come back. The reference site's Accessibility page
-shows this repo's, and `npx a11y-dashboard` opens any
-repo's. `--only button` tests part of it,
+`a11y-dashboard/` has a dashboard of the results: what's wrong with each component, when it was first seen, and
+whether it's been fixed or come back. CI commits each pull request's results to it, so pull before you push again.
+If two pull requests conflict there, keep `prod`'s version: CI adds the results again. The reference site's
+Accessibility page shows this repo's, and `npx a11y-dashboard` opens any repo's. `--only button` tests part of it,
 without changing the dashboard.
 
 ### By hand

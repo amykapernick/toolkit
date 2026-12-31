@@ -67,17 +67,20 @@ jobs:
   components:
     needs: preview
     if: ${{ github.event_name == 'pull_request' && !cancelled() && (needs.preview.result == 'success' || needs.preview.result == 'skipped') }}
-    permissions:
-      contents: write
     uses: ./.github/workflows/components.yml
     with:
       url: ${{ needs.preview.outputs.url }}
     secrets:
       SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-  # What prod's protection asks for. Always runs, as a skipped check counts as passing
+  # What prod's protection asks for. Always runs, as a skipped check counts as passing. It waits for the component
+  # results, whatever they are, and commits them to the pull request. GitHub doesn't run workflows for a commit
+  # pushed with GITHUB_TOKEN, so this passes `ci` on that commit: only the results are different
   ci:
-    needs: [preview, checks, browser]
+    needs: [preview, checks, browser, components]
     if: always()
+    permissions:
+      contents: write
+      checks: write
     runs-on: ubuntu-latest
     steps:
       - name: Check the others passed
@@ -88,3 +91,35 @@ jobs:
         run: |
           echo "preview $PREVIEW, checks $CHECKS, browser $BROWSER"
           [ "$CHECKS" = success ] && [ "$BROWSER" = success ] && { [ "$PREVIEW" = success ] || [ "$PREVIEW" = skipped ]; }
+      # Forks and Dependabot don't get a token that can push
+      - id: branch
+        if: ${{ contains(fromJSON('["success", "failure"]'), needs.components.result) && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - id: results
+        if: steps.branch.outcome == 'success'
+        # There aren't any if the tests couldn't start
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: a11y-dashboard
+          path: a11y-dashboard
+      - name: Save the accessibility results
+        if: steps.results.outcome == 'success'
+        env:
+          BRANCH: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add a11y-dashboard
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update accessibility results"
+          if ! git push origin "HEAD:refs/heads/$BRANCH"; then
+            echo "::warning::The branch has newer commits, so their run saves the results"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent -f name=ci -f head_sha="$(git rev-parse HEAD)" \
+            -f status=completed -f conclusion=success -f details_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            -f "output[title]=Passed on the commit before" -f "output[summary]=This commit only adds that run's accessibility results"
