@@ -13,4 +13,6 @@ export default [
 	{ files: [`**/*.stories.tsx`], rules: { '@stylistic/quotes': `off` } },
 	// Svelte markup uses normal quotes
 	{ files: [`**/*.svelte`], rules: { '@stylistic/quotes': `off` } },
+	// Components aren't only for SvelteKit, and the library app is always served from /, so links don't need resolve()
+	{ rules: { 'svelte/no-navigation-without-resolve': `off` } },
 ];

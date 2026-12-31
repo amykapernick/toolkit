@@ -132,5 +132,13 @@ describe(`validateFlavours`, () => {
 		[`a font that loads something`, withJoey({ fonts: { main: `url(https://example.com)` } })],
 		[`an unknown field`, withJoey({ extra: 1 })],
 		[`an inheritance loop`, withJoey({ extends: `joey` })],
+		[`an icon role with spaces`, withJoey({ icons: { 'close button': `line/x` } })],
+		[`an icon that isn't a library id`, withJoey({ icons: { close: `../x.svg` } })],
 	])(`rejects %s`, (_, value) => expect(validateFlavours(value)).not.toEqual([]));
+
+	it(`accepts icon roles, which flavours inherit`, () => {
+		const all = { ...withJoey({ icons: { menu: `line/burger` } }), amyskapers: { ...flavours.amyskapers, icons: { close: `line/x` } } };
+		expect(validateFlavours(all)).toEqual([]);
+		expect(inherit(`joey`, all).icons).toEqual({ close: `line/x`, menu: `line/burger` });
+	});
 });

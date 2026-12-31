@@ -1,0 +1,14 @@
+# Runs the built app in the background. Install with: npm run build && npm run install-service
+[Unit]
+Description=Icon and font library
+
+[Service]
+WorkingDirectory=%h/dev/toolkit/apps/library
+Environment=PORT=5274 HOST=127.0.0.1
+# Without it the built app thinks it's on https and refuses every form as cross-site
+Environment=ORIGIN=http://localhost:5274
+ExecStart=/usr/bin/env node build
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

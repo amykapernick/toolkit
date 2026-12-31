@@ -1,0 +1,36 @@
+{
+	"name": "library",
+	"private": true,
+	"type": "module",
+	"description": "Local app for the icons and fonts my projects, brands and flavours use",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev --config config/vite.config.mjs",
+		"build": "vite build --config config/vite.config.mjs",
+		"preview": "vite preview --config config/vite.config.mjs",
+		"start": "node build",
+		"check": "svelte-kit sync --config config/vite.config.mjs && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test tests/unit/*.test.ts",
+		"test:a11y": "playwright test -c config/playwright.config.mjs",
+		"library": "node bin/library.ts",
+		"install-service": "mkdir -p ~/.config/systemd/user && ln -sf \"$PWD/systemd/library.service\" ~/.config/systemd/user/library.service && systemctl --user daemon-reload && systemctl --user enable --now library"
+	},
+	"dependencies": {
+		"@amykapernick/styles": "*",
+		"@amykapernick/svelte": "*",
+		"@amykapernick/tokens": "*",
+		"@amykapernick/utils": "*",
+		"fontace": "^0.4.1",
+		"fontkitten": "^1.0.3",
+		"svgo": "^4.1.0",
+		"wawoff2": "^2.0.1"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/kit": "^3.0.0",
+		"@types/node": "^24.19.5"
+	}
+}

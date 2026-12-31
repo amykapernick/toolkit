@@ -4,5 +4,6 @@ export { families, familiesOf, fontsCss } from './fonts.js';
 export { components } from './components.js';
 export { resolveValue } from './value.js';
 export { flavourCss, allCss, declarations } from './css.js';
-export { ROLES, SHAPES, validateFlavours } from './validate.js';
+export { FONTS, ROLES, SHAPES, validateFlavours } from './validate.js';
+export { iconRoles } from './icons.js';
 export * from './colour.js';

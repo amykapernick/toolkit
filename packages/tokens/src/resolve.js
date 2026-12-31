@@ -32,6 +32,7 @@ export const inherit = (name, all = defaultFlavours, seen = []) => {
 		accents: flavour.accents ?? [],
 		palette: mergeHues(parent.palette, flavour.palette),
 		fonts: { ...parent.fonts, ...flavour.fonts },
+		icons: { ...parent.icons, ...flavour.icons },
 		shape: { ...parent.shape, ...flavour.shape },
 		overrides: {
 			light: { ...parent.overrides?.light, ...flavour.overrides?.light },
