@@ -1,18 +1,6 @@
 # This repo's own component accessibility tests. CI calls it for a pull request, with its preview
 name: Component accessibility
 on:
-  push:
-    branches: [prod]
-    paths:
-      - "packages/**"
-      - "!packages/cli/**"
-      - "!packages/config/**"
-      - "docs/src/examples/**"
-      - "config/storybook/**"
-      - "config/pa11y.config.mjs"
-      - "package-lock.json"
-      - ".github/workflows/components.yml"
-      - ".github/workflows/pa11y.yml"
   workflow_call:
     inputs:
       url:
@@ -23,7 +11,7 @@ on:
       SITE_PASSWORD: { required: false }
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   pa11y:
     uses: ./.github/workflows/pa11y.yml

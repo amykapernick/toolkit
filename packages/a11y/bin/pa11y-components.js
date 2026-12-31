@@ -66,7 +66,7 @@ try {
 				if (error.code !== `ENOENT`) throw error;
 				history = emptyHistory();
 			}
-			const next = addRun(history, results, { date: new Date().toISOString(), commit: process.env.GITHUB_SHA });
+			const next = addRun(history, results, { date: new Date().toISOString(), commit: process.env.COMMIT || process.env.GITHUB_SHA });
 			mkdirSync(out, { recursive: true });
 			writeFileSync(file, `${JSON.stringify(next, null, `\t`)}\n`);
 			writeFileSync(join(out, `index.html`), renderDashboard(next, { title, repository, level }));
