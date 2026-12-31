@@ -14,6 +14,7 @@ Shared config, styles, components, workflows and templates for my projects.
 | `packages/a11y` | Accessibility suite for a whole site, manual checklist, gradient contrast |
 | `packages/cli` | `toolkit` command, templates and snippets |
 | `.github/workflows`, `.github/actions` | Workflows and actions other repos call |
+| `apps/library` | Local app for icons and fonts: roles for each flavour, brand and project, Google Fonts, installing fonts |
 | `docs` | Reference site |
 
 ```sh
@@ -26,6 +27,7 @@ npm run test:site         # the accessibility suite on the docs site. Heavy
 npm run test:pa11y        # pa11y on each component (build-storybook first). Heavy
 npm run a11y:dashboard    # open the dashboard of component issues
 npm run catalogue         # what my GitHub repos have that could move here
+npm run library           # icon and font library (apps/library), on this computer only
 ```
 
 ## Flavours

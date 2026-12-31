@@ -236,6 +236,13 @@
 			"type": "npm",
 			"script": "a11y:dashboard",
 			"problemMatcher": []
+		},
+		{
+			"label": "library",
+			"detail": "npm run build:packages && npm run dev -w library",
+			"type": "npm",
+			"script": "library",
+			"problemMatcher": []
 		}
 	]
 }

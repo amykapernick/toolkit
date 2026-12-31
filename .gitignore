@@ -1,5 +1,6 @@
 node_modules/
 dist/
+apps/*/build/
 .astro/
 .svelte-kit/
 test-results/

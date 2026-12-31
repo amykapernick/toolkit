@@ -4,8 +4,11 @@ import { resolveAccent, resolveFlavour, BASE } from './resolve.js';
 export const ROLES = [`primary`, `accent`, `heading`, `subheading`, `link`, `success`, `warning`, `error`, `info`];
 export const SHAPES = [`radius`, `button_radius`, `border_width`, `shadow`, `shadow_popover`, `heading_transform`, `heading_weight`, `button_transform`, `button_fill`];
 const SURFACES = [`page`, `surface`, `text`, `muted`, `border`];
-const FONTS = [`main`, `heading`, `display`, `code`];
-const FIELDS = [`label`, `extends`, `contrast`, `palette`, `roles`, `accents`, `fonts`, `shape`, `overrides`];
+export const FONTS = [`main`, `heading`, `display`, `code`];
+const FIELDS = [`label`, `extends`, `contrast`, `palette`, `roles`, `accents`, `fonts`, `icons`, `shape`, `overrides`];
+const ICON_ROLE = /^[a-z][a-z0-9-]*$/;
+// An icon in the icon library: its set, any folders, then its name
+const ICON_ID = /^[a-z0-9-]+(\/[a-z0-9-]+)+$/;
 const NAME = /^[a-z][a-z0-9_]*$/;
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -44,6 +47,10 @@ export const validateFlavours = (all) => {
 		keys(flavour.overrides, [`light`, `dark`], `override theme`);
 		keys(flavour.fonts, FONTS, `font`);
 		keys(flavour.shape, SHAPES, `shape`);
+		for (const [role, id] of Object.entries(flavour.icons ?? {})) {
+			if (!ICON_ROLE.test(role)) fail(`icon roles are lowercase letters, numbers and hyphens, not "${role}"`);
+			if (typeof id !== `string` || !ICON_ID.test(id)) fail(`the ${role} icon must be an icon library id like set/name`);
+		}
 		for (const value of [...Object.values(flavour.fonts ?? {}), ...Object.values(flavour.shape ?? {})]) {
 			if (!safeCss(value)) fail(`"${value}" isn't a CSS value that can be used here`);
 		}
