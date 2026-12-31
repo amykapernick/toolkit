@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { fail } from '@sveltejs/kit';
-import { addIcons, readFolder, updateLibrary } from '#lib/server/library.ts';
+import { addIcons, readFolder } from '#lib/server/library.ts';
 import { importCollection } from '#lib/server/svgrepo.ts';
 import type { Actions } from './$types';
 
@@ -55,14 +55,10 @@ export const actions: Actions = {
 	svgrepo: async ({ request }) => {
 		const url = String((await request.formData()).get(`url`) ?? ``).trim();
 		try {
-			const { set, files, source } = await importCollection(url);
-			const added = addIcons(set, files);
-			updateLibrary((library) => {
-				library.sources[set] = source;
-			});
+			const { set, added, failed, source } = await importCollection(url);
 			return {
 				svgrepo: true,
-				message: `Added ${added.length} icons to ${set}. Their licence is ${source.licence}: check it before using them`,
+				message: `Added ${added} icons to ${set}. Their licence is ${source.licence}: check it before using them${failed.length ? `. Missing on SVG Repo: ${failed.join(`, `)}` : ``}`,
 				set,
 			};
 		}

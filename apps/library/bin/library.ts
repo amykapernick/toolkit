@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-// usage: library sync [collection | owner/<slug>] | library import <folder> <set> | library svgrepo <collection url>
+// usage: library sync [collection | owner/<slug>] | library import <folder> <set> | library svgrepo <collection url…>
 //        | library font <fontsource id> [weights] | library install <font id…> | library uninstall <font id…>
 //        | library clean [set] | library fonts <folder> | library sets <folder> | library nucleo <Nucleo folder> | library fontbase <FontBase folder> [collections to skip, like "Windows,Amy's Kapers"]
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { addFromFontsource, installFont, uninstallFont } from '../src/lib/server/fonts.ts';
 import { addFonts, importFontBase, importNucleo } from '../src/lib/server/importers.ts';
-import { addIcons, cleanIcons, readFolder, rescan, updateLibrary } from '../src/lib/server/library.ts';
+import { addIcons, cleanIcons, readFolder, rescan } from '../src/lib/server/library.ts';
 import { importCollection } from '../src/lib/server/svgrepo.ts';
 import { sync, syncAll } from '../src/lib/server/sync.ts';
 
-const usage = `usage: library sync [collection | owner/<slug>] | library import <folder> <set> | library svgrepo <collection url>
+const usage = `usage: library sync [collection | owner/<slug>] | library import <folder> <set> | library svgrepo <collection url…>
        library font <fontsource id> [weights, like 400,700] | library install <font id…> | library uninstall <font id…>
        library clean [set] (runs config/svgo.config.mjs over icons already in the library)
        library fonts <folder> (every font file in it) | library sets <folder> (each folder in it is a set) | library nucleo <Nucleo folder> | library fontbase <FontBase folder> [collections to skip]`;
@@ -52,13 +52,12 @@ else if (command === `fontbase` && args.length >= 1) {
 	console.log(`Added ${families} families. Projects: ${owners.join(`, `)}`);
 	if (missing.length) console.log(`Not found in FontBase's folders: ${missing.join(`; `)}`);
 }
-else if (command === `svgrepo` && args.length === 1) {
-	const { set, files, source } = await importCollection(args[0], console.log);
-	addIcons(set, files);
-	updateLibrary((library) => {
-		library.sources = { ...library.sources, [set]: source };
-	});
-	console.log(`Added ${files.length} icons to ${set}. Licence: ${source.licence}`);
+else if (command === `svgrepo` && args.length) {
+	await rescan();
+	for (const url of args) {
+		const { set, added, total, failed, source } = await importCollection(url, process.stdout.isTTY ? console.log : undefined);
+		console.log(`${set}: added ${added}, ${total} in the collection. Licence: ${source.licence}${failed.length ? `. Missing on SVG Repo: ${failed.join(`, `)}` : ``}`);
+	}
 }
 else if (command === `font` && args.length >= 1) {
 	const { family, added } = await addFromFontsource(args[0], (args[1] ?? `400,700`).split(`,`), [`normal`]);

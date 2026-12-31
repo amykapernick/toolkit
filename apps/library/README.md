@@ -65,7 +65,8 @@ To choose an icon for a role, use _Choose_ on the role (or open any icon and use
 - **Import** SVG files, a folder (such as an export from Nucleo), or a whole
   [SVG Repo](https://www.svgrepo.com) collection from its link, every page of it. The SVG Repo import asks
   for one thing a second, as SVG Repo asks, and saves the collection's licence with the set: check it before
-  using the icons.
+  using the icons. It skips icons the set already has, so if it stops, import the collection again to carry on.
+  In a terminal, `svgrepo` takes several links.
 
 Anything linked to a folder re-syncs whenever the library changes, including changes synced from another
 computer, while the app is running.
