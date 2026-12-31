@@ -73,8 +73,8 @@ jobs:
     secrets:
       SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
   # What prod's protection asks for. Always runs, as a skipped check counts as passing. It waits for the component
-  # results, whatever they are, and commits them to the pull request. GitHub doesn't run workflows for a commit
-  # pushed with GITHUB_TOKEN, so this passes `ci` on that commit: only the results are different
+  # results, whatever they are, and commits them to the pull request. That commit skips CI, so this passes `ci` on it:
+  # only the results are different. Merge with a merge commit: a squash would copy [skip ci] into prod's message
   ci:
     needs: [preview, checks, browser, components]
     if: always()
@@ -115,7 +115,7 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update accessibility results"
+          git commit -m "Update accessibility results [skip ci]"
           if ! git push origin "HEAD:refs/heads/$BRANCH"; then
             echo "::warning::The branch has newer commits, so their run saves the results"
             exit 0
